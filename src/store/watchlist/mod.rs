@@ -8,8 +8,8 @@ use crate::model::watchlist::{
     WatchlistInstrument, WatchlistSort,
 };
 use crate::store::{Document, SharedStore};
-use degenview_market_core::InstrumentId;
 use degenview_market_core::lock::lock;
+use degenview_market_core::{DataSource, InstrumentId};
 
 impl Document for Watchlist {
     fn document_id(&self) -> String {
@@ -67,6 +67,53 @@ pub struct WatchlistStore {
     flags: Flags,
     load_failed: bool,
     last_error: Option<String>,
+}
+
+const DEFAULT_FAVORITES_KEY: &str = "bigchart.defaultFavorites.v1";
+const DEFAULT_FAVORITES: [&str; 6] = [
+    "BTCUSDT.P",
+    "ETHUSDT.P",
+    "HYPEUSDT.P",
+    "ZECUSDT.P",
+    "SPCXUSDT.P",
+    "TSLAUSDT.P",
+];
+
+/// Adds the starting markets once, preserving existing lists and later user removals.
+pub fn seed_bigchart_favorites(store: SharedStore) -> Result<(), Box<dyn std::error::Error>> {
+    if lock(&store)
+        .setting_strict::<bool>(DEFAULT_FAVORITES_KEY)?
+        .unwrap_or(false)
+    {
+        return Ok(());
+    }
+    let mut lists = WatchlistStore::new(store.clone());
+    if lists.load_failed() || lists.last_error().is_some() {
+        return Err(lists
+            .last_error()
+            .unwrap_or("Unable to load favorites")
+            .to_owned()
+            .into());
+    }
+    let favorites = lists.favorites();
+    for symbol in DEFAULT_FAVORITES {
+        let instrument = InstrumentId::new(DataSource::Binance, symbol);
+        if !lists
+            .lists()
+            .iter()
+            .find(|list| list.id == favorites)
+            .is_some_and(|list| list.contains(&instrument))
+        {
+            lists
+                .add_to_list(
+                    favorites,
+                    WatchlistInstrument::from_market(DataSource::Binance, symbol, symbol),
+                )
+                .map_err(|error| format!("Could not add default favorite {symbol}: {error:?}"))?;
+        }
+    }
+    lock(&store).set_setting(DEFAULT_FAVORITES_KEY, &true)?;
+    Ok(())
 }
 
 /// Flags saved under a spelling `InstrumentId::key` no longer uses (`BINANCE:BTC`) move to the

@@ -4,11 +4,20 @@
 
 use std::path::PathBuf;
 
-const APP_DIR: &str = "es.nico.degenview";
+const APP_DIR: &str = "Tesse BigChart";
+const LEGACY_APP_DIR: &str = "es.nico.degenview";
 
 /// The app's data directory: `~/Library/Application Support` on macOS, `%APPDATA%` on Windows,
 /// `$XDG_DATA_HOME` (or `~/.local/share`) elsewhere.
 pub fn data_dir() -> Option<PathBuf> {
+    data_dir_named(APP_DIR)
+}
+
+pub fn legacy_data_dir() -> Option<PathBuf> {
+    data_dir_named(LEGACY_APP_DIR)
+}
+
+fn data_dir_named(name: &str) -> Option<PathBuf> {
     let env = |name: &str| std::env::var_os(name).filter(|value| !value.is_empty());
     let base = if cfg!(target_os = "macos") {
         PathBuf::from(env("HOME")?).join("Library/Application Support")
@@ -20,7 +29,7 @@ pub fn data_dir() -> Option<PathBuf> {
             None => PathBuf::from(env("HOME")?).join(".local/share"),
         }
     };
-    Some(base.join(APP_DIR))
+    Some(base.join(name))
 }
 
 /// Overrides `cache_dir` (dev runs and manual verification against a scratch directory).
@@ -83,7 +92,7 @@ mod tests {
         let mac = cache_dir_from(&env_of(&[("HOME", "/Users/a")]), true, false);
         assert_eq!(
             mac,
-            Some(PathBuf::from("/Users/a/Library/Caches/es.nico.degenview"))
+            Some(PathBuf::from("/Users/a/Library/Caches/Tesse BigChart"))
         );
         let windows = cache_dir_from(
             &env_of(&[("LOCALAPPDATA", "C:\\L"), ("APPDATA", "C:\\R")]),
@@ -92,23 +101,16 @@ mod tests {
         );
         assert_eq!(
             windows,
-            Some(
-                PathBuf::from("C:\\L")
-                    .join("es.nico.degenview")
-                    .join("Cache")
-            )
+            Some(PathBuf::from("C:\\L").join("Tesse BigChart").join("Cache"))
         );
         let xdg = cache_dir_from(
             &env_of(&[("XDG_CACHE_HOME", "/x"), ("HOME", "/home/a")]),
             false,
             false,
         );
-        assert_eq!(xdg, Some(PathBuf::from("/x/es.nico.degenview")));
+        assert_eq!(xdg, Some(PathBuf::from("/x/Tesse BigChart")));
         let home = cache_dir_from(&env_of(&[("HOME", "/home/a")]), false, false);
-        assert_eq!(
-            home,
-            Some(PathBuf::from("/home/a/.cache/es.nico.degenview"))
-        );
+        assert_eq!(home, Some(PathBuf::from("/home/a/.cache/Tesse BigChart")));
         assert_eq!(cache_dir_from(&env_of(&[]), false, false), None);
     }
 
@@ -125,6 +127,6 @@ mod tests {
             false,
             false,
         );
-        assert_eq!(empty, Some(PathBuf::from("/h/.cache/es.nico.degenview")));
+        assert_eq!(empty, Some(PathBuf::from("/h/.cache/Tesse BigChart")));
     }
 }

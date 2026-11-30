@@ -25,11 +25,16 @@ degenview-market = { path = "crates/market", version = "0.0.0" }
 
 [package]
 name = "degenview"
+default-run = "TesseBigChart"
 version = "0.6.0-rc.39"
 edition.workspace = true
 rust-version.workspace = true
 description = "A native macOS market dashboard, rewritten in Rust"
 license.workspace = true
+
+[[bin]]
+name = "TesseBigChart"
+path = "src/main.rs"
 
 [features]
 # `corpus` pulls in the slow community-Pine corpus test (src/pine/corpus_tests.rs). Off by

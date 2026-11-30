@@ -272,7 +272,7 @@ fn show_session_save_error(ctx: &egui::Context, error: &SessionSaveError) {
         tint: kit::ORANGE,
         title: tr!("Couldn\u{2019}t Save Open Tabs"),
         message: tr!(
-            "DegenView couldn\u{2019}t save which tabs are open, so they may not reopen after a restart. It keeps trying in the background."
+            "Tesse BigChart couldn\u{2019}t save which tabs are open, so they may not reopen after a restart. It keeps trying in the background."
         ),
     };
     let dismissed = kit::notice_with(ctx, egui::Id::new("session-save-error"), &spec, |ui| {
@@ -303,7 +303,7 @@ fn show_restart_prompt(ctx: &egui::Context, env: &WindowEnv, update: &UpdateView
         return;
     }
     let message = tr!(
-        "DegenView {version} is ready. DegenView will close and reopen.",
+        "Tesse BigChart {version} is ready. Tesse BigChart will close and reopen.",
         version = version
     );
     let outcome = kit::alert(

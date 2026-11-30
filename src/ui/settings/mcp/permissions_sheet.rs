@@ -436,7 +436,7 @@ fn permission_row(
                     let (dot, response) = ui.allocate_exact_size(Vec2::splat(7.0), Sense::hover());
                     ui.painter()
                         .circle_filled(dot.center(), 3.0, Tone::Warning.dot());
-                    response.on_hover_text(tr!("Can change DegenView"));
+                    response.on_hover_text(tr!("Can change Tesse BigChart"));
                 }
                 ui.label(kit::text(
                     permission.title(),

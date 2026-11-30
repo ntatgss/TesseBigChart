@@ -400,6 +400,10 @@ impl UpdateHost {
     /// `manual`: a check someone asked for. A scheduled one leaves a failed install's error in
     /// place until it finds a different release (`finish_check`), so it is not wiped unseen.
     fn start_check(&self, ctx: &egui::Context, manual: bool) {
+        // BigChart has no release feed yet; never offer upstream DegenView binaries.
+        if !cfg!(test) {
+            return;
+        }
         let channel = {
             let mut state = self.lock();
             if state.checking || matches!(state.install, Install::Working(_)) {

@@ -57,8 +57,39 @@ macro_rules! indicator {
     };
 }
 
+macro_rules! tesse_indicator {
+    (
+        $id:literal, $name:expr, $family:ident, $overlay:literal,
+        $summary:expr, $description:expr, [$($alias:literal),* $(,)?]
+    ) => {
+        BundledIndicator {
+            id: $id,
+            name: $name,
+            family: Family::$family,
+            summary: $summary,
+            description: $description,
+            aliases: &[$($alias),*],
+            overlay: $overlay,
+            author: "Tesse AI",
+            license: "GPL-3.0-only",
+            source: include_str!(concat!($id, ".pine")),
+        }
+    };
+}
+
 /// Every bundled indicator: overlays first, then the ones with a pane of their own.
-pub static ALL: [BundledIndicator; 21] = [
+pub static ALL: [BundledIndicator; 22] = [
+    tesse_indicator!(
+        "tesse-edge-pro",
+        tr_noop!("Tesse Edge Pro"),
+        Trend,
+        true,
+        tr_noop!("Regime-filtered trend, support/resistance and confirmed scalp or swing signals."),
+        tr_noop!(
+            "Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and volatility filters, support/resistance zones, divergence markers, entry scores and optional risk levels. It is an analysis indicator only: it does not place orders or guarantee results."
+        ),
+        ["tesse edge", "crypto edge", "regime filter", "scalp", "swing"]
+    ),
     indicator!(
         "ichimoku-cloud",
         tr_noop!("Ichimoku Cloud"),

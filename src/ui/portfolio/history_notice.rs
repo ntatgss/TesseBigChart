@@ -105,25 +105,25 @@ fn sentence(members: &[&UnpricedAsset]) -> String {
             assets = assets
         ),
         HistoryGap::Blocked => tr!(
-            "{venue} refused the request for {assets}: it is not available in every country, and it refuses a client that asks too often. DegenView tries again later.",
+            "{venue} refused the request for {assets}: it is not available in every country, and it refuses a client that asks too often. Tesse BigChart tries again later.",
             venue = venue,
             assets = assets
         ),
         HistoryGap::Unreachable => tr_n!(
             count,
-            "Prices for {assets} could not be loaded, so this history leaves it out. DegenView tries again later.",
-            "Prices for {assets} could not be loaded, so this history leaves them out. DegenView tries again later.",
+            "Prices for {assets} could not be loaded, so this history leaves it out. Tesse BigChart tries again later.",
+            "Prices for {assets} could not be loaded, so this history leaves them out. Tesse BigChart tries again later.",
             assets = assets
         ),
         HistoryGap::Refused => tr!(
-            "{venue} could not give prices for {assets}. DegenView tries again later.",
+            "{venue} could not give prices for {assets}. Tesse BigChart tries again later.",
             venue = venue,
             assets = assets
         ),
         HistoryGap::CutShort => tr_n!(
             count,
-            "Prices for {assets} could only be loaded from {date} on, so this history leaves it out before then. DegenView tries again later.",
-            "Prices for {assets} could only be loaded from {date} on, so this history leaves them out before then. DegenView tries again later.",
+            "Prices for {assets} could only be loaded from {date} on, so this history leaves it out before then. Tesse BigChart tries again later.",
+            "Prices for {assets} could only be loaded from {date} on, so this history leaves them out before then. Tesse BigChart tries again later.",
             assets = assets,
             date = date
         ),
@@ -270,7 +270,7 @@ mod tests {
             lines(&found),
             [
                 "Add your Alpaca (IEX) key in Settings to price AAPL.",
-                "Prices for BTC and ETH could not be loaded, so this history leaves them out. DegenView tries again later.",
+                "Prices for BTC and ETH could not be loaded, so this history leaves them out. Tesse BigChart tries again later.",
                 "Binance has no daily prices for OLD. Remap it in Holdings.",
             ]
         );
@@ -282,7 +282,7 @@ mod tests {
         let text = lines(&found).remove(0);
         assert_eq!(
             text,
-            "Gate.io refused the request for X: it is not available in every country, and it refuses a client that asks too often. DegenView tries again later."
+            "Gate.io refused the request for X: it is not available in every country, and it refuses a client that asks too often. Tesse BigChart tries again later."
         );
         assert!(!text.contains("key"), "{text}");
     }
@@ -352,7 +352,7 @@ mod tests {
         assert_eq!(
             lines(&found),
             [
-                "Prices for BTC/USDT on Binance and BTC/USD on Coinbase could not be loaded, so this history leaves them out. DegenView tries again later."
+                "Prices for BTC/USDT on Binance and BTC/USD on Coinbase could not be loaded, so this history leaves them out. Tesse BigChart tries again later."
             ]
         );
         // The sentence that names the venue needs no venue beside the market.
@@ -387,7 +387,7 @@ mod tests {
         let text = lines(&cut).remove(0);
         assert_eq!(
             text,
-            "Prices for BTC could only be loaded from Mar 5, 2025 on, so this history leaves it out before then. DegenView tries again later."
+            "Prices for BTC could only be loaded from Mar 5, 2025 on, so this history leaves it out before then. Tesse BigChart tries again later."
         );
         assert_eq!(why_empty(&cut), Some(text));
         assert_eq!(why_empty(&[]), None);

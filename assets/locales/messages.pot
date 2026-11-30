@@ -288,7 +288,7 @@ msgid ""
 msgstr ""
 
 #: src/ui/tradingview/words.rs
-msgid "A chart type DegenView doesn’t draw: your usual one is used"
+msgid "A chart type Tesse BigChart doesn’t draw: your usual one is used"
 msgstr ""
 
 #: src/ui/drawing/properties/forecast_pages.rs
@@ -470,7 +470,7 @@ msgstr ""
 
 #: src/ui/tradingview/choose/symbols.rs
 msgid ""
-"A symbol from an exchange DegenView doesn’t have is matched to the same pair"
+"A symbol from an exchange Tesse BigChart doesn’t have is matched to the same pair"
 " elsewhere. Change or skip any of them."
 msgstr ""
 
@@ -1035,7 +1035,7 @@ msgid "Added lines {first}–{last}"
 msgstr ""
 
 #: src/ui/tradingview/done.rs
-msgid "Added to DegenView"
+msgid "Added to Tesse BigChart"
 msgstr ""
 
 #: src/model/watchlist/text.rs
@@ -1127,7 +1127,7 @@ msgid "Alerts are not available for this chart."
 msgstr ""
 
 #: src/ui/alert/center.rs
-msgid "Alerts are only checked while DegenView is open."
+msgid "Alerts are only checked while Tesse BigChart is open."
 msgstr ""
 
 #: src/ui/alert/pine_editor.rs
@@ -1135,7 +1135,7 @@ msgid "Alerts in this script"
 msgstr ""
 
 #: src/ui/alert/center.rs
-msgid "Alerts keep being checked when DegenView is closed."
+msgid "Alerts keep being checked when Tesse BigChart is closed."
 msgstr ""
 
 #: src/ui/webhook/editor.rs
@@ -1153,7 +1153,7 @@ msgstr ""
 #: src/ui/alert/center.rs
 msgid ""
 "Alerts still fire and are logged here, but macOS will not show them. Allow "
-"DegenView in System Settings."
+"Tesse BigChart in System Settings."
 msgstr ""
 
 #: src/ui/webhook/editor.rs
@@ -2600,7 +2600,7 @@ msgid "Can be used from other machines"
 msgstr ""
 
 #: src/ui/settings/mcp/permissions_sheet.rs
-msgid "Can change DegenView"
+msgid "Can change Tesse BigChart"
 msgstr ""
 
 #: src/ui/settings/brokers.rs
@@ -2971,7 +2971,7 @@ msgstr ""
 
 #: src/ui/webhook/settings.rs
 msgid ""
-"Changes are turned off so nothing is overwritten. Restart DegenView to try "
+"Changes are turned off so nothing is overwritten. Restart Tesse BigChart to try "
 "again."
 msgstr ""
 
@@ -3214,11 +3214,11 @@ msgstr ""
 
 #: src/ui/settings/window.rs
 msgid ""
-"Choose how DegenView delivers price alerts and check on background delivery."
+"Choose how Tesse BigChart delivers price alerts and check on background delivery."
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "Choose how DegenView looks across every window and chart."
+msgid "Choose how Tesse BigChart looks across every window and chart."
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -3608,7 +3608,7 @@ msgstr ""
 
 #: src/ui/settings/api_keys.rs
 msgid ""
-"CoinMarketCap works without an API key. Adding one gives DegenView higher API "
+"CoinMarketCap works without an API key. Adding one gives Tesse BigChart higher API "
 "rate limits."
 msgstr ""
 
@@ -3821,11 +3821,11 @@ msgid "Connect"
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "Connect Alpaca to chart US stocks and ETFs in DegenView."
+msgid "Connect Alpaca to chart US stocks and ETFs in Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "Connect Oanda to chart forex, metals and index CFDs in DegenView."
+msgid "Connect Oanda to chart forex, metals and index CFDs in Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/window.rs
@@ -3859,7 +3859,7 @@ msgid ""
 msgstr ""
 
 #: src/ui/settings/brokers.rs
-msgid "Connected. Nothing is saved: connect again after restarting DegenView."
+msgid "Connected. Nothing is saved: connect again after restarting Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/network/mod.rs
@@ -4251,19 +4251,19 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "Could not replace the Keychain key, so nothing was changed ({error}). Delete "
-"the “{item}” item in Keychain Access, then restart DegenView."
+"the “{item}” item in Keychain Access, then restart Tesse BigChart."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "Could not replace the key in Windows Credential Manager, so nothing was "
-"changed ({error}). Delete the “{item}” item there, then restart DegenView."
+"changed ({error}). Delete the “{item}” item there, then restart Tesse BigChart."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "Could not replace the key in secure storage, so nothing was changed ({error})."
-" Delete the “{item}” item in your keyring, then restart DegenView."
+" Delete the “{item}” item in your keyring, then restart Tesse BigChart."
 msgstr ""
 
 #: src/host/sync/mod.rs
@@ -4360,7 +4360,7 @@ msgstr ""
 
 #: src/service/update/install/portable_binary.rs
 msgid ""
-"Could not wait for the previous DegenView to exit (wait returned {code})."
+"Could not wait for the previous Tesse BigChart to exit (wait returned {code})."
 msgstr ""
 
 #: src/service/system/file_dialog.rs
@@ -4388,7 +4388,7 @@ msgid "Couldn't refresh · showing the last result ({error})"
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "Couldn't update to DegenView {version}"
+msgid "Couldn't update to Tesse BigChart {version}"
 msgstr ""
 
 #: src/model/watchlist/mod.rs
@@ -4863,103 +4863,103 @@ msgid "Default text"
 msgstr ""
 
 #: src/native_bridge.rs
-msgid "DegenView Documentation"
+msgid "Tesse BigChart Documentation"
 msgstr ""
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "DegenView Snapshots on GitHub"
+msgid "Tesse BigChart Snapshots on GitHub"
 msgstr ""
 
 #: src/ui/settings/snapshots.rs
 msgid ""
-"DegenView asks before the first upload to a host, and never uploads on its "
+"Tesse BigChart asks before the first upload to a host, and never uploads on its "
 "own."
 msgstr ""
 
 #: src/ui/settings/storage.rs
 msgid ""
-"DegenView could not find a folder to cache in, so nothing is saved between "
+"Tesse BigChart could not find a folder to cache in, so nothing is saved between "
 "launches."
 msgstr ""
 
 #: src/app/window.rs
 msgid ""
-"DegenView couldn’t save which tabs are open, so they may not reopen after a "
+"Tesse BigChart couldn’t save which tabs are open, so they may not reopen after a "
 "restart. It keeps trying in the background."
 msgstr ""
 
 #: src/ui/tradingview/welcome/mod.rs
-msgid "DegenView found it on this computer. You choose what comes over."
+msgid "Tesse BigChart found it on this computer. You choose what comes over."
 msgstr ""
 
 #: src/service/update/install/mod.rs
 msgid ""
-"DegenView is missing from {target} and the previous version is in {old}. Move "
+"Tesse BigChart is missing from {target} and the previous version is in {old}. Move "
 "it back, then try the update again."
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "DegenView is not allowed to use iCloud"
+msgid "Tesse BigChart is not allowed to use iCloud"
 msgstr ""
 
 #: src/service/update/install/app_bundle.rs
-msgid "DegenView is not running from an app bundle."
+msgid "Tesse BigChart is not running from an app bundle."
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "DegenView is up to date"
+msgid "Tesse BigChart is up to date"
 msgstr ""
 
 #: src/ui/snapshot_studio/window/toolbar.rs
-msgid "DegenView mark"
+msgid "Tesse BigChart mark"
 msgstr ""
 
 #: src/native_bridge.rs
-msgid "DegenView on GitHub"
+msgid "Tesse BigChart on GitHub"
 msgstr ""
 
 #: src/model/webhook/policy.rs
-msgid "DegenView sets this header itself."
+msgid "Tesse BigChart sets this header itself."
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "DegenView will close and reopen."
+msgid "Tesse BigChart will close and reopen."
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "DegenView {version} is available"
+msgid "Tesse BigChart {version} is available"
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
-msgid "DegenView {version} is available."
+msgid "Tesse BigChart {version} is available."
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
-msgid "DegenView {version} is available. Click to see what changed."
+msgid "Tesse BigChart {version} is available. Click to see what changed."
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
-msgid "DegenView {version} is available. {note}"
+msgid "Tesse BigChart {version} is available. {note}"
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "DegenView {version} is ready"
+msgid "Tesse BigChart {version} is ready"
 msgstr ""
 
 #: src/app/window.rs
-msgid "DegenView {version} is ready. DegenView will close and reopen."
+msgid "Tesse BigChart {version} is ready. Tesse BigChart will close and reopen."
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
-msgid "DegenView {version} is ready. Restart to finish updating."
+msgid "Tesse BigChart {version} is ready. Restart to finish updating."
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "DegenView's data in iCloud was deleted"
+msgid "Tesse BigChart's data in iCloud was deleted"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "DegenView's data was deleted from iCloud"
+msgid "Tesse BigChart's data was deleted from iCloud"
 msgstr ""
 
 #: src/ui/drawing/properties/levels.rs
@@ -5044,7 +5044,7 @@ msgid "Delete alert at {price}"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "Delete all DegenView data from iCloud?"
+msgid "Delete all Tesse BigChart data from iCloud?"
 msgstr ""
 
 #: src/ui/drawing/layer/menu.rs
@@ -5142,7 +5142,7 @@ msgstr ""
 #: src/ui/settings/mcp/server.rs
 msgid ""
 "Deleting alerts, charts, drawings or watchlists, saving over a script, and "
-"every paper order wait for your approval in DegenView. On unless you turn it "
+"every paper order wait for your approval in Tesse BigChart. On unless you turn it "
 "off. A credential with remote access is asked about every change, whatever "
 "this says."
 msgstr ""
@@ -5281,20 +5281,20 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "Disconnected, but the key could NOT be removed from this Mac and will connect "
-"again when DegenView starts. Remove it in your keychain, or try again: {error}"
+"again when Tesse BigChart starts. Remove it in your keychain, or try again: {error}"
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "Disconnected, but the key could NOT be removed from this computer and will "
-"connect again when DegenView starts. Remove it in Windows Credential Manager, "
+"connect again when Tesse BigChart starts. Remove it in Windows Credential Manager, "
 "or try again: {error}"
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "Disconnected, but the key could NOT be removed from this computer and will "
-"connect again when DegenView starts. Remove it in your keyring, or try again: "
+"connect again when Tesse BigChart starts. Remove it in your keyring, or try again: "
 "{error}"
 msgstr ""
 
@@ -5340,7 +5340,7 @@ msgid "Distance of the close below the recent high, 0 to -100."
 msgstr ""
 
 #: src/ui/settings/broker_words.rs
-msgid "Do not tick Transfer. DegenView never moves funds and does not need it."
+msgid "Do not tick Transfer. Tesse BigChart never moves funds and does not need it."
 msgstr ""
 
 #: src/ui/settings/about.rs
@@ -5451,7 +5451,7 @@ msgid "Downloading the new version…"
 msgstr ""
 
 #: src/service/update/install/app_bundle.rs
-msgid "Drag DegenView from the disk image to the Applications folder first."
+msgid "Drag Tesse BigChart from the disk image to the Applications folder first."
 msgstr ""
 
 #: src/ui/pine/logs_view/mod.rs
@@ -7675,7 +7675,7 @@ msgstr ""
 #: src/ui/settings/window.rs
 msgid ""
 "If the background item is disabled or unavailable, alerts keep evaluating "
-"while DegenView is open."
+"while Tesse BigChart is open."
 msgstr ""
 
 #: src/model/drawings/tool.rs
@@ -8078,7 +8078,7 @@ msgid ""
 msgstr ""
 
 #: src/ui/tradingview/preview/cards.rs
-msgid "Its charts had different intervals. A DegenView layout has one:"
+msgid "Its charts had different intervals. A Tesse BigChart layout has one:"
 msgstr ""
 
 #: src/host/mcp/confirmation.rs
@@ -8201,7 +8201,7 @@ msgid ""
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "Keeps alerts evaluating while DegenView is closed."
+msgid "Keeps alerts evaluating while Tesse BigChart is closed."
 msgstr ""
 
 #: src/service/snapshot/providers/imgbb.rs
@@ -8335,7 +8335,7 @@ msgid "Large"
 msgstr ""
 
 #: src/model/chart/snapshot/studio.rs
-msgid "Larger labels, a title block and the DegenView mark"
+msgid "Larger labels, a title block and the Tesse BigChart mark"
 msgstr ""
 
 #: src/ui/portfolio/holdings.rs
@@ -8486,25 +8486,25 @@ msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Let AI assistants and automation on this Mac inspect DegenView, with "
+"Let AI assistants and automation on this Mac inspect Tesse BigChart, with "
 "permissions you control."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Let AI assistants and automation on this computer inspect DegenView, with "
+"Let AI assistants and automation on this computer inspect Tesse BigChart, with "
 "permissions you control."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Lets AI assistants and automation on this Mac inspect DegenView, within the "
+"Lets AI assistants and automation on this Mac inspect Tesse BigChart, within the "
 "permissions below. Off until you turn it on."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Lets AI assistants and automation on this computer inspect DegenView, within "
+"Lets AI assistants and automation on this computer inspect Tesse BigChart, within "
 "the permissions below. Off until you turn it on."
 msgstr ""
 
@@ -9602,7 +9602,7 @@ msgid "More to explore"
 msgstr ""
 
 #: src/service/update/install/app_bundle.rs
-msgid "Move DegenView to the Applications folder first."
+msgid "Move Tesse BigChart to the Applications folder first."
 msgstr ""
 
 #: src/ui/chart/settings/scripts/rows.rs
@@ -11003,7 +11003,7 @@ msgstr ""
 msgid ""
 "One symbol per line as SOURCE:SYMBOL, for example BINANCE:BTCUSDT or "
 "COINBASE:ETH-USD. Lines starting with ### become sections. A single "
-"comma-separated line from TradingView is read too; markets DegenView has no "
+"comma-separated line from TradingView is read too; markets Tesse BigChart has no "
 "provider for are skipped."
 msgstr ""
 
@@ -12291,20 +12291,20 @@ msgstr ""
 #: src/ui/portfolio/history_notice.rs
 msgid ""
 "Prices for {assets} could not be loaded, so this history leaves it out. "
-"DegenView tries again later."
+"Tesse BigChart tries again later."
 msgid_plural ""
 "Prices for {assets} could not be loaded, so this history leaves them out. "
-"DegenView tries again later."
+"Tesse BigChart tries again later."
 msgstr[0] ""
 msgstr[1] ""
 
 #: src/ui/portfolio/history_notice.rs
 msgid ""
 "Prices for {assets} could only be loaded from {date} on, so this history "
-"leaves it out before then. DegenView tries again later."
+"leaves it out before then. Tesse BigChart tries again later."
 msgid_plural ""
 "Prices for {assets} could only be loaded from {date} on, so this history "
-"leaves them out before then. DegenView tries again later."
+"leaves them out before then. Tesse BigChart tries again later."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -13046,7 +13046,7 @@ msgstr ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"Removes everything DegenView stored in your iCloud and turns sync off. Your "
+"Removes everything Tesse BigChart stored in your iCloud and turns sync off. Your "
 "data on this Mac is kept."
 msgstr ""
 
@@ -13391,7 +13391,7 @@ msgid "Restart"
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "Restart DegenView to finish updating."
+msgid "Restart Tesse BigChart to finish updating."
 msgstr ""
 
 #: src/app/window.rs
@@ -13668,7 +13668,7 @@ msgstr ""
 #: src/ui/settings/network/tests.rs
 #: src/ui/settings/window.rs
 msgid ""
-"Route DegenView's connections through a proxy, such as the one your VPN or "
+"Route Tesse BigChart's connections through a proxy, such as the one your VPN or "
 "network sets."
 msgstr ""
 
@@ -13699,13 +13699,13 @@ msgstr ""
 
 #: src/service/snapshot/providers/self_hosted.rs
 msgid ""
-"Run DegenView Snapshots on a server you control, or any host that implements "
+"Run Tesse BigChart Snapshots on a server you control, or any host that implements "
 "the same protocol."
 msgstr ""
 
 #: src/service/system/sandbox.rs
 msgid ""
-"Run flatpak update if you installed from the DegenView repository, or download"
+"Run flatpak update if you installed from the Tesse BigChart repository, or download"
 " the new .flatpak from the release page."
 msgstr ""
 
@@ -13982,7 +13982,7 @@ msgstr ""
 #: src/ui/settings/snapshots.rs
 msgid ""
 "Saving or copying an image never uploads anything. Sharing uploads the image "
-"to the host that is on, and DegenView asks once before the first upload to "
+"to the host that is on, and Tesse BigChart asks once before the first upload to "
 "each. A host's Test button sends a one-pixel image to check the settings."
 msgstr ""
 
@@ -14290,7 +14290,7 @@ msgid "See where its time goes, line by line."
 msgstr ""
 
 #: src/ui/alert/center.rs
-msgid "Seen late: the price crossed while DegenView was not watching."
+msgid "Seen late: the price crossed while Tesse BigChart was not watching."
 msgstr ""
 
 #: src/ui/replay/bar.rs
@@ -14704,7 +14704,7 @@ msgid "Show Watchlists"
 msgstr ""
 
 #: src/ui/settings/window.rs
-msgid "Show alerts inside DegenView while the app is open."
+msgid "Show alerts inside Tesse BigChart while the app is open."
 msgstr ""
 
 #: src/ui/chart/settings/compare.rs
@@ -15573,7 +15573,7 @@ msgid "Supertrend flip"
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "Support DegenView"
+msgid "Support Tesse BigChart"
 msgstr ""
 
 #: src/ui/window/tab_bar/mod.rs
@@ -15630,7 +15630,7 @@ msgid "Symbol: {symbol}. Search for another"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "Sync DegenView data with iCloud"
+msgid "Sync Tesse BigChart data with iCloud"
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -15876,7 +15876,7 @@ msgid "That file is larger than {kilobytes} KB, which no theme is."
 msgstr ""
 
 #: src/model/editor_theme/codec/mod.rs
-msgid "That file is not a DegenView editor theme."
+msgid "That file is not a Tesse BigChart editor theme."
 msgstr ""
 
 #: src/model/editor_theme/codec/mod.rs
@@ -15979,8 +15979,8 @@ msgstr ""
 
 #: src/model/editor_theme/codec/mod.rs
 msgid ""
-"That theme is version {version}; this version of DegenView reads version "
-"{current}. Update DegenView to import it."
+"That theme is version {version}; this version of Tesse BigChart reads version "
+"{current}. Update Tesse BigChart to import it."
 msgstr ""
 
 #: src/model/editor_theme/theme/mod.rs
@@ -16010,7 +16010,7 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "The Keychain key that protects the saved MCP credentials could not be read, so"
-" the server stays off. Restart DegenView to try again."
+" the server stays off. Restart Tesse BigChart to try again."
 msgstr ""
 
 #: src/platform.rs
@@ -16327,11 +16327,11 @@ msgid "The download is incomplete."
 msgstr ""
 
 #: src/service/update/archive.rs
-msgid "The download is not a DegenView app ({problem})."
+msgid "The download is not a Tesse BigChart app ({problem})."
 msgstr ""
 
 #: src/service/update/archive.rs
-msgid "The download is not a DegenView app."
+msgid "The download is not a Tesse BigChart app."
 msgstr ""
 
 #: src/service/update/archive.rs
@@ -16423,13 +16423,13 @@ msgstr ""
 #: src/ui/settings/ai.rs
 msgid ""
 "The key could not be saved for later ({error}). It works until you quit "
-"DegenView."
+"Tesse BigChart."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "The key in secure storage that protects the saved MCP credentials could not be"
-" read, so the server stays off. Restart DegenView to try again."
+" read, so the server stays off. Restart Tesse BigChart to try again."
 msgstr ""
 
 #: src/platform.rs
@@ -16616,7 +16616,7 @@ msgstr ""
 #: src/host/settings/mod.rs
 msgid ""
 "The password could not be saved for later ({error}). It works until you quit "
-"DegenView."
+"Tesse BigChart."
 msgstr ""
 
 #: src/workspace/drawing/content.rs
@@ -16662,7 +16662,7 @@ msgstr ""
 
 #: src/service/update/install/portable_binary.rs
 msgid ""
-"The previous DegenView is still running. Close it, then open DegenView again."
+"The previous Tesse BigChart is still running. Close it, then open Tesse BigChart again."
 msgstr ""
 
 #: src/ui/chart/settings/canvas.rs
@@ -16740,13 +16740,13 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "The saved MCP credentials do not match the seal kept in secure storage, so "
-"they were changed outside DegenView. The server stays off."
+"they were changed outside Tesse BigChart. The server stays off."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
 "The saved MCP credentials do not match the seal kept in the Keychain, so they "
-"were changed outside DegenView. The server stays off."
+"were changed outside Tesse BigChart. The server stays off."
 msgstr ""
 
 #: src/host/mcp/confirmation.rs
@@ -17204,13 +17204,13 @@ msgstr ""
 
 #: src/service/system/entitlements.rs
 msgid ""
-"This copy of DegenView is not signed for iCloud. Install a release downloaded "
-"from the DegenView website."
+"This copy of Tesse BigChart is not signed for iCloud. Install a release downloaded "
+"from the Tesse BigChart website."
 msgstr ""
 
 #: src/service/update/code_signature.rs
 msgid ""
-"This copy of DegenView is not signed with a Developer ID, so it cannot update "
+"This copy of Tesse BigChart is not signed with a Developer ID, so it cannot update "
 "itself."
 msgstr ""
 
@@ -17258,7 +17258,7 @@ msgstr ""
 
 #: src/ui/settings/brokers.rs
 msgid ""
-"This key can move funds. DegenView never moves funds and does not need that: "
+"This key can move funds. Tesse BigChart never moves funds and does not need that: "
 "create a key without the Transfer permission and use that instead."
 msgstr ""
 
@@ -17298,7 +17298,7 @@ msgstr[1] ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"This permanently removes what DegenView synced to your private iCloud storage."
+"This permanently removes what Tesse BigChart synced to your private iCloud storage."
 msgstr ""
 
 #: src/ui/tradingview/words.rs
@@ -17395,7 +17395,7 @@ msgstr ""
 
 #: src/host/snapshot/mod.rs
 msgid ""
-"This snapshot host is not in this version of DegenView. Choose another in "
+"This snapshot host is not in this version of Tesse BigChart. Choose another in "
 "Settings ▸ Snapshots."
 msgstr ""
 
@@ -17442,7 +17442,7 @@ msgid "Three quarters by"
 msgstr ""
 
 #: src/ui/settings/broker_words.rs
-msgid "Tick View, and Trade only if you want to place orders from DegenView."
+msgid "Tick View, and Trade only if you want to place orders from Tesse BigChart."
 msgstr ""
 
 #: src/ui/portfolio/asset_picker.rs
@@ -17540,12 +17540,12 @@ msgid "To"
 msgstr ""
 
 #: src/workspace/chart/snapshot/mod.rs
-msgid "To share this chart, DegenView uploads its image to {destination}."
+msgid "To share this chart, Tesse BigChart uploads its image to {destination}."
 msgstr ""
 
 #: src/ui/drawing/content/sheet.rs
 msgid ""
-"To show its text and the author's picture, DegenView sends this post's link to"
+"To show its text and the author's picture, Tesse BigChart sends this post's link to"
 " {host}, asks X's embed service for the author's picture and downloads it from"
 " X's image server. The few lines and the picture it gets back are kept on the "
 "card. Nothing else is sent: no account, no cookies, nothing about your charts."
@@ -18086,7 +18086,7 @@ msgid "Update"
 msgstr ""
 
 #: src/model/chart/object_tree.rs
-msgid "Update DegenView to see it"
+msgid "Update Tesse BigChart to see it"
 msgstr ""
 
 #: src/ui/chart/settings/templates/mod.rs
@@ -18102,7 +18102,7 @@ msgid "Update from this chart"
 msgstr ""
 
 #: src/ui/window/update_sheet/mod.rs
-msgid "Update to DegenView {version}"
+msgid "Update to Tesse BigChart {version}"
 msgstr ""
 
 #: src/ui/chart/settings/templates/mod.rs
@@ -18123,7 +18123,7 @@ msgstr ""
 
 #: src/service/update/install/app_bundle.rs
 #: src/service/update/install/portable_binary.rs
-msgid "Updated, but could not restart: {error}. Reopen DegenView."
+msgid "Updated, but could not restart: {error}. Reopen Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/about.rs
@@ -18135,7 +18135,7 @@ msgid "Updating"
 msgstr ""
 
 #: src/ui/settings/about.rs
-msgid "Updating DegenView…"
+msgid "Updating Tesse BigChart…"
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
@@ -18505,7 +18505,7 @@ msgstr ""
 
 #: src/ui/settings/broker_words.rs
 msgid ""
-"View lets DegenView read balances and orders. Trade lets it place and cancel "
+"View lets Tesse BigChart read balances and orders. Trade lets it place and cancel "
 "orders. Transfer is never needed."
 msgstr ""
 
@@ -18840,25 +18840,25 @@ msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked DegenView to do, newest first. Kept on this Mac "
+"What connected clients asked Tesse BigChart to do, newest first. Kept on this Mac "
 "only, and holds ids and results, never what a request contained."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked DegenView to do, newest first. Kept on this "
+"What connected clients asked Tesse BigChart to do, newest first. Kept on this "
 "computer only, and holds ids and results, never what a request contained."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked DegenView to do. Kept on this Mac only; it holds "
+"What connected clients asked Tesse BigChart to do. Kept on this Mac only; it holds "
 "ids and results, never what a request contained."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked DegenView to do. Kept on this computer only; it "
+"What connected clients asked Tesse BigChart to do. Kept on this computer only; it "
 "holds ids and results, never what a request contained."
 msgstr ""
 
@@ -18915,7 +18915,7 @@ msgstr ""
 #: src/ui/settings/ai.rs
 msgid ""
 "When you ask the assistant for a change, the open script and your message are "
-"sent to {provider} with your key. DegenView has no server in between, and you "
+"sent to {provider} with your key. Tesse BigChart has no server in between, and you "
 "pay {provider} for the usage."
 msgstr ""
 
@@ -19137,7 +19137,7 @@ msgstr ""
 
 #: src/ui/settings/snapshots.rs
 msgid ""
-"You agreed to upload to {hosts}. DegenView asks again for any other host."
+"You agreed to upload to {hosts}. Tesse BigChart asks again for any other host."
 msgstr ""
 
 #: src/model/editor_theme/theme/mod.rs
@@ -19177,7 +19177,7 @@ msgid "Your changes will be lost if you close this tab without saving."
 msgstr ""
 
 #: src/pine_studio/library/unsaved.rs
-msgid "Your changes will be lost if you quit DegenView without saving."
+msgid "Your changes will be lost if you quit Tesse BigChart without saving."
 msgstr ""
 
 #: src/ui/workspace/layout_prompts.rs
@@ -19186,7 +19186,7 @@ msgstr ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"Your data is stored in your private iCloud storage for DegenView, tied to your"
+"Your data is stored in your private iCloud storage for Tesse BigChart, tied to your"
 " Apple Account. Pine scripts are synced as written, so remove any secrets you "
 "pasted into them."
 msgstr ""
@@ -19434,7 +19434,7 @@ msgid "iCloud Sync did not start: could not set up this Mac ({error})."
 msgstr ""
 
 #: src/host/sync/mod.rs
-msgid "iCloud Sync is not included in this build of DegenView."
+msgid "iCloud Sync is not included in this build of Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -19442,7 +19442,7 @@ msgid "iCloud Sync isn't available"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "iCloud already has DegenView data"
+msgid "iCloud already has Tesse BigChart data"
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -19450,7 +19450,7 @@ msgid "iCloud environment"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "iCloud has no DegenView data yet"
+msgid "iCloud has no Tesse BigChart data yet"
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -19897,8 +19897,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/ui/tradingview/words.rs
-msgid "{count} Fibonacci or Gann drawing uses DegenView’s levels"
-msgid_plural "{count} Fibonacci or Gann drawings use DegenView’s levels"
+msgid "{count} Fibonacci or Gann drawing uses Tesse BigChart’s levels"
+msgid_plural "{count} Fibonacci or Gann drawings use Tesse BigChart’s levels"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -20824,13 +20824,13 @@ msgstr ""
 
 #: src/service/update/install/portable_binary.rs
 msgid ""
-"{folder} is not writable. Install DegenView in a folder you own, such as "
+"{folder} is not writable. Install Tesse BigChart in a folder you own, such as "
 "~/.local/bin."
 msgstr ""
 
 #: src/service/update/install/portable_binary.rs
 msgid ""
-"{folder} is not writable. Move DegenView to a folder you own, such as "
+"{folder} is not writable. Move Tesse BigChart to a folder you own, such as "
 "Documents."
 msgstr ""
 
@@ -21293,7 +21293,7 @@ msgid "{provider} refused your API key. Check it in Settings"
 msgstr ""
 
 #: src/service/provider_message.rs
-msgid "{provider} sent an answer DegenView could not read"
+msgid "{provider} sent an answer Tesse BigChart could not read"
 msgstr ""
 
 #: src/ui/portfolio/empty.rs
@@ -21673,7 +21673,7 @@ msgid "{venue} could not be searched"
 msgstr ""
 
 #: src/ui/portfolio/history_notice.rs
-msgid "{venue} could not give prices for {assets}. DegenView tries again later."
+msgid "{venue} could not give prices for {assets}. Tesse BigChart tries again later."
 msgstr ""
 
 #: src/ui/portfolio/history_notice.rs
@@ -21712,7 +21712,7 @@ msgstr ""
 #: src/ui/portfolio/history_notice.rs
 msgid ""
 "{venue} refused the request for {assets}: it is not available in every "
-"country, and it refuses a client that asks too often. DegenView tries again "
+"country, and it refuses a client that asks too often. Tesse BigChart tries again "
 "later."
 msgstr ""
 

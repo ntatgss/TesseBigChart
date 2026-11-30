@@ -36,7 +36,7 @@ pub fn app_icon() -> std::sync::Arc<egui::IconData> {
     use std::sync::{Arc, OnceLock};
     static ICON: OnceLock<Arc<egui::IconData>> = OnceLock::new();
     Arc::clone(ICON.get_or_init(|| {
-        let bytes = include_bytes!("../../../assets/brand/DegenView-512-rounded.png");
+        let bytes = include_bytes!("../../../assets/brand/TesseBigChart.png");
         Arc::new(eframe::icon_data::from_png_bytes(bytes).expect("the bundled icon decodes"))
     }))
 }

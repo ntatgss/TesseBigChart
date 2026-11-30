@@ -13,12 +13,13 @@ use degenview_market_core::calendar::civil_from_days;
 use eframe::egui::{self, Color32, Rect, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 use std::time::{Duration, UNIX_EPOCH};
 
-pub const NAME: &str = "DegenView";
+pub const NAME: &str = "Tesse BigChart";
 pub const LICENSE: &str = "GPL-3.0-only";
 pub const REPOSITORY_URL: &str = "https://github.com/degenview/degenview";
 pub const DONATION_URL: &str = crate::ui::window::tab_bar::COFFEE_URL;
 pub const DOCS_URL: &str = crate::ui::window::tab_bar::DOCS_URL;
 
+const SHOW_UPSTREAM_DETAILS: bool = false;
 const MAX_WIDTH: f32 = 480.0;
 const ROW_HEIGHT: f32 = 44.0;
 const ROW_PADDING: f32 = 14.0;
@@ -70,7 +71,7 @@ pub fn header_subtitle(build_ms: Option<i64>) -> String {
     }
 }
 
-/// One line for bug reports: "DegenView 0.1.0 (59d2aa59f) · built Oct 11, 2026 at 02:14".
+/// One line for bug reports: "Tesse BigChart 0.1.0 (59d2aa59f) · built Oct 11, 2026 at 02:14".
 pub fn clipboard_summary(build_ms: Option<i64>) -> String {
     match build_ms {
         Some(ms) => {
@@ -114,11 +115,13 @@ pub fn show(ui: &mut Ui, updates: &UpdateHost) -> Outcome {
                         ui.set_width(width);
                         ui.spacing_mut().item_spacing = Vec2::ZERO;
                         header(ui, build);
-                        ui.add_space(20.0);
-                        outcome.quit = update_status_card(ui, updates, &mut outcome.channel);
-                        if updates.channel() == Channel::ReleaseCandidate {
-                            ui.add_space(10.0);
-                            channel_warning(ui);
+                        if SHOW_UPSTREAM_DETAILS {
+                            ui.add_space(20.0);
+                            outcome.quit = update_status_card(ui, updates, &mut outcome.channel);
+                            if updates.channel() == Channel::ReleaseCandidate {
+                                ui.add_space(10.0);
+                                channel_warning(ui);
+                            }
                         }
                         ui.add_space(24.0);
                         group(ui, |ui| {
@@ -136,56 +139,60 @@ pub fn show(ui: &mut Ui, updates: &UpdateHost) -> Outcome {
                                     ));
                                 },
                             );
-                            divider(ui);
-                            row(
-                                ui,
-                                Icon::InfoCircle,
-                                Color32::from_rgb(94, 92, 230),
-                                tr!("Build Info"),
-                                |ui| {
-                                    copy_button(ui, build);
-                                    ui.add_space(6.0);
-                                    ui.label(
-                                        kit::text(
-                                            BUILD_ID,
-                                            kit::size::CAPTION + 1.0,
-                                            kit::REGULAR,
-                                            theme::text_tertiary(),
-                                        )
-                                        .monospace(),
-                                    );
-                                },
-                            );
+                            if SHOW_UPSTREAM_DETAILS {
+                                divider(ui);
+                                row(
+                                    ui,
+                                    Icon::InfoCircle,
+                                    Color32::from_rgb(94, 92, 230),
+                                    tr!("Build Info"),
+                                    |ui| {
+                                        copy_button(ui, build);
+                                        ui.add_space(6.0);
+                                        ui.label(
+                                            kit::text(
+                                                BUILD_ID,
+                                                kit::size::CAPTION + 1.0,
+                                                kit::REGULAR,
+                                                theme::text_tertiary(),
+                                            )
+                                            .monospace(),
+                                        );
+                                    },
+                                );
+                            }
                         });
-                        ui.add_space(24.0);
-                        group(ui, |ui| {
-                            link_row(
-                                ui,
-                                egui::include_image!("../../../assets/brand/docs.svg"),
-                                Color32::from_rgb(24, 23, 23),
-                                tr!("Documentation"),
-                                tr!("User guide for every feature"),
-                                DOCS_URL,
-                            );
-                            divider(ui);
-                            link_row(
-                                ui,
-                                egui::include_image!("../../../assets/brand/github.svg"),
-                                Color32::from_rgb(24, 23, 23),
-                                "GitHub",
-                                tr!("Source code, issues and releases"),
-                                REPOSITORY_URL,
-                            );
-                            divider(ui);
-                            link_row(
-                                ui,
-                                egui::include_image!("../../../assets/brand/buymeacoffee.png"),
-                                Color32::WHITE,
-                                tr!("Support DegenView"),
-                                tr!("Buy me a coffee. It keeps development going"),
-                                DONATION_URL,
-                            );
-                        });
+                        if SHOW_UPSTREAM_DETAILS {
+                            ui.add_space(24.0);
+                            group(ui, |ui| {
+                                link_row(
+                                    ui,
+                                    egui::include_image!("../../../assets/brand/docs.svg"),
+                                    Color32::from_rgb(24, 23, 23),
+                                    tr!("Documentation"),
+                                    tr!("User guide for every feature"),
+                                    DOCS_URL,
+                                );
+                                divider(ui);
+                                link_row(
+                                    ui,
+                                    egui::include_image!("../../../assets/brand/github.svg"),
+                                    Color32::from_rgb(24, 23, 23),
+                                    "GitHub",
+                                    tr!("Source code, issues and releases"),
+                                    REPOSITORY_URL,
+                                );
+                                divider(ui);
+                                link_row(
+                                    ui,
+                                    egui::include_image!("../../../assets/brand/buymeacoffee.png"),
+                                    Color32::WHITE,
+                                    tr!("Support Tesse BigChart"),
+                                    tr!("Buy me a coffee. It keeps development going"),
+                                    DONATION_URL,
+                                );
+                            });
+                        }
                         ui.add_space(24.0);
                         let copyright = kit::galley(
                             ui,
@@ -200,6 +207,23 @@ pub fn show(ui: &mut Ui, updates: &UpdateHost) -> Outcome {
                         ui.painter().galley(
                             pos2(line.center().x - copyright.size().x / 2.0, line.top()),
                             copyright,
+                            theme::text_tertiary(),
+                        );
+                        let tesse_copyright = kit::galley(
+                            ui,
+                            tr!("Copyright © 2026 Tesse Technology. Changes to Tesse BigChart."),
+                            kit::size::CAPTION + 0.5,
+                            kit::REGULAR,
+                            theme::text_tertiary(),
+                            width,
+                        );
+                        let (line, _) = ui.allocate_exact_size(
+                            vec2(width, tesse_copyright.size().y),
+                            Sense::hover(),
+                        );
+                        ui.painter().galley(
+                            pos2(line.center().x - tesse_copyright.size().x / 2.0, line.top()),
+                            tesse_copyright,
                             theme::text_tertiary(),
                         );
                     },
@@ -238,7 +262,7 @@ fn card(view: &UpdateView) -> Card {
             Glyph::Spinner,
         ),
         Phase::UpToDate => (
-            tr!("DegenView is up to date").to_owned(),
+            tr!("Tesse BigChart is up to date").to_owned(),
             tr!(
                 "You're on the latest version, {version}.",
                 version = VERSION
@@ -247,28 +271,31 @@ fn card(view: &UpdateView) -> Card {
             Glyph::Icon(Icon::Check),
         ),
         Phase::Available { version, note, .. } => (
-            tr!("DegenView {version} is available", version = version),
+            tr!("Tesse BigChart {version} is available", version = version),
             note.clone()
                 .unwrap_or_else(|| tr!("You're on version {version}.", version = VERSION)),
             kit::ORANGE,
             Glyph::Icon(Icon::ArrowUp),
         ),
         Phase::Installing(progress) => (
-            tr!("Updating DegenView…").to_owned(),
+            tr!("Updating Tesse BigChart…").to_owned(),
             progress.stage.label().to_owned(),
             kit::ORANGE,
             Glyph::Spinner,
         ),
         Phase::Ready { version } => (
-            tr!("DegenView {version} is ready", version = version),
-            tr!("Restart DegenView to finish updating.").to_owned(),
+            tr!("Tesse BigChart {version} is ready", version = version),
+            tr!("Restart Tesse BigChart to finish updating.").to_owned(),
             kit::ORANGE,
             Glyph::Icon(Icon::Cycle),
         ),
         Phase::InstallFailed {
             version, message, ..
         } => (
-            tr!("Couldn't update to DegenView {version}", version = version),
+            tr!(
+                "Couldn't update to Tesse BigChart {version}",
+                version = version
+            ),
             message.clone(),
             kit::RED,
             Glyph::Mark("!"),
@@ -801,10 +828,12 @@ fn header(ui: &mut Ui, build: Option<i64>) {
         .as_shape(icon.shrink(8.0), 14.0),
     );
     // Rounded like a macOS app icon.
-    egui::Image::new(egui::include_image!("../../../assets/brand/app_icon.png"))
-        .fit_to_exact_size(icon.size())
-        .corner_radius(16.0)
-        .paint_at(ui, icon);
+    egui::Image::new(egui::include_image!(
+        "../../../assets/brand/TesseBigChart.png"
+    ))
+    .fit_to_exact_size(icon.size())
+    .corner_radius(16.0)
+    .paint_at(ui, icon);
     let left = icon.right() + 16.0;
     let name = kit::galley(
         ui,
@@ -1071,11 +1100,11 @@ mod tests {
         assert_eq!(header_subtitle(None), format!("Version {VERSION}"));
         assert_eq!(
             clipboard_summary(None),
-            format!("DegenView {VERSION} ({BUILD_ID})")
+            format!("Tesse BigChart {VERSION} ({BUILD_ID})")
         );
         assert_eq!(
             clipboard_summary(Some(ms)),
-            format!("DegenView {VERSION} ({BUILD_ID}) · built Oct 11, 2026 at 02:14")
+            format!("Tesse BigChart {VERSION} ({BUILD_ID}) · built Oct 11, 2026 at 02:14")
         );
     }
 
@@ -1166,7 +1195,7 @@ mod tests {
             url: String::new(),
             message: "Checksum mismatch.".to_owned(),
         }));
-        assert_eq!(failed.headline, "Couldn't update to DegenView 9.9.9");
+        assert_eq!(failed.headline, "Couldn't update to Tesse BigChart 9.9.9");
         assert_eq!(failed.detail, "Checksum mismatch.");
         assert_eq!(failed.tint, kit::RED);
         assert_eq!(card(&view(Phase::UpToDate)).tint, UP_TO_DATE);

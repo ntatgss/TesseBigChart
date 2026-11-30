@@ -110,7 +110,7 @@ enum Copied {
 pub fn connection_json(endpoint: &str, token: Option<&str>) -> String {
     let value = serde_json::json!({
         "mcpServers": {
-            "degenview": {
+            "tesse_bigchart": {
                 "type": "http",
                 "url": endpoint,
                 "headers": {

@@ -65,7 +65,7 @@ pub fn run_gui_with(
     // drawn as it is, so it comes with its corners (`tools/round-icon.py`).
     #[cfg(target_os = "macos")]
     let icon = inset_macos_icon(eframe::icon_data::from_png_bytes(include_bytes!(
-        "../assets/brand/DegenView-512.png"
+        "../assets/brand/TesseBigChart.png"
     ))?);
     #[cfg(not(target_os = "macos"))]
     let icon = ui::window::chrome::app_icon();
@@ -77,7 +77,7 @@ pub fn run_gui_with(
         let options = eframe::NativeOptions {
             wgpu_options: graphics.configure(eframe::NativeOptions::default().wgpu_options),
             viewport: egui::ViewportBuilder::default()
-                .with_title("DegenView")
+                .with_title("Tesse BigChart")
                 .with_app_id(ui::window::chrome::APP_ID)
                 // The surface is shared by every window, and eframe reads whether it may be
                 // transparent from this first one (`ui::window::corners`).
@@ -98,7 +98,7 @@ pub fn run_gui_with(
         let ready = renderer_ready.clone();
         let (store, sync) = (store.clone(), sync.clone());
         let result = eframe::run_native(
-            "DegenView",
+            "Tesse BigChart",
             options,
             Box::new(move |creation| {
                 ready.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -266,7 +266,7 @@ mod icon_tests {
     #[test]
     fn dock_icon_keeps_standard_margin_and_rounded_corners() {
         let icon =
-            eframe::icon_data::from_png_bytes(include_bytes!("../assets/brand/DegenView-512.png"))
+            eframe::icon_data::from_png_bytes(include_bytes!("../assets/brand/TesseBigChart.png"))
                 .unwrap();
         let (w, h) = (icon.width as usize, icon.height as usize);
         let icon = inset_macos_icon(icon);

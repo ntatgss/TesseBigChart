@@ -3,7 +3,7 @@
 #
 #   tools/windows-installer.sh <tag> <path-to-degenview.exe> [x64|arm64]
 #
-# Writes dist/DegenView-<tag>-windows-<arch>-setup.exe (arch defaults to x64: the CPU the exe is built
+# Writes dist/TesseBigChart-<tag>-windows-<arch>-setup.exe (arch defaults to x64: the CPU the exe is built
 # for, which decides what Windows the installer accepts). Runs in Git Bash on a Windows runner with Inno
 # Setup installed (`choco install innosetup`); the release workflow and the installer check share it
 # so they cannot drift.
@@ -31,7 +31,7 @@ done
 
 # Git Bash would rewrite the /D switches as paths.
 export MSYS2_ARG_CONV_EXCL='*'
-out="dist/DegenView-${tag}-windows-${arch}-setup.exe"
+out="dist/TesseBigChart-${tag}-windows-${arch}-setup.exe"
 rm -f "$out"
 "$iscc" /Q "/DAppVersion=${version}" "/DTag=${tag}" "/DArch=${arch}" \
   "/DExePath=$(cygpath -w "$(realpath "$exe")")" \

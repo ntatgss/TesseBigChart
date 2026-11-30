@@ -382,7 +382,7 @@ jobs:
           cargo build --release --locked
           mkdir -p dist
           # The built-in fonts are under the SIL OFL, which wants its text to come with them.
-          7z a "dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.zip" ./target/release/degenview.exe \
+          7z a "dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.zip" ./target/release/TesseBigChart.exe \
             ./assets/fonts/OFL-JetBrainsMono.txt ./assets/fonts/OFL-NotoSansSymbols2.txt ./assets/fonts/OFL-Inter.txt ./assets/fonts/OFL-NotoSansSC.txt ./assets/fonts/README.md
 
       # A per-user installer around the same exe (packaging/windows/degenview.iss). Its name ends
@@ -395,7 +395,7 @@ jobs:
         run: |
           choco install innosetup --version "$INNO_SETUP_VERSION" -y --no-progress
           # `windows-x64` / `windows-arm64`: the part after the dash is the installer's architecture.
-          ./tools/windows-installer.sh "$RELEASE_TAG" target/release/degenview.exe "${MATRIX_NAME#windows-}"
+          ./tools/windows-installer.sh "$RELEASE_TAG" target/release/TesseBigChart.exe "${MATRIX_NAME#windows-}"
 
       # The in-app updater picks this tarball by its `-linux-<arch>.tar.gz` suffix and unpacks only
       # `./degenview` from its root (`update::archive::extract_tar_gz_binary`); keep both.
@@ -405,9 +405,9 @@ jobs:
           cargo build --release --locked
           # Fail the release rather than ship a binary that will not start on the oldest distro we
           # support, which is what moving this job off the 22.04 runner would do.
-          python3 tools/check-glibc.py target/release/degenview
+          python3 tools/check-glibc.py target/release/TesseBigChart
           mkdir -p dist pkg
-          cp target/release/degenview pkg/
+          cp target/release/TesseBigChart pkg/degenview
           cp assets/brand/DegenView-512-rounded.png pkg/degenview.png
           cp packaging/degenview.desktop pkg/
           # The built-in fonts are under the SIL OFL, which wants its text to come with them.
@@ -502,8 +502,8 @@ jobs:
             echo "| macOS (dmg) | x64 | [DegenView-${RELEASE_TAG}-macos-x64.dmg](${base}/DegenView-${RELEASE_TAG}-macos-x64.dmg) |"
             echo "| macOS (zip) | arm64 | [DegenView-${RELEASE_TAG}-macos-arm64.zip](${base}/DegenView-${RELEASE_TAG}-macos-arm64.zip) |"
             echo "| macOS (zip) | x64 | [DegenView-${RELEASE_TAG}-macos-x64.zip](${base}/DegenView-${RELEASE_TAG}-macos-x64.zip) |"
-            echo "| Windows (installer) | x64 | [DegenView-${RELEASE_TAG}-windows-x64-setup.exe](${base}/DegenView-${RELEASE_TAG}-windows-x64-setup.exe) |"
-            echo "| Windows (installer) | arm64 | [DegenView-${RELEASE_TAG}-windows-arm64-setup.exe](${base}/DegenView-${RELEASE_TAG}-windows-arm64-setup.exe) |"
+            echo "| Windows (installer) | x64 | [TesseBigChart-${RELEASE_TAG}-windows-x64-setup.exe](${base}/TesseBigChart-${RELEASE_TAG}-windows-x64-setup.exe) |"
+            echo "| Windows (installer) | arm64 | [TesseBigChart-${RELEASE_TAG}-windows-arm64-setup.exe](${base}/TesseBigChart-${RELEASE_TAG}-windows-arm64-setup.exe) |"
             echo "| Windows (portable) | x64 | [DegenView-${RELEASE_TAG}-windows-x64.zip](${base}/DegenView-${RELEASE_TAG}-windows-x64.zip) |"
             echo "| Windows (portable) | arm64 | [DegenView-${RELEASE_TAG}-windows-arm64.zip](${base}/DegenView-${RELEASE_TAG}-windows-arm64.zip) |"
             echo "| Linux (tar.gz) | x64 | [DegenView-${RELEASE_TAG}-linux-x64.tar.gz](${base}/DegenView-${RELEASE_TAG}-linux-x64.tar.gz) |"

@@ -16,7 +16,7 @@ use eframe::egui::{self, Id, Pos2, Rect, Ui, vec2};
 fn connection_json_names_the_endpoint_and_never_invents_a_token() {
     let with_token = connection_json("http://127.0.0.1:8765/mcp", Some("dvmcp_abc"));
     let parsed: serde_json::Value = serde_json::from_str(&with_token).unwrap();
-    let server = &parsed["mcpServers"]["degenview"];
+    let server = &parsed["mcpServers"]["tesse_bigchart"];
     assert_eq!(server["url"], "http://127.0.0.1:8765/mcp");
     assert_eq!(server["headers"]["Authorization"], "Bearer dvmcp_abc");
 

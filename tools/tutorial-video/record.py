@@ -101,7 +101,7 @@ def main():
     parser.add_argument("tutorial")
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--beats", type=int)
-    parser.add_argument("--bin", default=os.environ.get("DEGENVIEW_BIN", str(REPO / "target/release/degenview")))
+    parser.add_argument("--bin", default=os.environ.get("DEGENVIEW_BIN", str(REPO / "target/release/TesseBigChart")))
     args = parser.parse_args()
     tutorial = load_tutorial(args.tutorial)
     work = work_dir(tutorial.NAME)

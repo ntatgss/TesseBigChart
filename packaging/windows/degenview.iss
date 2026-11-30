@@ -9,7 +9,7 @@
   #error Pass /DTag=<release tag>, for example v0.6.0-rc.12
 #endif
 #ifndef ExePath
-  #error Pass /DExePath=<path to degenview.exe>
+  #error Pass /DExePath=<path to TesseBigChart.exe>
 #endif
 ; The CPU the exe in ExePath is built for. One script makes both installers; they share the AppId below,
 ; so installing the arm64 one over an x64 install is an in-place move to the native build.
@@ -31,23 +31,22 @@
 ; makes the next installer install beside the old one instead of over it. The app writes the same
 ; id (`INSTALLER_APP_ID` in src/service/update/install/installed_version.rs, kept in step by a test) to keep
 ; the displayed version current after a self-update.
-AppId={{79717C79-2D1E-4206-B25A-F3E626438640}
-AppName=DegenView
+AppId={{2A6BEE51-5C82-4D07-A86E-E8AF0BFD1C40}
+AppName=Tesse BigChart
 AppVersion={#AppVersion}
-AppPublisher=Nico Oelgart
-AppPublisherURL=https://github.com/degenview/degenview
-AppSupportURL=https://github.com/degenview/degenview/issues
+AppPublisher=Tesse
+AppPublisherURL=https://tesse.tech
 ; Per-user only, on purpose. With no admin rights {autopf} is %LOCALAPPDATA%\Programs, a folder the
 ; app can write to, which is what the self-updater needs; an all-users install under Program Files
 ; could not update itself. So there is no PrivilegesRequiredOverridesAllowed.
 PrivilegesRequired=lowest
-DefaultDirName={autopf}\DegenView
+DefaultDirName={autopf}\Tesse BigChart
 DisableProgramGroupPage=yes
 ArchitecturesAllowed={#ArchAllowed}
 ArchitecturesInstallIn64BitMode={#ArchAllowed}
 LicenseFile=..\..\LICENSE.md
-SetupIconFile=..\..\assets\brand\DegenView.ico
-UninstallDisplayIcon={app}\degenview.exe
+SetupIconFile=..\..\assets\brand\TesseBigChart.ico
+UninstallDisplayIcon={app}\TesseBigChart.exe
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -55,7 +54,7 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 OutputDir=..\..\dist
-OutputBaseFilename=DegenView-{#Tag}-windows-{#Arch}-setup
+OutputBaseFilename=TesseBigChart-{#Tag}-windows-{#Arch}-setup
 ShowLanguageDialog=auto
 
 [Languages]
@@ -74,7 +73,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; The exe carries no version resource, so Inno cannot compare versions: install what this setup holds.
-Source: "{#ExePath}"; DestDir: "{app}"; DestName: "degenview.exe"; Flags: ignoreversion
+Source: "{#ExePath}"; DestDir: "{app}"; DestName: "TesseBigChart.exe"; Flags: ignoreversion
+Source: "..\..\LICENSE.md"; DestDir: "{app}\licenses"; DestName: "GPL-3.0.md"; Flags: ignoreversion
 ; The fonts built into the app are under the SIL OFL, which wants its text to come with them.
 Source: "..\..\assets\fonts\OFL-JetBrainsMono.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "..\..\assets\fonts\OFL-NotoSansSymbols2.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
@@ -83,11 +83,11 @@ Source: "..\..\assets\fonts\OFL-NotoSansSC.txt"; DestDir: "{app}\licenses"; Flag
 Source: "..\..\assets\fonts\README.md"; DestDir: "{app}\licenses"; DestName: "FONTS.md"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\DegenView"; Filename: "{app}\degenview.exe"
-Name: "{autodesktop}\DegenView"; Filename: "{app}\degenview.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Tesse BigChart"; Filename: "{app}\TesseBigChart.exe"
+Name: "{autodesktop}\Tesse BigChart"; Filename: "{app}\TesseBigChart.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\degenview.exe"; Description: "{cm:LaunchProgram,DegenView}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\TesseBigChart.exe"; Description: "{cm:LaunchProgram,Tesse BigChart}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 ; What the self-updater leaves next to the exe. The user's data (%APPDATA%\es.nico.degenview) and

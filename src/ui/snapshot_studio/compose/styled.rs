@@ -28,7 +28,7 @@ pub const RESTYLE: Restyle = Restyle {
 };
 
 /// The mark's picture: the application's icon.
-const APP_ICON: &[u8] = include_bytes!("../../../../assets/brand/app_icon.png");
+const APP_ICON: &[u8] = include_bytes!("../../../../assets/brand/TesseBigChart.png");
 
 /// The rest of the title block's proportions, as shares of its height.
 const TITLE_SHARE: f32 = 0.31;
@@ -192,7 +192,7 @@ fn paint_mark(painter: &Painter, rect: Rect, from: f32, style: &CanvasStyle) {
     let diameter = rect.height();
     let name = kit::galley_on(
         painter,
-        "DegenView",
+        "Tesse BigChart",
         diameter * WORDMARK_SHARE,
         SEMIBOLD,
         ink_on(style.fill).gamma_multiply(MARK_OPACITY),

@@ -155,7 +155,7 @@ jobs:
         run: |
           cargo build --locked --features icloud
           ! otool -L target/debug/degenview-alert-agent | grep -q libswift
-          otool -L target/debug/degenview | grep -q libswiftCloudKit
+          otool -L target/debug/TesseBigChart | grep -q libswiftCloudKit
 
   # Formatting and Clippy, warnings as errors, on both desktop platforms the full suite runs on:
   # code used only on one of them shows as dead on the other. `icloud` needs the Swift bridge and
@@ -300,9 +300,9 @@ jobs:
           $env:APPDATA = $data
           $env:LOCALAPPDATA = $data
           $env:DEGENVIEW_NO_KEYCHAIN = '1'
-          $log = Join-Path $data 'es.nico.degenview\startup.log'
-          $crash = Join-Path $data 'es.nico.degenview\crash.log'
-          $process = Start-Process -FilePath (Resolve-Path 'target\release\degenview.exe') -PassThru
+          $log = Join-Path $data 'Tesse BigChart\startup.log'
+          $crash = Join-Path $data 'Tesse BigChart\crash.log'
+          $process = Start-Process -FilePath (Resolve-Path 'target\release\TesseBigChart.exe') -PassThru
           $drawn = $false
           $deadline = (Get-Date).AddSeconds(90)
           while ((Get-Date) -lt $deadline -and -not $process.HasExited) {

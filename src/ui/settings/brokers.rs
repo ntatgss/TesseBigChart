@@ -113,7 +113,7 @@ pub fn permission_rows(permissions: &Permissions) -> Vec<PermissionRow> {
 pub fn permission_advice(permissions: &Permissions) -> Option<&'static str> {
     if permissions.can_transfer {
         Some(tr!(
-            "This key can move funds. DegenView never moves funds and does not need that: create a key without the Transfer permission and use that instead."
+            "This key can move funds. Tesse BigChart never moves funds and does not need that: create a key without the Transfer permission and use that instead."
         ))
     } else if !permissions.can_trade {
         Some(tr!(
@@ -842,7 +842,7 @@ fn poll_operation(descriptor: &'static Descriptor, form: &mut BrokerForm) {
         // A broker that takes no key has nothing to keep: say so instead of "saved".
         (KeyOperation::Saving, Ok(())) if descriptor.credential_fields.is_empty() => {
             StatusMessage::ok(tr!(
-                "Connected. Nothing is saved: connect again after restarting DegenView."
+                "Connected. Nothing is saved: connect again after restarting Tesse BigChart."
             ))
         }
         (KeyOperation::Saving, Ok(())) => StatusMessage::saved_securely(),

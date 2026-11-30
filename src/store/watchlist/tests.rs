@@ -8,6 +8,36 @@ fn item(symbol: &str) -> WatchlistInstrument {
 }
 
 #[test]
+fn default_futures_are_added_once_without_overwriting_user_changes() {
+    let shared = SharedStore::new(std::sync::Mutex::new(Store::open_in_memory().unwrap()));
+    let mut lists = WatchlistStore::new(shared.clone());
+    let favorites = lists.favorites();
+    lists.add_to_list(favorites, item("DOGEUSDT")).unwrap();
+    seed_bigchart_favorites(shared.clone()).unwrap();
+    let mut lists = WatchlistStore::new(shared.clone());
+    let favorites = lists.favorites();
+    let list = lists
+        .lists()
+        .iter()
+        .find(|list| list.id == favorites)
+        .unwrap();
+    assert!(list.contains(&InstrumentId::new(DataSource::Binance, "DOGEUSDT")));
+    for symbol in DEFAULT_FAVORITES {
+        assert!(list.contains(&InstrumentId::new(DataSource::Binance, symbol)));
+    }
+    lists
+        .remove_from_list(
+            favorites,
+            &InstrumentId::new(DataSource::Binance, "BTCUSDT.P"),
+        )
+        .unwrap();
+    seed_bigchart_favorites(shared.clone()).unwrap();
+    let lists = WatchlistStore::new(shared);
+    let list = lists.lists().iter().find(|list| list.is_favorites).unwrap();
+    assert!(!list.contains(&InstrumentId::new(DataSource::Binance, "BTCUSDT.P")));
+}
+
+#[test]
 fn reload_takes_what_another_writer_stored_instead_of_undoing_it() {
     let shared = SharedStore::new(std::sync::Mutex::new(
         Store::open_in_memory().expect("store"),

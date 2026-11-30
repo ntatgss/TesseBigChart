@@ -46,8 +46,8 @@ features=""
 # scripts of the dependency graph never run with it available; it then sets DEGENVIEW_SKIP_BUILD.
 # --locked: the build must use Cargo.lock as committed, never resolve anything new.
 if [ -z "${DEGENVIEW_SKIP_BUILD:-}" ]; then
-    "$CARGO_BIN" build --release --locked $features --bin degenview --bin degenview-alert-agent
-elif [ ! -x target/release/degenview ] || [ ! -x target/release/degenview-alert-agent ]; then
+    "$CARGO_BIN" build --release --locked $features --bin TesseBigChart --bin degenview-alert-agent
+elif [ ! -x target/release/TesseBigChart ] || [ ! -x target/release/degenview-alert-agent ]; then
     echo "DEGENVIEW_SKIP_BUILD is set but target/release has no built binaries" >&2
     exit 1
 fi
@@ -60,7 +60,7 @@ helper_executable="$helper/Contents/MacOS/DegenViewAlertAgent"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 mkdir -p "$helper/Contents/MacOS" "$helper/Contents/Resources"
-cp target/release/degenview "$executable"
+cp target/release/TesseBigChart "$executable"
 cp target/release/degenview-alert-agent "$helper_executable"
 cp assets/brand/DegenView.icns "$app/Contents/Resources/DegenView.icns"
 # The fonts compiled into the app are under the SIL OFL, which wants its text and the copyright

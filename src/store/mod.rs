@@ -38,9 +38,85 @@ pub type SharedStore = Arc<Mutex<Store>>;
 pub fn open_default() -> Result<SharedStore, Box<dyn std::error::Error>> {
     let dir = crate::paths::data_dir().ok_or("cannot locate the application data directory")?;
     std::fs::create_dir_all(&dir)?;
-    Ok(Arc::new(Mutex::new(Store::open(
-        &dir.join("degenview.sqlite"),
-    )?)))
+    let destination = dir.join("bigchart.sqlite");
+    if let Some(legacy) = crate::paths::legacy_data_dir() {
+        migrate_legacy_database(&legacy.join("degenview.sqlite"), &destination)?;
+    }
+    let store = Arc::new(Mutex::new(Store::open(&destination)?));
+    watchlist::seed_bigchart_favorites(store.clone())?;
+    Ok(store)
+}
+
+/// Import a consistent SQLite snapshot, including committed WAL data, without changing the source.
+fn migrate_legacy_database(
+    source: &Path,
+    destination: &Path,
+) -> Result<(), Box<dyn std::error::Error>> {
+    if destination.exists() || !source.is_file() {
+        return Ok(());
+    }
+    let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+        if destination.exists() {
+            return Ok(());
+        }
+        let temporary = destination.with_extension(format!(
+            "migration-{}-{}.sqlite",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_nanos()
+        ));
+        let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+            let connection =
+                Connection::open_with_flags(source, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+            connection.busy_timeout(Duration::from_secs(5))?;
+            let path = temporary
+                .to_str()
+                .ok_or("migration path is not valid Unicode")?;
+            connection.execute("VACUUM INTO ?1", [path])?;
+            match std::fs::hard_link(&temporary, destination) {
+                Ok(()) => (),
+                Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => (),
+                Err(error) => return Err(error.into()),
+            }
+            Ok(())
+        })();
+        let _ = std::fs::remove_file(&temporary);
+        result
+    })();
+    result
+}
+
+#[cfg(test)]
+mod migration_tests {
+    use super::*;
+
+    #[test]
+    fn imports_committed_wal_without_overwriting_the_new_store() {
+        let dir = std::env::temp_dir().join(format!("bigchart-migration-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let source = dir.join("source.sqlite");
+        let dest = dir.join("bigchart.sqlite");
+        let conn = Connection::open(&source).unwrap();
+        conn.pragma_update(None, "journal_mode", "WAL").unwrap();
+        conn.execute_batch("CREATE TABLE sample (value INTEGER); INSERT INTO sample VALUES (42);")
+            .unwrap();
+        migrate_legacy_database(&source, &dest).unwrap();
+        let imported = Connection::open(&dest).unwrap();
+        let value: i64 = imported
+            .query_row("SELECT value FROM sample", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(value, 42);
+        conn.execute("INSERT INTO sample VALUES (43)", []).unwrap();
+        migrate_legacy_database(&source, &dest).unwrap();
+        let count: i64 = imported
+            .query_row("SELECT count(*) FROM sample", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(count, 1);
+        drop(imported);
+        drop(conn);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
 }
 
 /// A row in a document table: a stable id plus an ordered JSON payload.

@@ -17,7 +17,7 @@ permissions:
 env:
   # Keep in step with release.yml.
   INNO_SETUP_VERSION: "6.7.1"
-  APP_ID: "{79717C79-2D1E-4206-B25A-F3E626438640}"
+  APP_ID: "{2A6BEE51-5C82-4D07-A86E-E8AF0BFD1C40}"
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -72,7 +72,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $dir = Join-Path $env:RUNNER_TEMP 'DegenViewRefused'
           $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$($env:APP_ID)_is1"
-          $setup = Get-Item dist\DegenView-v0.0.0-check-windows-x64-setup.exe
+          $setup = Get-Item dist\TesseBigChart-v0.0.0-check-windows-x64-setup.exe
           $run = Start-Process -Wait -PassThru -FilePath $setup.FullName `
             -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$dir"
           Write-Host "exit code $($run.ExitCode)"
@@ -84,10 +84,10 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $setup = Get-Item "dist\DegenView-v0.0.0-check-windows-$($env:ARCH)-setup.exe"
+          $setup = Get-Item "dist\TesseBigChart-v0.0.0-check-windows-$($env:ARCH)-setup.exe"
           $dir = Join-Path $env:RUNNER_TEMP 'DegenViewInstall'
           $key = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$($env:APP_ID)_is1"
-          $data = Join-Path $env:APPDATA 'es.nico.degenview'
+          $data = Join-Path $env:APPDATA 'Tesse BigChart'
           New-Item -Force -ItemType Directory $data | Out-Null
           Set-Content (Join-Path $data 'keep.txt') 'user data'
 
@@ -95,10 +95,10 @@ jobs:
             -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$dir"
 
           foreach ($path in @(
-              "$dir\degenview.exe", "$dir\unins000.exe",
+              "$dir\TesseBigChart.exe", "$dir\unins000.exe",
               "$dir\licenses\OFL-JetBrainsMono.txt", "$dir\licenses\OFL-NotoSansSymbols2.txt", "$dir\licenses\OFL-Inter.txt", "$dir\licenses\OFL-NotoSansSC.txt",
               "$dir\licenses\FONTS.md",
-              "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\DegenView.lnk")) {
+              "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Tesse BigChart.lnk")) {
             if (-not (Test-Path -LiteralPath $path)) { throw "missing after install: $path" }
           }
           $entry = Get-ItemProperty -LiteralPath $key

@@ -314,7 +314,7 @@ impl NotificationSwitch {
                 tr!("Evaluate armed alerts and deliver them when their conditions are met.")
             }
             Self::Sound => tr!("Play an alert sound when a notification is delivered."),
-            Self::InAppBanners => tr!("Show alerts inside DegenView while the app is open."),
+            Self::InAppBanners => tr!("Show alerts inside Tesse BigChart while the app is open."),
             Self::MacosNotifications => {
                 tr!("Send alerts through Notification Center, including in the background.")
             }
@@ -437,7 +437,7 @@ pub fn show(
             page_shell(
                 &mut page,
                 section,
-                tr!("Choose how DegenView looks across every window and chart."),
+                tr!("Choose how Tesse BigChart looks across every window and chart."),
                 |ui| {
                     if let Some(theme) =
                         crate::ui::settings::appearance::body(ui, crate::ui::theme::choice())
@@ -479,7 +479,7 @@ pub fn show(
             page_shell(
                 &mut page,
                 section,
-                tr!("Connect Alpaca to chart US stocks and ETFs in DegenView."),
+                tr!("Connect Alpaca to chart US stocks and ETFs in Tesse BigChart."),
                 |ui| api_keys::alpaca_body(ui, &mut state.api_keys, store),
             );
         }
@@ -488,7 +488,7 @@ pub fn show(
             page_shell(
                 &mut page,
                 section,
-                tr!("Connect Oanda to chart forex, metals and index CFDs in DegenView."),
+                tr!("Connect Oanda to chart forex, metals and index CFDs in Tesse BigChart."),
                 |ui| api_keys::oanda_body(ui, &mut state.api_keys, store),
             );
         }
@@ -537,7 +537,7 @@ pub fn show(
                 &mut page,
                 section,
                 tr!(
-                    "Route DegenView's connections through a proxy, such as the one your VPN or network sets."
+                    "Route Tesse BigChart's connections through a proxy, such as the one your VPN or network sets."
                 ),
                 |ui| {
                     crate::ui::settings::network::body(
@@ -554,7 +554,7 @@ pub fn show(
             page_shell(
                 &mut page,
                 section,
-                tr!("Choose how DegenView delivers price alerts and check on background delivery."),
+                tr!("Choose how Tesse BigChart delivers price alerts and check on background delivery."),
                 |ui| notifications_page(ui, input, &mut actions),
             );
         }
@@ -645,7 +645,7 @@ fn ask_to_restart(
             icon: Icon::Cycle,
             tint: kit::ORANGE,
             title: tr!("Restart to change the language?"),
-            message: tr!("DegenView will close and reopen."),
+            message: tr!("Tesse BigChart will close and reopen."),
             accept: tr!("Restart Now"),
             dismiss: tr!("Later"),
             cautious: false,
@@ -890,7 +890,7 @@ fn notifications_page(ui: &mut egui::Ui, input: &SettingsInput, actions: &mut Ve
     section(
         ui,
         tr!("Background agent"),
-        Some(tr!("Keeps alerts evaluating while DegenView is closed.")),
+        Some(tr!("Keeps alerts evaluating while Tesse BigChart is closed.")),
         |ui| {
             let health = input.health;
             card(ui, |ui| {
@@ -973,7 +973,7 @@ fn notifications_page(ui: &mut egui::Ui, input: &SettingsInput, actions: &mut Ve
             ui.add_space(10.0);
             ui.add(
                 egui::Label::new(kit::text(
-                    tr!("If the background item is disabled or unavailable, alerts keep evaluating while DegenView is open."),
+                    tr!("If the background item is disabled or unavailable, alerts keep evaluating while Tesse BigChart is open."),
                     kit::size::CAPTION + 0.5,
                     kit::REGULAR,
                     theme::text_secondary(),
@@ -1057,7 +1057,7 @@ mod tests {
                     page_shell(
                         &mut page,
                         SettingsSection::Appearance,
-                        "Choose how DegenView looks.",
+                        "Choose how Tesse BigChart looks.",
                         |ui| {
                             crate::ui::settings::appearance::body(ui, theme::choice());
                             ui.add_space(22.0);
@@ -1138,7 +1138,7 @@ mod tests {
                         &mut page,
                         SettingsSection::Appearance,
                         crate::i18n::tr!(
-                            "Choose how DegenView looks across every window and chart."
+                            "Choose how Tesse BigChart looks across every window and chart."
                         ),
                         |ui| {
                             crate::ui::settings::appearance::body(ui, theme::choice());

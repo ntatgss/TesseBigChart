@@ -558,7 +558,7 @@ pub fn coinmarketcap_body(
         theme::text_secondary(),
         tr!("A key is optional"),
         Some(tr!(
-            "CoinMarketCap works without an API key. Adding one gives DegenView higher API rate limits."
+            "CoinMarketCap works without an API key. Adding one gives Tesse BigChart higher API rate limits."
         )),
         None,
     );
