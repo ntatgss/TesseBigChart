@@ -16,7 +16,7 @@ Market data availability varies by provider and symbol. Indicators are analytica
 
 ## Downloads
 
-The Windows x64 installer has been built and tested locally. Public release downloads for Windows, macOS and Linux will be announced on the website once the corresponding packages and source have been verified. Do not use DegenView release binaries as Tesse BigChart.
+The Windows x64 preview (v0.6.0-rc.39) is available from the [download page](https://bigchart.tesse.tech/#download). The page links to the installer, its SHA-256 checksum and the corresponding source. macOS and Linux packages are coming soon.
 
 ## Build from source
 
@@ -33,4 +33,3 @@ On Windows, run this command in a Visual Studio C++ Build Tools environment with
 Tesse BigChart is a modified version of [DegenView](https://github.com/degenview/degenview), originally created by Nico Oelgart and contributors. Tesse Technology modified and rebranded this version in 2026. Copyright notices for the original work remain applicable; Tesse's copyright applies to its own contributions.
 
 The application is distributed under the [GNU General Public License, version 3 only](LICENSE.md) (GPL-3.0-only), without warranty as described in that license. Fonts and other dependencies retain their respective licenses; see [licensing information](docs/licensing.md).
-
