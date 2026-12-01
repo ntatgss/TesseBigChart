@@ -4,6 +4,32 @@ What changed for people who use DegenView, release by release, newest first. `to
 each section from the fragments in `changes/` when it cuts the release, and the app shows the
 sections between your version and the one on offer before it updates.
 
+## 0.6.0-rc.40 (2026-12-01)
+
+### New
+
+- Tesse BigChart keeps its data separately and imports existing charts and settings on first launch.
+- Favorites start with six Binance perpetual markets and keep changes you make later.
+- Charts can be panned further right, until two candles are left on screen
+- Star timeframes in the timeframe picker for one-click access from the toolbar.
+- A script that declares `scale = scale.none` on an overlay is drawn on a hidden scale of its own, so its values no longer stretch the price axis and flatten the candles
+- Pine scripts now get TradingView's warnings when a function such as ta.sma, or a script function that keeps history, is called where a bar can skip it.
+
+### Fixed
+
+- Scrolled back, the price axis and script panes fit the candles and script values on screen instead of the newest ones
+- A script drawing far ahead of the last candle no longer squeezes the candles into part of the chart
+- Dotted lines, including the current price line, show again on non-Retina displays.
+- The price axis fits overlay markers placed at a price and fills between hidden plots, which could be drawn off the chart
+- Script panes fit markers placed at a price and fills between hidden plots, which could be drawn off the pane
+- A Pine script no longer stops with "Field not found" when it reads the history of a function call that is guarded by a check for an empty object.
+- A script that repaints the candles no longer shows a second set of candles for a moment after you switch timeframe, market or chart type.
+- Asking an agent for a script's report no longer returns the numbers of the previous timeframe, market or inputs before the chart has been redrawn.
+- A script that stops partway, for example by running out of time on a long history, no longer draws its boxes, lines and plots far from the candles they belong to.
+- When prices for an asset fail to load, the Portfolio value history now says it is incomplete and why, shows the whole history again once the prices load (even after a restart) and stops asking for markets a venue does not list, instead of leaving the asset out until the transactions are edited.
+- Screenshot Studio no longer shifts the chart sideways when Indicators are switched off
+- The Table view lists a script plot sent to the chart with force_overlay once, and shows very small script values instead of 0.00
+
 ## 0.6.0-rc.39 (2026-11-29)
 
 ### New
