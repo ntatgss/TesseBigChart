@@ -1,4 +1,4 @@
-//! "Is there a newer DegenView?" — asks GitHub for the recent releases of `degenview/degenview`,
+//! Checks GitHub for recent Tesse BigChart releases,
 //! picks the newest one the chosen `Channel` accepts and compares its tag with the running version.
 //! Read-only: it never downloads or installs anything, it only reports where the release page is.
 
@@ -10,13 +10,13 @@ use std::sync::Arc;
 
 /// The recent releases, prereleases included (`/releases/latest` never returns one, and is "the
 /// most recently created stable release", not the highest version).
-const RELEASE_LIST_URL: &str = "https://api.github.com/repos/degenview/degenview/releases";
+const RELEASE_LIST_URL: &str = "https://api.github.com/repos/ntatgss/TesseBigChart/releases";
 /// Releases per page of the list, and how many pages one check reads at most. The list is ordered
 /// by creation, so a run of release candidates can push the newest stable release past page one.
 const PAGE_SIZE: usize = 30;
 const MAX_PAGES: usize = 3;
 /// Where "view release" falls back to when the API reply carries no page URL.
-pub const RELEASES_URL: &str = "https://github.com/degenview/degenview/releases";
+pub const RELEASES_URL: &str = "https://github.com/ntatgss/TesseBigChart/releases";
 
 /// Which releases the updater offers. A channel also takes everything more stable than itself, so
 /// a Release Candidate user moves on to `0.6.0` rather than staying on `0.6.0-rc.2`.
@@ -109,7 +109,7 @@ const MAX_ASSET_BYTES: u64 = 256 * 1024 * 1024;
 /// its own assets for a signed tag, with no workflow run and so no provenance attestation. A
 /// release made by hand is a manual download.
 const RELEASE_AUTHORS: &[&str] = &["github-actions[bot]"];
-const DOWNLOAD_PREFIX: &str = "https://github.com/degenview/degenview/releases/download/";
+const DOWNLOAD_PREFIX: &str = "https://github.com/ntatgss/TesseBigChart/releases/download/";
 
 #[derive(Deserialize)]
 struct ReleaseDto {
@@ -150,14 +150,14 @@ fn platform_suffix() -> Option<&'static str> {
     } else if cfg!(all(target_os = "macos", target_arch = "x86_64")) {
         Some("-macos-x64.zip")
     } else if cfg!(all(windows, target_arch = "x86_64")) {
-        // The zip `release.yml` builds for Windows: `degenview.exe` at its root.
+        // The zip `release.yml` builds for Windows: `TesseBigChart.exe` at its root.
         Some("-windows-x64.zip")
     } else if cfg!(all(windows, target_arch = "aarch64")) {
         // Native ARM64. An x64 build running emulated on Windows on ARM is still x86_64 here, so it
         // keeps taking the x64 zip.
         Some("-windows-arm64.zip")
     } else if cfg!(all(target_os = "linux", target_arch = "x86_64")) {
-        // The tarball `release.yml` builds for Linux: `./degenview` at its root. The Flatpak next to
+        // The tarball `release.yml` builds for Linux: `./tesse-bigchart` at its root. The Flatpak next to
         // it ends `.flatpak` and is never picked; a Flatpak install is refused by `install_target`.
         Some("-linux-x64.tar.gz")
     } else if cfg!(all(target_os = "linux", target_arch = "aarch64")) {
@@ -167,10 +167,10 @@ fn platform_suffix() -> Option<&'static str> {
     }
 }
 
-/// The platform's download for the release tagged `tag`: exactly `DegenView-<tag><suffix>`, as
+/// The platform's download for the release tagged `tag`: exactly `TesseBigChart-<tag><suffix>`, as
 /// `release.yml` names it. A stale or misnamed file that merely ends in the suffix is not offered.
 fn select_asset(assets: Vec<AssetDto>, tag: &str, suffix: Option<&str>) -> Option<ReleaseAsset> {
-    let expected = format!("DegenView-{tag}{}", suffix?);
+    let expected = format!("TesseBigChart-{tag}{}", suffix?);
     let asset = assets.into_iter().find(|asset| asset.name == expected)?;
     let sha256 = asset.digest?.strip_prefix("sha256:")?.to_ascii_lowercase();
     let valid = sha256.len() == 64 && sha256.bytes().all(|byte| byte.is_ascii_hexdigit());
@@ -382,13 +382,13 @@ mod tests {
         .iter()
         .map(|platform| {
             format!(
-                r#"{{"name":"DegenView-{tag}-{platform}","size":10,"digest":"{digest}","browser_download_url":"{DOWNLOAD_PREFIX}{tag}/DegenView-{tag}-{platform}"}}"#
+                r#"{{"name":"TesseBigChart-{tag}-{platform}","size":10,"digest":"{digest}","browser_download_url":"{DOWNLOAD_PREFIX}{tag}/TesseBigChart-{tag}-{platform}"}}"#
             )
         })
         .collect();
         let prerelease = tag.contains('-');
         format!(
-            r#"{{"tag_name":"{tag}","prerelease":{prerelease},"immutable":{immutable},"author":{{"login":"{author}"}},"html_url":"https://github.com/degenview/degenview/releases/tag/{tag}","assets":[{}]}}"#,
+            r#"{{"tag_name":"{tag}","prerelease":{prerelease},"immutable":{immutable},"author":{{"login":"{author}"}},"html_url":"https://github.com/ntatgss/TesseBigChart/releases/tag/{tag}","assets":[{}]}}"#,
             assets.join(",")
         )
     }
@@ -446,7 +446,7 @@ mod tests {
         assert_eq!(release.version, "0.2.0");
         assert_eq!(
             release.url,
-            "https://github.com/degenview/degenview/releases/tag/v0.2.0"
+            "https://github.com/ntatgss/TesseBigChart/releases/tag/v0.2.0"
         );
         assert_eq!(release.manual_only, None);
         // An installable asset exists only on platforms the updater can replace in place.
@@ -716,15 +716,15 @@ mod tests {
         let suffix = Some("-macos-arm64.zip");
         for name in [
             "old-macos-arm64.zip",
-            "DegenView-v0.9.9-macos-arm64.zip",
-            "DegenView-v1.0.0-extra-macos-arm64.zip",
-            "DegenView-1.0.0-macos-arm64.zip",
+            "TesseBigChart-v0.9.9-macos-arm64.zip",
+            "TesseBigChart-v1.0.0-extra-macos-arm64.zip",
+            "TesseBigChart-1.0.0-macos-arm64.zip",
         ] {
             let assets = vec![asset(name, "v1.0.0/a", 5, Some(&digest))];
             assert!(select_asset(assets, "v1.0.0", suffix).is_none(), "{name}");
         }
         let exact = vec![asset(
-            "DegenView-v1.0.0-macos-arm64.zip",
+            "TesseBigChart-v1.0.0-macos-arm64.zip",
             "v1.0.0/a",
             5,
             Some(&digest),
@@ -746,13 +746,13 @@ mod tests {
         let digest = format!("sha256:{}", "AB".repeat(32));
         let assets = vec![
             asset(
-                "DegenView-v1.0.0-macos-x64.zip",
+                "TesseBigChart-v1.0.0-macos-x64.zip",
                 "v1.0.0/x64",
                 10,
                 Some(&digest),
             ),
             asset(
-                "DegenView-v1.0.0-macos-arm64.zip",
+                "TesseBigChart-v1.0.0-macos-arm64.zip",
                 "v1.0.0/arm",
                 20,
                 Some(&digest),
@@ -771,18 +771,22 @@ mod tests {
         let digest = format!("sha256:{}", "ab".repeat(32));
         for order in [[0, 1], [1, 0]] {
             let files = [
-                ("DegenView-v1.0.0-windows-x64-setup.exe", "v1.0.0/setup", 30),
-                ("DegenView-v1.0.0-windows-x64.zip", "v1.0.0/zip", 20),
+                (
+                    "TesseBigChart-v1.0.0-windows-x64-setup.exe",
+                    "v1.0.0/setup",
+                    30,
+                ),
+                ("TesseBigChart-v1.0.0-windows-x64.zip", "v1.0.0/zip", 20),
             ];
             let assets = order
                 .map(|i| asset(files[i].0, files[i].1, files[i].2, Some(&digest)))
                 .into_iter()
                 .collect();
             let picked = select_asset(assets, "v1.0.0", Some("-windows-x64.zip")).unwrap();
-            assert_eq!(picked.name, "DegenView-v1.0.0-windows-x64.zip");
+            assert_eq!(picked.name, "TesseBigChart-v1.0.0-windows-x64.zip");
         }
         let only_setup = vec![asset(
-            "DegenView-v1.0.0-windows-x64-setup.exe",
+            "TesseBigChart-v1.0.0-windows-x64-setup.exe",
             "v1.0.0/setup",
             30,
             Some(&digest),
@@ -796,10 +800,10 @@ mod tests {
     fn each_windows_cpu_takes_only_its_own_zip() {
         let digest = format!("sha256:{}", "ab".repeat(32));
         let files = [
-            "DegenView-v1.0.0-windows-x64-setup.exe",
-            "DegenView-v1.0.0-windows-arm64-setup.exe",
-            "DegenView-v1.0.0-windows-x64.zip",
-            "DegenView-v1.0.0-windows-arm64.zip",
+            "TesseBigChart-v1.0.0-windows-x64-setup.exe",
+            "TesseBigChart-v1.0.0-windows-arm64-setup.exe",
+            "TesseBigChart-v1.0.0-windows-x64.zip",
+            "TesseBigChart-v1.0.0-windows-arm64.zip",
         ];
         for (suffix, expected) in [
             ("-windows-x64.zip", files[2]),
@@ -828,8 +832,14 @@ mod tests {
             let cpu = suffix.trim_end_matches(".tar.gz");
             for order in [[0, 1], [1, 0]] {
                 let files = [
-                    (format!("DegenView-v1.0.0{cpu}.flatpak"), "v1.0.0/flatpak"),
-                    (format!("DegenView-v1.0.0{cpu}.tar.gz"), "v1.0.0/tarball"),
+                    (
+                        format!("TesseBigChart-v1.0.0{cpu}.flatpak"),
+                        "v1.0.0/flatpak",
+                    ),
+                    (
+                        format!("TesseBigChart-v1.0.0{cpu}.tar.gz"),
+                        "v1.0.0/tarball",
+                    ),
                 ];
                 let assets = order
                     .map(|i| asset(&files[i].0, files[i].1, 40, Some(&digest)))
@@ -839,7 +849,7 @@ mod tests {
                 assert!(picked.name.ends_with(".tar.gz"), "{}", picked.name);
             }
             let only_flatpak = vec![asset(
-                &format!("DegenView-v1.0.0{cpu}.flatpak"),
+                &format!("TesseBigChart-v1.0.0{cpu}.flatpak"),
                 "v1.0.0/flatpak",
                 40,
                 Some(&digest),
@@ -855,18 +865,18 @@ mod tests {
         let digest = format!("sha256:{}", "ab".repeat(32));
         for order in [[0, 1], [1, 0]] {
             let files = [
-                ("DegenView-v1.0.0-macos-arm64.dmg", "v1.0.0/dmg", 30),
-                ("DegenView-v1.0.0-macos-arm64.zip", "v1.0.0/zip", 20),
+                ("TesseBigChart-v1.0.0-macos-arm64.dmg", "v1.0.0/dmg", 30),
+                ("TesseBigChart-v1.0.0-macos-arm64.zip", "v1.0.0/zip", 20),
             ];
             let assets = order
                 .map(|i| asset(files[i].0, files[i].1, files[i].2, Some(&digest)))
                 .into_iter()
                 .collect();
             let picked = select_asset(assets, "v1.0.0", Some("-macos-arm64.zip")).unwrap();
-            assert_eq!(picked.name, "DegenView-v1.0.0-macos-arm64.zip");
+            assert_eq!(picked.name, "TesseBigChart-v1.0.0-macos-arm64.zip");
         }
         let only_image = vec![asset(
-            "DegenView-v1.0.0-macos-arm64.dmg",
+            "TesseBigChart-v1.0.0-macos-arm64.dmg",
             "v1.0.0/dmg",
             30,
             Some(&digest),
@@ -878,7 +888,7 @@ mod tests {
     fn assets_without_a_trustworthy_digest_or_url_are_not_installable() {
         let digest = format!("sha256:{}", "ab".repeat(32));
         let pick = |asset| select_asset(vec![asset], "v1.0.0", Some("-macos-arm64.zip"));
-        let name = "DegenView-v1.0.0-macos-arm64.zip";
+        let name = "TesseBigChart-v1.0.0-macos-arm64.zip";
         assert!(pick(asset(name, "v1.0.0/a", 5, None)).is_none());
         assert!(pick(asset(name, "v1.0.0/a", 5, Some("sha256:abc"))).is_none());
         assert!(pick(asset(name, "v1.0.0/a", 5, Some("md5:00"))).is_none());

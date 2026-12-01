@@ -121,7 +121,7 @@ pub fn body(
         tr!("Nothing is uploaded until you turn a host on"),
         Some(tr!(
             "Saving or copying an image never uploads anything. Sharing uploads the image to the \
-             host that is on, and DegenView asks once before the first upload to each. A host's \
+             host that is on, and Tesse BigChart asks once before the first upload to each. A host's \
              Test button sends a one-pixel image to check the settings."
         )),
         None,

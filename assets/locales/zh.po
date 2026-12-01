@@ -4443,12 +4443,12 @@ msgid "Default text"
 msgstr "默认文本"
 
 #: src/native_bridge.rs
-msgid "Tesse BigChart Documentation"
-msgstr "Tesse BigChart 文档"
+msgid "DegenView Documentation"
+msgstr "DegenView 文档"
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Tesse BigChart Snapshots on GitHub"
-msgstr "GitHub 上的 Tesse BigChart Snapshots"
+msgid "DegenView Snapshots on GitHub"
+msgstr "GitHub 上的 DegenView Snapshots"
 
 #: src/ui/settings/snapshots.rs
 msgid "Tesse BigChart asks before the first upload to a host, and never uploads on its own."
@@ -12576,8 +12576,8 @@ msgid "Run"
 msgstr "走势"
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Run Tesse BigChart Snapshots on a server you control, or any host that implements the same protocol."
-msgstr "在你自己控制的服务器上运行 Tesse BigChart Snapshots，或使用任何实现了相同协议的主机。"
+msgid "Run DegenView Snapshots on a server you control, or any host that implements the same protocol."
+msgstr "在你自己控制的服务器上运行 DegenView Snapshots，或使用任何实现了相同协议的主机。"
 
 #: src/service/system/sandbox.rs
 msgid "Run flatpak update if you installed from the Tesse BigChart repository, or download the new .flatpak from the release page."
@@ -14323,10 +14323,6 @@ msgstr "超级趋势翻转"
 #: src/ui/settings/about.rs
 msgid "Support Tesse BigChart"
 msgstr "支持 Tesse BigChart"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "Support this project by buying me a coffee"
-msgstr "请我喝杯咖啡，支持这个项目"
 
 #: src/model/alert/mod.rs src/model/portfolio/mod.rs
 msgid "Swiss Franc"
@@ -16991,10 +16987,6 @@ msgstr "View 允许 Tesse BigChart 读取余额和订单。Trade 允许它下单
 #: src/ui/settings/brokers.rs
 msgid "View only"
 msgstr "仅查看"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "View project on GitHub"
-msgstr "在 GitHub 上查看项目"
 
 #: src/ui/portfolio/sheets.rs
 msgid "Viewing"
@@ -20880,3 +20872,14 @@ msgstr "(UTC+10) 悉尼"
 msgid "Copyright © 2026 Tesse Technology. Changes to Tesse BigChart."
 msgstr "版权所有 © 2026 Tesse Technology。对 Tesse BigChart 的修改。"
 
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro"
+msgstr "Tesse Edge Pro"
+
+#: src/model/pine/bundled/mod.rs
+msgid "Regime-filtered trend, support/resistance and confirmed scalp or swing signals."
+msgstr "经市场状态过滤的趋势、支撑与阻力，以及确认的短线或波段信号。"
+
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and volatility filters, support/resistance zones, divergence markers, entry scores and optional risk levels. It is an analysis indicator only: it does not place orders or guarantee results."
+msgstr "Tesse Edge Pro 结合自适应时间周期模式、EMA 趋势结构、ADX 和波动率过滤、支撑与阻力区、背离标记、入场评分及可选风险水平。它仅用于分析，不会下单，也不保证结果。"

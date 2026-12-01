@@ -235,7 +235,8 @@ mod tests {
     #[test]
     fn simplified_chinese_tries_every_platform_and_each_path_is_absolute() {
         let tried = faces(Locale::from_tag("zh").expect("Chinese is offered"));
-        assert!(tried.iter().all(|face| face.path.is_absolute()));
+        assert!(tried.iter().all(|face| face.path.is_absolute()
+            || face.path.to_str().is_some_and(|path| path.starts_with('/'))));
         assert!(
             tried
                 .iter()

@@ -28,6 +28,12 @@ cargo build --release --locked --bin TesseBigChart
 
 On Windows, run this command in a Visual Studio C++ Build Tools environment with the Windows SDK installed. On macOS and Linux, packaging and distribution are still being adapted for Tesse BigChart.
 
+## macOS and Linux preview packages
+
+Run **macOS and Linux preview packages** from the repository's GitHub Actions tab, selecting the branch or tag to build. The run uploads macOS disk images and zip files for Apple Silicon and Intel, plus Linux tarballs and Flatpak bundles for x64 and arm64. Download them from the completed run's artifacts; this workflow does not publish a release.
+
+The macOS preview is unsigned and not notarized, so Gatekeeper may block it. Background alerts use the foreground fallback. See [BUILDING.md](BUILDING.md#linux) for Linux installation instructions. These preview builds have not been validated for distribution; release signing and updater trust must be configured for Tesse before launch.
+
 ## Origin and license
 
 Tesse BigChart is a modified version of [DegenView](https://github.com/degenview/degenview), originally created by Nico Oelgart and contributors. Tesse Technology modified and rebranded this version in 2026. Copyright notices for the original work remain applicable; Tesse's copyright applies to its own contributions.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>es.nico.degenview</id>
-  <name>DegenView</name>
+  <id>tech.tesse.bigchart</id>
+  <name>Tesse BigChart</name>
   <summary>Market dashboard with a local Pine Script engine</summary>
   <summary xml:lang="de">Markt-Dashboard mit lokaler Pine-Script-Engine</summary>
   <summary xml:lang="es">Panel de mercados con un motor local de Pine Script</summary>
@@ -9,27 +9,27 @@
   <summary xml:lang="ru">Рыночная панель с локальным движком Pine Script</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <developer id="es.nico">
-    <name>DegenView</name>
+  <developer id="tech.tesse">
+    <name>Tesse Technology</name>
   </developer>
   <description>
     <p>
-      DegenView watches crypto, stocks, prediction markets and CoinMarketCap indices in
+      Tesse BigChart watches crypto, stocks, prediction markets and CoinMarketCap indices in
       customizable, linked charts.
     </p>
     <p xml:lang="de">
-      DegenView verfolgt Kryptowährungen, Aktien, Prognosemärkte und CoinMarketCap-Indizes in
+      Tesse BigChart verfolgt Kryptowährungen, Aktien, Prognosemärkte und CoinMarketCap-Indizes in
       anpassbaren, miteinander verknüpften Charts.
     </p>
     <p xml:lang="es">
-      DegenView sigue criptomonedas, acciones, mercados de predicción e índices de CoinMarketCap en
+      Tesse BigChart sigue criptomonedas, acciones, mercados de predicción e índices de CoinMarketCap en
       gráficos personalizables y enlazados entre sí.
     </p>
     <p xml:lang="zh_CN">
-      DegenView 在可自定义、可联动的图表中追踪加密货币、股票、预测市场和 CoinMarketCap 指数。
+      Tesse BigChart 在可自定义、可联动的图表中追踪加密货币、股票、预测市场和 CoinMarketCap 指数。
     </p>
     <p xml:lang="ru">
-      DegenView отслеживает криптовалюты, акции, рынки предсказаний и индексы CoinMarketCap на
+      Tesse BigChart отслеживает криптовалюты, акции, рынки предсказаний и индексы CoinMarketCap на
       настраиваемых связанных графиках.
     </p>
     <p>
@@ -74,9 +74,9 @@
       <li xml:lang="ru">Опциональный локальный MCP-сервер для просмотра и управления приложением через ИИ-ассистентов</li>
     </ul>
   </description>
-  <launchable type="desktop-id">es.nico.degenview.desktop</launchable>
-  <url type="homepage">https://github.com/degenview/degenview</url>
-  <url type="bugtracker">https://github.com/degenview/degenview/issues</url>
+  <launchable type="desktop-id">tech.tesse.bigchart.desktop</launchable>
+  <url type="homepage">https://bigchart.tesse.tech</url>
+  <url type="bugtracker">https://github.com/ntatgss/TesseBigChart/issues</url>
   <screenshots>
     <screenshot type="default">
       <caption>A candlestick chart with volume, RSI, EMA, a Pine overlay and a MACD pane</caption>
@@ -84,7 +84,7 @@
       <caption xml:lang="es">Un gráfico de velas con volumen, RSI, EMA, una superposición de Pine y un panel de MACD</caption>
       <caption xml:lang="zh_CN">带成交量、RSI、EMA、Pine 叠加指标和 MACD 窗格的蜡烛图</caption>
       <caption xml:lang="ru">Свечной график с объёмом, RSI, EMA, наложением Pine и панелью MACD</caption>
-      <image>https://raw.githubusercontent.com/degenview/degenview/main/assets/screenshots/hero.png</image>
+      <image>https://raw.githubusercontent.com/ntatgss/TesseBigChart/main/assets/screenshots/hero.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
@@ -93,7 +93,7 @@
     <category>Finance</category>
   </categories>
   <provides>
-    <binary>degenview</binary>
+    <binary>tesse-bigchart</binary>
   </provides>
   <!-- The release workflow replaces this placeholder with the version and date being released. -->
   <releases>

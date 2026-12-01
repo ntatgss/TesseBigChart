@@ -1,11 +1,11 @@
 #!/bin/sh
-# Checks a signed DegenView.app is correctly set up for iCloud Sync, before it is notarized or
-# shipped. Usage: tools/verify-icloud.sh target/DegenView.app [Production|Development]
+# Checks a signed TesseBigChart.app is correctly set up for iCloud Sync, before it is notarized or
+# shipped. Usage: tools/verify-icloud.sh target/TesseBigChart.app [Production|Development]
 set -eu
 
-app="${1:?usage: verify-icloud.sh DegenView.app [Production|Development]}"
+app="${1:?usage: verify-icloud.sh TesseBigChart.app [Production|Development]}"
 expected="${2:-Production}"
-helper="$app/Contents/Library/LoginItems/DegenViewAlertAgent.app"
+helper="$app/Contents/Library/LoginItems/TesseBigChartAlertAgent.app"
 failed=0
 
 fail() {
@@ -53,14 +53,14 @@ fi
 # The Swift runtime comes from macOS (/usr/lib/swift); nothing Swift may be bundled, and no
 # machine-specific path (an Xcode toolchain) may be baked into the binary. The update check only
 # accepts the known executables.
-rpaths=$(otool -l "$app/Contents/MacOS/DegenView" | awk '/LC_RPATH/{getline; getline; print $2}')
+rpaths=$(otool -l "$app/Contents/MacOS/TesseBigChart" | awk '/LC_RPATH/{getline; getline; print $2}')
 for path in $rpaths; do
     [ "$path" = "/usr/lib/swift" ] || fail "the app has an unexpected run-path: $path"
 done
 if find "$app" -name "*.dylib" -o -name "*.framework" | grep -q .; then
     fail "the app bundles a library; the update check only accepts the two known executables"
 fi
-if [ -d "$helper" ] && otool -L "$helper/Contents/MacOS/DegenViewAlertAgent" | grep -q "libswift"; then
+if [ -d "$helper" ] && otool -L "$helper/Contents/MacOS/TesseBigChartAlertAgent" | grep -q "libswift"; then
     fail "the login item must not link Swift"
 fi
 

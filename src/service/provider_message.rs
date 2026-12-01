@@ -95,7 +95,7 @@ pub fn message(error: &ProviderError) -> String {
             tr!("Network error: {error}", error = transport_detail(error))
         }
         ErrorKind::Malformed(_) => tr!(
-            "{provider} sent an answer DegenView could not read",
+            "{provider} sent an answer Tesse BigChart could not read",
             provider = provider
         ),
         ErrorKind::Refused(Some(refusal)) => tr!(
@@ -252,7 +252,7 @@ mod tests {
         let malformed = ProviderError::malformed(DataSource::Binance, "expected a candle array");
         assert_eq!(
             message(&malformed),
-            "Binance sent an answer DegenView could not read"
+            "Binance sent an answer Tesse BigChart could not read"
         );
         assert_eq!(
             said(DataSource::Binance, ErrorKind::RateLimited),

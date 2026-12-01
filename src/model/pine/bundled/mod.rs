@@ -88,7 +88,13 @@ pub static ALL: [BundledIndicator; 22] = [
         tr_noop!(
             "Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and volatility filters, support/resistance zones, divergence markers, entry scores and optional risk levels. It is an analysis indicator only: it does not place orders or guarantee results."
         ),
-        ["tesse edge", "crypto edge", "regime filter", "scalp", "swing"]
+        [
+            "tesse edge",
+            "crypto edge",
+            "regime filter",
+            "scalp",
+            "swing"
+        ]
     ),
     indicator!(
         "ichimoku-cloud",

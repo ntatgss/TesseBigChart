@@ -19,11 +19,11 @@ const MAX_ENTRIES: usize = 2_000;
 const EXTRACT_TIMEOUT: Duration = Duration::from_secs(120);
 const POLL: Duration = Duration::from_millis(100);
 
-const BUNDLE_ID: &str = "es.nico.degenview";
-const HELPER_ID: &str = "es.nico.degenview.alert-agent";
-const MAIN_EXECUTABLE: &str = "Contents/MacOS/DegenView";
-pub(crate) const HELPER_APP: &str = "Contents/Library/LoginItems/DegenViewAlertAgent.app";
-const HELPER_EXECUTABLE: &str = "Contents/MacOS/DegenViewAlertAgent";
+const BUNDLE_ID: &str = "tech.tesse.bigchart";
+const HELPER_ID: &str = "tech.tesse.bigchart.alert-agent";
+const MAIN_EXECUTABLE: &str = "Contents/MacOS/TesseBigChart";
+pub(crate) const HELPER_APP: &str = "Contents/Library/LoginItems/TesseBigChartAlertAgent.app";
+const HELPER_EXECUTABLE: &str = "Contents/MacOS/TesseBigChartAlertAgent";
 
 // MARK: Zip directory
 
@@ -181,7 +181,7 @@ fn directory_bytes(dir: &Path) -> std::io::Result<u64> {
 /// The one file a Windows update replaces: the release zip carries it at its root, next to licence
 /// texts that are not code and are left alone.
 #[cfg(any(windows, test))]
-pub const EXE_NAME: &str = "degenview.exe";
+pub const EXE_NAME: &str = "TesseBigChart.exe";
 
 /// Inflates `EXE_NAME` from the zip in `bytes` into `dest_dir`, refusing more than
 /// `MAX_UNPACKED_BYTES`. The output name is fixed, so nothing in the archive picks where a file
@@ -201,9 +201,9 @@ pub fn extract_exe(bytes: &[u8], dest_dir: &Path) -> Result<std::path::PathBuf, 
     }
     let mut entry = archive
         .by_name(EXE_NAME)
-        .map_err(|_| tr!("The download is not a DegenView app.").to_owned())?;
+        .map_err(|_| tr!("The download is not a Tesse BigChart app.").to_owned())?;
     if !entry.is_file() || entry.size() > MAX_UNPACKED_BYTES {
-        return Err(tr!("The download is not a DegenView app.").to_owned());
+        return Err(tr!("The download is not a Tesse BigChart app.").to_owned());
     }
     std::fs::create_dir_all(dest_dir).map_err(|error| failed(&error))?;
     let dest = dest_dir.join(EXE_NAME);
@@ -232,7 +232,7 @@ const fn expected_machine() -> u16 {
 fn pe_machine(exe: &Path) -> Result<u16, String> {
     use std::io::{Read, Seek, SeekFrom};
 
-    let not_degenview = || tr!("The download is not a DegenView app.").to_owned();
+    let not_degenview = || tr!("The download is not a Tesse BigChart app.").to_owned();
     let mut file = std::fs::File::open(exe).map_err(|_| not_degenview())?;
     let mut dos = [0u8; 64];
     file.read_exact(&mut dos).map_err(|_| not_degenview())?;
@@ -263,9 +263,9 @@ pub fn check_exe(exe: &Path) -> Result<(), String> {
 // MARK: Linux binary
 
 /// The one file a Linux update replaces: the release tarball carries it at its root (as
-/// `./degenview`), next to the icon, `.desktop` file and licence texts, which are left alone.
+/// `./tesse-bigchart`), next to the icon, `.desktop` file and licence texts, which are left alone.
 #[cfg(any(target_os = "linux", test))]
-pub const BINARY_NAME: &str = "degenview";
+pub const BINARY_NAME: &str = "tesse-bigchart";
 
 /// Inflates `BINARY_NAME` from the gzipped tarball in `bytes` into `dest_dir` (mode 0755), refusing
 /// more than `MAX_UNPACKED_BYTES` of decompressed data in total, more than `MAX_ENTRIES` entries,
@@ -289,7 +289,7 @@ fn extract_tar_gz_binary_within(
     let failed = |error: &dyn std::fmt::Display| {
         tr!("Could not unpack the download: {error}", error = error)
     };
-    let not_degenview = || tr!("The download is not a DegenView app.").to_owned();
+    let not_degenview = || tr!("The download is not a Tesse BigChart app.").to_owned();
     if bytes.get(..2) != Some(&[0x1f, 0x8b]) {
         return Err(tr!("The download is not a valid archive.").to_owned());
     }
@@ -346,7 +346,7 @@ const fn expected_elf_machine() -> u16 {
 fn elf_machine(path: &Path) -> Result<u16, String> {
     use std::io::Read;
 
-    let not_degenview = || tr!("The download is not a DegenView app.").to_owned();
+    let not_degenview = || tr!("The download is not a Tesse BigChart app.").to_owned();
     let mut header = [0u8; 20];
     std::fs::File::open(path)
         .and_then(|mut file| file.read_exact(&mut header))
@@ -375,7 +375,7 @@ pub fn check_elf(path: &Path) -> Result<(), String> {
 /// The unpacked bundle must be exactly DegenView: both of its executables with our bundle ids, no
 /// other launchable file, and no link that leaves the bundle.
 pub fn check_bundle(app: &Path) -> Result<(), String> {
-    let not_degenview = || tr!("The download is not a DegenView app.").to_owned();
+    let not_degenview = || tr!("The download is not a Tesse BigChart app.").to_owned();
     let helper = app.join(HELPER_APP);
     let declares = |bundle: &Path, id: &str| {
         std::fs::read_to_string(bundle.join("Contents/Info.plist"))
@@ -394,7 +394,7 @@ pub fn check_bundle(app: &Path) -> Result<(), String> {
     let expected = [main_executable, helper_executable];
     inspect(app, app, &expected).map_err(|problem| {
         tr!(
-            "The download is not a DegenView app ({problem}).",
+            "The download is not a Tesse BigChart app ({problem}).",
             problem = problem
         )
     })
@@ -447,7 +447,7 @@ pub(crate) mod testing {
 
     /// A bundle with the layout `tools/bundle.sh` produces; both executables contain `marker`.
     pub fn fake_app(root: &Path, marker: &str) -> PathBuf {
-        let app = root.join("DegenView.app");
+        let app = root.join("TesseBigChart.app");
         let helper = app.join(HELPER_APP);
         for (bundle, id, executable) in [
             (&app, BUNDLE_ID, MAIN_EXECUTABLE),
@@ -499,7 +499,9 @@ pub(crate) mod testing {
 
 #[cfg(test)]
 mod tests {
-    use super::testing::{fake_app, fake_elf, fake_pe, make_executable};
+    #[cfg(not(windows))]
+    use super::testing::{fake_app, make_executable};
+    use super::testing::{fake_elf, fake_pe};
     use super::*;
     use std::fs;
     use std::path::PathBuf;
@@ -538,9 +540,9 @@ mod tests {
     #[test]
     fn an_ordinary_directory_passes_the_precheck() {
         let zip = directory_only_zip(&[
-            ("DegenView.app/", 0),
-            ("DegenView.app/Contents/MacOS/DegenView", 30_000_000),
-            ("__MACOSX/._DegenView.app", 100),
+            ("TesseBigChart.app/", 0),
+            ("TesseBigChart.app/Contents/MacOS/TesseBigChart", 30_000_000),
+            ("__MACOSX/._TesseBigChart.app", 100),
         ]);
         assert_eq!(precheck(&zip), Ok(()));
     }
@@ -774,7 +776,7 @@ mod tests {
         let method = zip::CompressionMethod::Stored;
         for entries in [
             vec![("README.md", &b"x"[..])],
-            vec![("DegenView/degenview.exe", &exe[..])],
+            vec![("DegenView/TesseBigChart.exe", &exe[..])],
             vec![("DEGENVIEW.EXE", &exe[..])],
         ] {
             let zip = make_zip(&entries, method);
@@ -868,10 +870,10 @@ mod tests {
         // The release tarball is made with `tar -czf ... -C pkg .`: every name starts with `./`.
         let targz = make_targz(&[
             ("./", b"", Kind::File),
-            ("./degenview.desktop", b"[Desktop Entry]", Kind::File),
-            ("./degenview", &elf, Kind::File),
+            ("./tesse-bigchart.desktop", b"[Desktop Entry]", Kind::File),
+            ("./tesse-bigchart", &elf, Kind::File),
             ("./licenses/FONTS.md", b"fonts", Kind::File),
-            ("./degenview.png", b"png", Kind::File),
+            ("./tesse-bigchart.png", b"png", Kind::File),
         ]);
         let path = extract_tar_gz_binary(&targz, &root.join("out")).unwrap();
         assert_eq!(fs::read(&path).unwrap(), elf);
@@ -886,7 +888,7 @@ mod tests {
             );
         }
         // A tarball without the leading `./` works too.
-        let plain = make_targz(&[("degenview", &elf, Kind::File)]);
+        let plain = make_targz(&[("tesse-bigchart", &elf, Kind::File)]);
         assert!(extract_tar_gz_binary(&plain, &root.join("plain")).is_ok());
         let _ = fs::remove_dir_all(root);
     }
@@ -900,10 +902,10 @@ mod tests {
             vec![("./bin/degenview", &elf[..], Kind::File)],
             vec![("./DEGENVIEW", &elf[..], Kind::File)],
             vec![
-                ("./degenview", &elf[..], Kind::File),
-                ("degenview", &elf[..], Kind::File),
+                ("./tesse-bigchart", &elf[..], Kind::File),
+                ("tesse-bigchart", &elf[..], Kind::File),
             ],
-            vec![("./degenview", &b""[..], Kind::Symlink)],
+            vec![("./tesse-bigchart", &b""[..], Kind::Symlink)],
         ] {
             let targz = make_targz(&entries);
             assert!(extract_tar_gz_binary(&targz, &root.join("out")).is_err());
@@ -918,7 +920,10 @@ mod tests {
         let root = scratch("tar-unsafe");
         let elf = fake_elf(expected_elf_machine());
         for name in ["../evil", "/etc/passwd", "./a/../../b"] {
-            let targz = make_targz(&[("./degenview", &elf, Kind::File), (name, b"x", Kind::File)]);
+            let targz = make_targz(&[
+                ("./tesse-bigchart", &elf, Kind::File),
+                (name, b"x", Kind::File),
+            ]);
             assert!(
                 extract_tar_gz_binary(&targz, &root.join("out")).is_err(),
                 "{name}"
@@ -954,10 +959,10 @@ mod tests {
         for entries in [
             vec![
                 ("./filler", &filler[..], Kind::File),
-                ("./degenview", &elf[..], Kind::File),
+                ("./tesse-bigchart", &elf[..], Kind::File),
             ],
             vec![
-                ("./degenview", &elf[..], Kind::File),
+                ("./tesse-bigchart", &elf[..], Kind::File),
                 ("./filler", &filler[..], Kind::File),
             ],
         ] {

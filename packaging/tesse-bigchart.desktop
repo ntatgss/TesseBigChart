@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=DegenView
+Name=Tesse BigChart
 Comment=Market dashboard
-Exec=degenview
-Icon=degenview
+Exec=tesse-bigchart
+Icon=tesse-bigchart
 Terminal=false
 Categories=Office;Finance;

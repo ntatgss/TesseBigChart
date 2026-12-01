@@ -1,16 +1,16 @@
 # Flatpak
 
 Every release carries `DegenView-<tag>-linux-x64.flatpak` and `DegenView-<tag>-linux-arm64.flatpak` next to the Linux tarballs. The app id is
-`es.nico.degenview`, the same as the window's `app_id` in `src/lib.rs`; it is permanent once
+`tech.tesse.bigchart`, the same as the window's `app_id` in `src/lib.rs`; it is permanent once
 published, so do not rename it.
 
 ## What is built
 
 | File | Role |
 | --- | --- |
-| `packaging/flatpak/es.nico.degenview.yml` | The manifest: Freedesktop runtime and SDK `26.08`, the `rust-stable` SDK extension, an offline `cargo build --release --locked --bin degenview` |
-| `packaging/flatpak/es.nico.degenview.desktop` | Launcher (the tarball keeps `packaging/degenview.desktop`) |
-| `packaging/flatpak/es.nico.degenview.metainfo.xml` | AppStream metadata; the `0.0.0` release is a placeholder |
+| `packaging/flatpak/tech.tesse.bigchart.yml` | The manifest: Freedesktop runtime and SDK `26.08`, the `rust-stable` SDK extension, an offline `cargo build --release --locked --bin degenview` |
+| `packaging/flatpak/tech.tesse.bigchart.desktop` | Launcher (the tarball keeps `packaging/tesse-bigchart.desktop`) |
+| `packaging/flatpak/tech.tesse.bigchart.metainfo.xml` | AppStream metadata; the `0.0.0` release is a placeholder |
 | `.github/workflows/flatpak.yml` | Reusable workflow that produces the bundle |
 | `.github/workflows/release.yml` | Calls it for a tag; the `release` job waits for it, so the bundle is attached before the release is published (releases are immutable) |
 | `.github/workflows/flatpak-check.yml` | Calls it on pull requests that touch the packaging, weekly on `main`, and on demand; not on `Cargo.toml`/`Cargo.lock` changes (see below) |
@@ -77,7 +77,7 @@ for a release candidate, a tag with `-rc.` (the form the Release Candidate chann
 `tools/release.sh` says the same), so its bundle is built on `dev`, which the repo never publishes.
 Note this is narrower than `--prerelease`, which is any hyphen. `release.yml` passes the branch to
 `flatpak.yml`'s `branch` input, which the pinned `flatpak-builder` action uses for both
-`--default-branch` and the bundle's ref, so a bundle is `app/es.nico.degenview/<arch>/<stable|beta|dev>`.
+`--default-branch` and the bundle's ref, so a bundle is `app/tech.tesse.bigchart/<arch>/<stable|beta|dev>`.
 The pull request check keeps `master`. Bundles from before this change are on `master` and are
 not published.
 
@@ -97,7 +97,7 @@ it. Users add it with:
 
 ```bash
 flatpak remote-add --if-not-exists degenview https://flatpak.degenview.app/degenview.flatpakrepo
-flatpak install degenview es.nico.degenview//stable   # or //beta
+flatpak install degenview tech.tesse.bigchart//stable   # or //beta
 ```
 
 The runtime still comes from Flathub, so it must be a configured remote (or the `.flatpakref`, which
@@ -193,5 +193,5 @@ Written without a Linux machine; CI builds the bundle but nothing has run it.
 
 - The clipboard picture (`native_bridge::clipboard_picture`) is macOS-only, so "paste an image" has
   no Linux path yet.
-- Flathub: a separate `flathub/es.nico.degenview` repository whose manifest builds a signed tag.
+- Flathub: a separate `flathub/tech.tesse.bigchart` repository whose manifest builds a signed tag.
   Needs the id's domain verified and metainfo that lists each release.

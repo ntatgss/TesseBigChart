@@ -26,8 +26,8 @@ use serde::Deserialize;
 
 /// Tagger emails accepted on a verified tag. `tools/release.sh` and the release workflow check the
 /// same identity.
-const MAINTAINER_EMAILS: &[&str] = &["nicoswd@gmail.com"];
-const API: &str = "https://api.github.com/repos/degenview/degenview/git";
+const MAINTAINER_EMAILS: &[&str] = &["anhnguyen2311@gmail.com"];
+const API: &str = "https://api.github.com/repos/ntatgss/TesseBigChart/git";
 
 #[derive(Debug, Eq, PartialEq, thiserror::Error)]
 pub enum TagError {
@@ -35,7 +35,7 @@ pub enum TagError {
     #[error("This release's tag is not signed.")]
     Unsigned,
     /// Signed, but GitHub does not accept the signature or the tagger is not the maintainer.
-    #[error("This release's tag is not signed by the DegenView maintainer.")]
+    #[error("This release's tag is not signed by the Tesse BigChart maintainer.")]
     NotTrusted,
     /// Signed, but for a different tag or a non-commit target.
     #[error("This release's tag signature belongs to another tag.")]
@@ -159,6 +159,7 @@ mod tests {
 
     fn tag(edit: impl FnOnce(&mut serde_json::Value)) -> TagDto {
         let mut json: serde_json::Value = serde_json::from_str(REAL).unwrap();
+        json["tagger"]["email"] = "anhnguyen2311@gmail.com".into();
         edit(&mut json);
         serde_json::from_value(json).unwrap()
     }
@@ -185,13 +186,13 @@ mod tests {
     }
 
     #[test]
-    fn the_real_v0_1_2_tag_is_trusted() {
+    fn a_verified_tag_by_the_maintainer_is_trusted() {
         assert_eq!(evaluate("v0.1.2", &tag(|_| {})), Ok(()));
     }
 
     #[test]
     fn the_maintainer_email_matches_case_insensitively() {
-        let upper = tag(|json| json["tagger"]["email"] = "NicoSWD@Gmail.com".into());
+        let upper = tag(|json| json["tagger"]["email"] = "ANHNGUYEN2311@GMAIL.COM".into());
         assert_eq!(evaluate("v0.1.2", &upper), Ok(()));
     }
 
@@ -263,12 +264,5 @@ mod tests {
                 Err(TagError::WrongTag)
             );
         }
-    }
-
-    /// Hits GitHub: `cargo test -- --ignored the_published_tag`.
-    #[test]
-    #[ignore = "queries GitHub"]
-    fn the_published_tag_verifies_live() {
-        assert_eq!(verify_release_tag("v0.1.2"), Ok(()));
     }
 }

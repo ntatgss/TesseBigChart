@@ -4475,12 +4475,12 @@ msgid "Default text"
 msgstr "Texto predeterminado"
 
 #: src/native_bridge.rs
-msgid "Tesse BigChart Documentation"
-msgstr "Documentación de Tesse BigChart"
+msgid "DegenView Documentation"
+msgstr "Documentación de DegenView"
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Tesse BigChart Snapshots on GitHub"
-msgstr "Tesse BigChart Snapshots en GitHub"
+msgid "DegenView Snapshots on GitHub"
+msgstr "DegenView Snapshots en GitHub"
 
 #: src/ui/settings/snapshots.rs
 msgid "Tesse BigChart asks before the first upload to a host, and never uploads on its own."
@@ -12622,8 +12622,8 @@ msgid "Run"
 msgstr "Tramo"
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Run Tesse BigChart Snapshots on a server you control, or any host that implements the same protocol."
-msgstr "Ejecuta Tesse BigChart Snapshots en un servidor que controles, o en cualquier servidor que implemente el mismo protocolo."
+msgid "Run DegenView Snapshots on a server you control, or any host that implements the same protocol."
+msgstr "Ejecuta DegenView Snapshots en un servidor que controles, o en cualquier servidor que implemente el mismo protocolo."
 
 #: src/service/system/sandbox.rs
 msgid "Run flatpak update if you installed from the Tesse BigChart repository, or download the new .flatpak from the release page."
@@ -14374,10 +14374,6 @@ msgstr "Giro de Supertrend"
 #: src/ui/settings/about.rs
 msgid "Support Tesse BigChart"
 msgstr "Apoyar Tesse BigChart"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "Support this project by buying me a coffee"
-msgstr "Apoya este proyecto invitándome a un café"
 
 #: src/model/alert/mod.rs src/model/portfolio/mod.rs
 msgid "Swiss Franc"
@@ -17044,10 +17040,6 @@ msgstr "View permite a Tesse BigChart leer saldos y órdenes. Trade le permite e
 #: src/ui/settings/brokers.rs
 msgid "View only"
 msgstr "Solo lectura"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "View project on GitHub"
-msgstr "Ver el proyecto en GitHub"
 
 #: src/ui/portfolio/sheets.rs
 msgid "Viewing"
@@ -21079,3 +21071,14 @@ msgstr "(UTC+10) Sídney"
 msgid "Copyright © 2026 Tesse Technology. Changes to Tesse BigChart."
 msgstr "Copyright © 2026 Tesse Technology. Cambios en Tesse BigChart."
 
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro"
+msgstr "Tesse Edge Pro"
+
+#: src/model/pine/bundled/mod.rs
+msgid "Regime-filtered trend, support/resistance and confirmed scalp or swing signals."
+msgstr "Tendencia filtrada por régimen, soporte/resistencia y señales confirmadas de scalping o swing."
+
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and volatility filters, support/resistance zones, divergence markers, entry scores and optional risk levels. It is an analysis indicator only: it does not place orders or guarantee results."
+msgstr "Tesse Edge Pro combina modos de marco temporal adaptativos, estructura de tendencia EMA, filtros ADX y de volatilidad, zonas de soporte y resistencia, marcadores de divergencia, puntuaciones de entrada y niveles de riesgo opcionales. Es solo un indicador de análisis: no coloca órdenes ni garantiza resultados."

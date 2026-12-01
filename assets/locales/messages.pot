@@ -470,8 +470,8 @@ msgstr ""
 
 #: src/ui/tradingview/choose/symbols.rs
 msgid ""
-"A symbol from an exchange Tesse BigChart doesn’t have is matched to the same pair"
-" elsewhere. Change or skip any of them."
+"A symbol from an exchange Tesse BigChart doesn’t have is matched to the same"
+" pair elsewhere. Change or skip any of them."
 msgstr ""
 
 #: src/ui/drawing/properties/style.rs
@@ -936,7 +936,7 @@ msgid "Add to chart"
 msgstr ""
 
 #: src/ui/chart/indicator_picker/mod.rs
-#: src/ui/workspace/tool_sidebar.rs
+#: src/ui/kit/star.rs
 msgid "Add to favorites"
 msgstr ""
 
@@ -2971,8 +2971,8 @@ msgstr ""
 
 #: src/ui/webhook/settings.rs
 msgid ""
-"Changes are turned off so nothing is overwritten. Restart Tesse BigChart to try "
-"again."
+"Changes are turned off so nothing is overwritten. Restart Tesse BigChart to "
+"try again."
 msgstr ""
 
 #: src/ui/drawing/properties/mod.rs
@@ -3214,7 +3214,8 @@ msgstr ""
 
 #: src/ui/settings/window.rs
 msgid ""
-"Choose how Tesse BigChart delivers price alerts and check on background delivery."
+"Choose how Tesse BigChart delivers price alerts and check on background "
+"delivery."
 msgstr ""
 
 #: src/ui/settings/window.rs
@@ -3608,8 +3609,8 @@ msgstr ""
 
 #: src/ui/settings/api_keys.rs
 msgid ""
-"CoinMarketCap works without an API key. Adding one gives Tesse BigChart higher API "
-"rate limits."
+"CoinMarketCap works without an API key. Adding one gives Tesse BigChart higher"
+" API rate limits."
 msgstr ""
 
 #: src/ui/watchlist/sidebar/menus.rs
@@ -3859,7 +3860,8 @@ msgid ""
 msgstr ""
 
 #: src/ui/settings/brokers.rs
-msgid "Connected. Nothing is saved: connect again after restarting Tesse BigChart."
+msgid ""
+"Connected. Nothing is saved: connect again after restarting Tesse BigChart."
 msgstr ""
 
 #: src/ui/settings/network/mod.rs
@@ -4135,6 +4137,10 @@ msgstr ""
 msgid "Copyright © 2026 Nico Oelgart. Licensed under GPL-3.0-only."
 msgstr ""
 
+#: src/ui/settings/about.rs
+msgid "Copyright © 2026 Tesse Technology. Changes to Tesse BigChart."
+msgstr ""
+
 #: src/ui/portfolio/empty.rs
 #: src/ui/portfolio/overview/summary.rs
 #: src/ui/portfolio/statistics/mod.rs
@@ -4257,7 +4263,8 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "Could not replace the key in Windows Credential Manager, so nothing was "
-"changed ({error}). Delete the “{item}” item there, then restart Tesse BigChart."
+"changed ({error}). Delete the “{item}” item there, then restart Tesse "
+"BigChart."
 msgstr ""
 
 #: src/platform.rs
@@ -4863,103 +4870,11 @@ msgid "Default text"
 msgstr ""
 
 #: src/native_bridge.rs
-msgid "Tesse BigChart Documentation"
+msgid "DegenView Documentation"
 msgstr ""
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Tesse BigChart Snapshots on GitHub"
-msgstr ""
-
-#: src/ui/settings/snapshots.rs
-msgid ""
-"Tesse BigChart asks before the first upload to a host, and never uploads on its "
-"own."
-msgstr ""
-
-#: src/ui/settings/storage.rs
-msgid ""
-"Tesse BigChart could not find a folder to cache in, so nothing is saved between "
-"launches."
-msgstr ""
-
-#: src/app/window.rs
-msgid ""
-"Tesse BigChart couldn’t save which tabs are open, so they may not reopen after a "
-"restart. It keeps trying in the background."
-msgstr ""
-
-#: src/ui/tradingview/welcome/mod.rs
-msgid "Tesse BigChart found it on this computer. You choose what comes over."
-msgstr ""
-
-#: src/service/update/install/mod.rs
-msgid ""
-"Tesse BigChart is missing from {target} and the previous version is in {old}. Move "
-"it back, then try the update again."
-msgstr ""
-
-#: src/ui/settings/sync.rs
-msgid "Tesse BigChart is not allowed to use iCloud"
-msgstr ""
-
-#: src/service/update/install/app_bundle.rs
-msgid "Tesse BigChart is not running from an app bundle."
-msgstr ""
-
-#: src/ui/settings/about.rs
-msgid "Tesse BigChart is up to date"
-msgstr ""
-
-#: src/ui/snapshot_studio/window/toolbar.rs
-msgid "Tesse BigChart mark"
-msgstr ""
-
-#: src/native_bridge.rs
-msgid "Tesse BigChart on GitHub"
-msgstr ""
-
-#: src/model/webhook/policy.rs
-msgid "Tesse BigChart sets this header itself."
-msgstr ""
-
-#: src/ui/settings/window.rs
-msgid "Tesse BigChart will close and reopen."
-msgstr ""
-
-#: src/ui/settings/about.rs
-msgid "Tesse BigChart {version} is available"
-msgstr ""
-
-#: src/ui/window/update_indicator.rs
-msgid "Tesse BigChart {version} is available."
-msgstr ""
-
-#: src/ui/window/update_indicator.rs
-msgid "Tesse BigChart {version} is available. Click to see what changed."
-msgstr ""
-
-#: src/ui/window/update_indicator.rs
-msgid "Tesse BigChart {version} is available. {note}"
-msgstr ""
-
-#: src/ui/settings/about.rs
-msgid "Tesse BigChart {version} is ready"
-msgstr ""
-
-#: src/app/window.rs
-msgid "Tesse BigChart {version} is ready. Tesse BigChart will close and reopen."
-msgstr ""
-
-#: src/ui/window/update_indicator.rs
-msgid "Tesse BigChart {version} is ready. Restart to finish updating."
-msgstr ""
-
-#: src/ui/settings/sync.rs
-msgid "Tesse BigChart's data in iCloud was deleted"
-msgstr ""
-
-#: src/ui/settings/sync.rs
-msgid "Tesse BigChart's data was deleted from iCloud"
+msgid "DegenView Snapshots on GitHub"
 msgstr ""
 
 #: src/ui/drawing/properties/levels.rs
@@ -5142,9 +5057,9 @@ msgstr ""
 #: src/ui/settings/mcp/server.rs
 msgid ""
 "Deleting alerts, charts, drawings or watchlists, saving over a script, and "
-"every paper order wait for your approval in Tesse BigChart. On unless you turn it "
-"off. A credential with remote access is asked about every change, whatever "
-"this says."
+"every paper order wait for your approval in Tesse BigChart. On unless you turn"
+" it off. A credential with remote access is asked about every change, whatever"
+" this says."
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -5281,21 +5196,22 @@ msgstr ""
 #: src/platform.rs
 msgid ""
 "Disconnected, but the key could NOT be removed from this Mac and will connect "
-"again when Tesse BigChart starts. Remove it in your keychain, or try again: {error}"
-msgstr ""
-
-#: src/platform.rs
-msgid ""
-"Disconnected, but the key could NOT be removed from this computer and will "
-"connect again when Tesse BigChart starts. Remove it in Windows Credential Manager, "
-"or try again: {error}"
-msgstr ""
-
-#: src/platform.rs
-msgid ""
-"Disconnected, but the key could NOT be removed from this computer and will "
-"connect again when Tesse BigChart starts. Remove it in your keyring, or try again: "
+"again when Tesse BigChart starts. Remove it in your keychain, or try again: "
 "{error}"
+msgstr ""
+
+#: src/platform.rs
+msgid ""
+"Disconnected, but the key could NOT be removed from this computer and will "
+"connect again when Tesse BigChart starts. Remove it in Windows Credential "
+"Manager, or try again: {error}"
+msgstr ""
+
+#: src/platform.rs
+msgid ""
+"Disconnected, but the key could NOT be removed from this computer and will "
+"connect again when Tesse BigChart starts. Remove it in your keyring, or try "
+"again: {error}"
 msgstr ""
 
 #: src/ui/settings/brokers.rs
@@ -5340,7 +5256,8 @@ msgid "Distance of the close below the recent high, 0 to -100."
 msgstr ""
 
 #: src/ui/settings/broker_words.rs
-msgid "Do not tick Transfer. Tesse BigChart never moves funds and does not need it."
+msgid ""
+"Do not tick Transfer. Tesse BigChart never moves funds and does not need it."
 msgstr ""
 
 #: src/ui/settings/about.rs
@@ -5451,7 +5368,8 @@ msgid "Downloading the new version…"
 msgstr ""
 
 #: src/service/update/install/app_bundle.rs
-msgid "Drag Tesse BigChart from the disk image to the Applications folder first."
+msgid ""
+"Drag Tesse BigChart from the disk image to the Applications folder first."
 msgstr ""
 
 #: src/ui/pine/logs_view/mod.rs
@@ -6413,7 +6331,7 @@ msgstr ""
 msgid "Favorite"
 msgstr ""
 
-#: src/ui/workspace/tool_sidebar.rs
+#: src/ui/kit/star.rs
 msgid "Favorite {name}"
 msgstr ""
 
@@ -8492,20 +8410,20 @@ msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Let AI assistants and automation on this computer inspect Tesse BigChart, with "
-"permissions you control."
+"Let AI assistants and automation on this computer inspect Tesse BigChart, with"
+" permissions you control."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"Lets AI assistants and automation on this Mac inspect Tesse BigChart, within the "
-"permissions below. Off until you turn it on."
-msgstr ""
-
-#: src/platform.rs
-msgid ""
-"Lets AI assistants and automation on this computer inspect Tesse BigChart, within "
+"Lets AI assistants and automation on this Mac inspect Tesse BigChart, within "
 "the permissions below. Off until you turn it on."
+msgstr ""
+
+#: src/platform.rs
+msgid ""
+"Lets AI assistants and automation on this computer inspect Tesse BigChart, "
+"within the permissions below. Off until you turn it on."
 msgstr ""
 
 #: src/ui/drawing/properties/coordinates.rs
@@ -9601,10 +9519,6 @@ msgstr ""
 msgid "More to explore"
 msgstr ""
 
-#: src/service/update/install/app_bundle.rs
-msgid "Move Tesse BigChart to the Applications folder first."
-msgstr ""
-
 #: src/ui/chart/settings/scripts/rows.rs
 msgid "Move Down"
 msgstr ""
@@ -9625,6 +9539,10 @@ msgstr ""
 #: src/ui/window/tab_bar/menu.rs
 #: src/ui/window/tab_bar/tests.rs
 msgid "Move Tab to Window"
+msgstr ""
+
+#: src/service/update/install/app_bundle.rs
+msgid "Move Tesse BigChart to the Applications folder first."
 msgstr ""
 
 #: src/ui/chart/settings/scripts/rows.rs
@@ -11003,8 +10921,8 @@ msgstr ""
 msgid ""
 "One symbol per line as SOURCE:SYMBOL, for example BINANCE:BTCUSDT or "
 "COINBASE:ETH-USD. Lines starting with ### become sections. A single "
-"comma-separated line from TradingView is read too; markets Tesse BigChart has no "
-"provider for are skipped."
+"comma-separated line from TradingView is read too; markets Tesse BigChart has "
+"no provider for are skipped."
 msgstr ""
 
 #: src/model/labels.rs
@@ -12290,8 +12208,8 @@ msgstr ""
 
 #: src/ui/portfolio/history_notice.rs
 msgid ""
-"Prices for {assets} could not be loaded, so this history leaves it out. "
-"Tesse BigChart tries again later."
+"Prices for {assets} could not be loaded, so this history leaves it out. Tesse "
+"BigChart tries again later."
 msgid_plural ""
 "Prices for {assets} could not be loaded, so this history leaves them out. "
 "Tesse BigChart tries again later."
@@ -12762,6 +12680,12 @@ msgstr ""
 msgid "Reflect the pattern vertically."
 msgstr ""
 
+#: src/model/pine/bundled/mod.rs
+msgid ""
+"Regime-filtered trend, support/resistance and confirmed scalp or swing "
+"signals."
+msgstr ""
+
 #: src/ui/settings/window.rs
 msgid "Registration failed"
 msgstr ""
@@ -12948,7 +12872,7 @@ msgid "Remove from chart"
 msgstr ""
 
 #: src/ui/chart/indicator_picker/mod.rs
-#: src/ui/workspace/tool_sidebar.rs
+#: src/ui/kit/star.rs
 msgid "Remove from favorites"
 msgstr ""
 
@@ -13046,8 +12970,8 @@ msgstr ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"Removes everything Tesse BigChart stored in your iCloud and turns sync off. Your "
-"data on this Mac is kept."
+"Removes everything Tesse BigChart stored in your iCloud and turns sync off. "
+"Your data on this Mac is kept."
 msgstr ""
 
 #: src/ui/settings/brokers.rs
@@ -13390,13 +13314,13 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
-#: src/ui/settings/about.rs
-msgid "Restart Tesse BigChart to finish updating."
-msgstr ""
-
 #: src/app/window.rs
 #: src/ui/settings/window.rs
 msgid "Restart Now"
+msgstr ""
+
+#: src/ui/settings/about.rs
+msgid "Restart Tesse BigChart to finish updating."
 msgstr ""
 
 #: src/pine_studio/debug/panel/toolbar.rs
@@ -13668,8 +13592,8 @@ msgstr ""
 #: src/ui/settings/network/tests.rs
 #: src/ui/settings/window.rs
 msgid ""
-"Route Tesse BigChart's connections through a proxy, such as the one your VPN or "
-"network sets."
+"Route Tesse BigChart's connections through a proxy, such as the one your VPN "
+"or network sets."
 msgstr ""
 
 #: src/ui/drawing/properties/forecast_pages.rs
@@ -13699,14 +13623,14 @@ msgstr ""
 
 #: src/service/snapshot/providers/self_hosted.rs
 msgid ""
-"Run Tesse BigChart Snapshots on a server you control, or any host that implements "
+"Run DegenView Snapshots on a server you control, or any host that implements "
 "the same protocol."
 msgstr ""
 
 #: src/service/system/sandbox.rs
 msgid ""
-"Run flatpak update if you installed from the Tesse BigChart repository, or download"
-" the new .flatpak from the release page."
+"Run flatpak update if you installed from the Tesse BigChart repository, or "
+"download the new .flatpak from the release page."
 msgstr ""
 
 #: src/ui/drawing/properties/forecast_pages.rs
@@ -13982,8 +13906,8 @@ msgstr ""
 #: src/ui/settings/snapshots.rs
 msgid ""
 "Saving or copying an image never uploads anything. Sharing uploads the image "
-"to the host that is on, and Tesse BigChart asks once before the first upload to "
-"each. A host's Test button sends a one-pixel image to check the settings."
+"to the host that is on, and Tesse BigChart asks once before the first upload "
+"to each. A host's Test button sends a one-pixel image to check the settings."
 msgstr ""
 
 #: src/ui/settings/brokers.rs
@@ -15576,10 +15500,6 @@ msgstr ""
 msgid "Support Tesse BigChart"
 msgstr ""
 
-#: src/ui/window/tab_bar/mod.rs
-msgid "Support this project by buying me a coffee"
-msgstr ""
-
 #: src/model/alert/mod.rs
 #: src/model/portfolio/mod.rs
 msgid "Swiss Franc"
@@ -15630,11 +15550,11 @@ msgid "Symbol: {symbol}. Search for another"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "Sync Tesse BigChart data with iCloud"
+msgid "Sync Now"
 msgstr ""
 
 #: src/ui/settings/sync.rs
-msgid "Sync Now"
+msgid "Sync Tesse BigChart data with iCloud"
 msgstr ""
 
 #: src/ui/workspace/link_charts.rs
@@ -15793,6 +15713,110 @@ msgstr ""
 
 #: src/ui/chart/settings/templates/mod.rs
 msgid "Templates"
+msgstr ""
+
+#: src/ui/settings/snapshots.rs
+msgid ""
+"Tesse BigChart asks before the first upload to a host, and never uploads on "
+"its own."
+msgstr ""
+
+#: src/ui/settings/storage.rs
+msgid ""
+"Tesse BigChart could not find a folder to cache in, so nothing is saved "
+"between launches."
+msgstr ""
+
+#: src/app/window.rs
+msgid ""
+"Tesse BigChart couldn’t save which tabs are open, so they may not reopen "
+"after a restart. It keeps trying in the background."
+msgstr ""
+
+#: src/ui/tradingview/welcome/mod.rs
+msgid "Tesse BigChart found it on this computer. You choose what comes over."
+msgstr ""
+
+#: src/service/update/install/mod.rs
+msgid ""
+"Tesse BigChart is missing from {target} and the previous version is in {old}. "
+"Move it back, then try the update again."
+msgstr ""
+
+#: src/ui/settings/sync.rs
+msgid "Tesse BigChart is not allowed to use iCloud"
+msgstr ""
+
+#: src/service/update/install/app_bundle.rs
+msgid "Tesse BigChart is not running from an app bundle."
+msgstr ""
+
+#: src/ui/settings/about.rs
+msgid "Tesse BigChart is up to date"
+msgstr ""
+
+#: src/ui/snapshot_studio/window/toolbar.rs
+msgid "Tesse BigChart mark"
+msgstr ""
+
+#: src/native_bridge.rs
+msgid "Tesse BigChart on GitHub"
+msgstr ""
+
+#: src/model/webhook/policy.rs
+msgid "Tesse BigChart sets this header itself."
+msgstr ""
+
+#: src/ui/settings/window.rs
+msgid "Tesse BigChart will close and reopen."
+msgstr ""
+
+#: src/ui/settings/about.rs
+msgid "Tesse BigChart {version} is available"
+msgstr ""
+
+#: src/ui/window/update_indicator.rs
+msgid "Tesse BigChart {version} is available."
+msgstr ""
+
+#: src/ui/window/update_indicator.rs
+msgid "Tesse BigChart {version} is available. Click to see what changed."
+msgstr ""
+
+#: src/ui/window/update_indicator.rs
+msgid "Tesse BigChart {version} is available. {note}"
+msgstr ""
+
+#: src/ui/settings/about.rs
+msgid "Tesse BigChart {version} is ready"
+msgstr ""
+
+#: src/ui/window/update_indicator.rs
+msgid "Tesse BigChart {version} is ready. Restart to finish updating."
+msgstr ""
+
+#: src/app/window.rs
+msgid "Tesse BigChart {version} is ready. Tesse BigChart will close and reopen."
+msgstr ""
+
+#: src/ui/settings/sync.rs
+msgid "Tesse BigChart's data in iCloud was deleted"
+msgstr ""
+
+#: src/ui/settings/sync.rs
+msgid "Tesse BigChart's data was deleted from iCloud"
+msgstr ""
+
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro"
+msgstr ""
+
+#: src/model/pine/bundled/mod.rs
+msgid ""
+"Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and"
+" volatility filters, support/resistance zones, divergence markers, entry "
+"scores and optional risk levels. It is an analysis indicator only: it does not"
+" place orders or guarantee results."
 msgstr ""
 
 #: src/ui/settings/provider_card.rs
@@ -16422,8 +16446,8 @@ msgstr ""
 
 #: src/ui/settings/ai.rs
 msgid ""
-"The key could not be saved for later ({error}). It works until you quit "
-"Tesse BigChart."
+"The key could not be saved for later ({error}). It works until you quit Tesse "
+"BigChart."
 msgstr ""
 
 #: src/platform.rs
@@ -16662,7 +16686,8 @@ msgstr ""
 
 #: src/service/update/install/portable_binary.rs
 msgid ""
-"The previous Tesse BigChart is still running. Close it, then open Tesse BigChart again."
+"The previous Tesse BigChart is still running. Close it, then open Tesse "
+"BigChart again."
 msgstr ""
 
 #: src/ui/chart/settings/canvas.rs
@@ -17204,14 +17229,14 @@ msgstr ""
 
 #: src/service/system/entitlements.rs
 msgid ""
-"This copy of Tesse BigChart is not signed for iCloud. Install a release downloaded "
-"from the Tesse BigChart website."
+"This copy of Tesse BigChart is not signed for iCloud. Install a release "
+"downloaded from the Tesse BigChart website."
 msgstr ""
 
 #: src/service/update/code_signature.rs
 msgid ""
-"This copy of Tesse BigChart is not signed with a Developer ID, so it cannot update "
-"itself."
+"This copy of Tesse BigChart is not signed with a Developer ID, so it cannot "
+"update itself."
 msgstr ""
 
 #: src/mcp/confirm.rs
@@ -17258,8 +17283,8 @@ msgstr ""
 
 #: src/ui/settings/brokers.rs
 msgid ""
-"This key can move funds. Tesse BigChart never moves funds and does not need that: "
-"create a key without the Transfer permission and use that instead."
+"This key can move funds. Tesse BigChart never moves funds and does not need "
+"that: create a key without the Transfer permission and use that instead."
 msgstr ""
 
 #: src/model/broker/chart.rs
@@ -17298,7 +17323,8 @@ msgstr[1] ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"This permanently removes what Tesse BigChart synced to your private iCloud storage."
+"This permanently removes what Tesse BigChart synced to your private iCloud "
+"storage."
 msgstr ""
 
 #: src/ui/tradingview/words.rs
@@ -17395,8 +17421,8 @@ msgstr ""
 
 #: src/host/snapshot/mod.rs
 msgid ""
-"This snapshot host is not in this version of Tesse BigChart. Choose another in "
-"Settings ▸ Snapshots."
+"This snapshot host is not in this version of Tesse BigChart. Choose another in"
+" Settings ▸ Snapshots."
 msgstr ""
 
 #: src/model/chart/kind.rs
@@ -17442,7 +17468,8 @@ msgid "Three quarters by"
 msgstr ""
 
 #: src/ui/settings/broker_words.rs
-msgid "Tick View, and Trade only if you want to place orders from Tesse BigChart."
+msgid ""
+"Tick View, and Trade only if you want to place orders from Tesse BigChart."
 msgstr ""
 
 #: src/ui/portfolio/asset_picker.rs
@@ -17518,12 +17545,11 @@ msgstr ""
 msgid "Timed out"
 msgstr ""
 
-#: src/pine_studio/bar.rs
-#: src/ui/workspace/toolbar.rs
+#: src/ui/kit/timeframe_picker/buttons.rs
 msgid "Timeframe"
 msgstr ""
 
-#: src/ui/workspace/toolbar.rs
+#: src/ui/kit/timeframe_picker/buttons.rs
 msgid "Timeframe: {timeframe}. Choose another"
 msgstr ""
 
@@ -17545,10 +17571,11 @@ msgstr ""
 
 #: src/ui/drawing/content/sheet.rs
 msgid ""
-"To show its text and the author's picture, Tesse BigChart sends this post's link to"
-" {host}, asks X's embed service for the author's picture and downloads it from"
-" X's image server. The few lines and the picture it gets back are kept on the "
-"card. Nothing else is sent: no account, no cookies, nothing about your charts."
+"To show its text and the author's picture, Tesse BigChart sends this post's "
+"link to {host}, asks X's embed service for the author's picture and downloads "
+"it from X's image server. The few lines and the picture it gets back are kept "
+"on the card. Nothing else is sent: no account, no cookies, nothing about your "
+"charts."
 msgstr ""
 
 #: src/model/alert/feed.rs
@@ -18085,12 +18112,12 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: src/model/chart/object_tree.rs
-msgid "Update Tesse BigChart to see it"
-msgstr ""
-
 #: src/ui/chart/settings/templates/mod.rs
 msgid "Update Template"
+msgstr ""
+
+#: src/model/chart/object_tree.rs
+msgid "Update Tesse BigChart to see it"
 msgstr ""
 
 #: src/ui/window/update_indicator.rs
@@ -18505,16 +18532,12 @@ msgstr ""
 
 #: src/ui/settings/broker_words.rs
 msgid ""
-"View lets Tesse BigChart read balances and orders. Trade lets it place and cancel "
-"orders. Transfer is never needed."
+"View lets Tesse BigChart read balances and orders. Trade lets it place and "
+"cancel orders. Transfer is never needed."
 msgstr ""
 
 #: src/ui/settings/brokers.rs
 msgid "View only"
-msgstr ""
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "View project on GitHub"
 msgstr ""
 
 #: src/ui/portfolio/sheets.rs
@@ -18840,8 +18863,8 @@ msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked Tesse BigChart to do, newest first. Kept on this Mac "
-"only, and holds ids and results, never what a request contained."
+"What connected clients asked Tesse BigChart to do, newest first. Kept on this "
+"Mac only, and holds ids and results, never what a request contained."
 msgstr ""
 
 #: src/platform.rs
@@ -18852,14 +18875,14 @@ msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked Tesse BigChart to do. Kept on this Mac only; it holds "
-"ids and results, never what a request contained."
+"What connected clients asked Tesse BigChart to do. Kept on this Mac only; it "
+"holds ids and results, never what a request contained."
 msgstr ""
 
 #: src/platform.rs
 msgid ""
-"What connected clients asked Tesse BigChart to do. Kept on this computer only; it "
-"holds ids and results, never what a request contained."
+"What connected clients asked Tesse BigChart to do. Kept on this computer only;"
+" it holds ids and results, never what a request contained."
 msgstr ""
 
 #: src/pine_studio/ai/panel.rs
@@ -18915,8 +18938,8 @@ msgstr ""
 #: src/ui/settings/ai.rs
 msgid ""
 "When you ask the assistant for a change, the open script and your message are "
-"sent to {provider} with your key. Tesse BigChart has no server in between, and you "
-"pay {provider} for the usage."
+"sent to {provider} with your key. Tesse BigChart has no server in between, and"
+" you pay {provider} for the usage."
 msgstr ""
 
 #: src/ui/settings/snapshots.rs
@@ -19186,9 +19209,9 @@ msgstr ""
 
 #: src/ui/settings/sync.rs
 msgid ""
-"Your data is stored in your private iCloud storage for Tesse BigChart, tied to your"
-" Apple Account. Pine scripts are synced as written, so remove any secrets you "
-"pasted into them."
+"Your data is stored in your private iCloud storage for Tesse BigChart, tied to"
+" your Apple Account. Pine scripts are synced as written, so remove any secrets"
+" you pasted into them."
 msgstr ""
 
 #: src/ui/settings/sync.rs
@@ -21673,7 +21696,8 @@ msgid "{venue} could not be searched"
 msgstr ""
 
 #: src/ui/portfolio/history_notice.rs
-msgid "{venue} could not give prices for {assets}. Tesse BigChart tries again later."
+msgid ""
+"{venue} could not give prices for {assets}. Tesse BigChart tries again later."
 msgstr ""
 
 #: src/ui/portfolio/history_notice.rs
@@ -21712,8 +21736,8 @@ msgstr ""
 #: src/ui/portfolio/history_notice.rs
 msgid ""
 "{venue} refused the request for {assets}: it is not available in every "
-"country, and it refuses a client that asks too often. Tesse BigChart tries again "
-"later."
+"country, and it refuses a client that asks too often. Tesse BigChart tries "
+"again later."
 msgstr ""
 
 #: src/ui/chart/symbol_picker/detail/mod.rs

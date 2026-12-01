@@ -300,11 +300,13 @@ mod tests {
     #[test]
     fn a_renewed_lease_keeps_the_threads() {
         let lease = Lease::default();
+        lease.renew(Duration::from_secs(1));
+        let original_expiry = lease.0.load(Ordering::Acquire);
+        lease.renew(Duration::from_secs(60));
+        assert!(lease.0.load(Ordering::Acquire) > original_expiry);
         let stream = stream(&lease, Notify::new(|| {}));
-        for _ in 0..6 {
-            lease.renew(Duration::from_millis(400));
-            std::thread::sleep(Duration::from_millis(150));
-        }
+        std::thread::sleep(Duration::from_millis(1_100));
+        assert!(now_ms() >= original_expiry);
         assert!(!stream.worker.shutdown.load(Ordering::Acquire));
     }
 

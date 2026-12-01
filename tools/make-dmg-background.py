@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates the art behind the icons in the macOS disk image's window.
 
-The window shows DegenView.app on the left and an Applications shortcut on the right
+The window shows TesseBigChart.app on the left and an Applications shortcut on the right
 (packaging/macos/dmg-settings.py places them); this draws the arrow between them and a hint under
 them. The output is committed, so this only runs when the art changes.
 

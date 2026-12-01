@@ -52,24 +52,24 @@ elif [ ! -x target/release/TesseBigChart ] || [ ! -x target/release/degenview-al
     exit 1
 fi
 
-app="target/DegenView.app"
-helper="$app/Contents/Library/LoginItems/DegenViewAlertAgent.app"
-executable="$app/Contents/MacOS/DegenView"
-helper_executable="$helper/Contents/MacOS/DegenViewAlertAgent"
+app="target/TesseBigChart.app"
+helper="$app/Contents/Library/LoginItems/TesseBigChartAlertAgent.app"
+executable="$app/Contents/MacOS/TesseBigChart"
+helper_executable="$helper/Contents/MacOS/TesseBigChartAlertAgent"
 
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 mkdir -p "$helper/Contents/MacOS" "$helper/Contents/Resources"
 cp target/release/TesseBigChart "$executable"
 cp target/release/degenview-alert-agent "$helper_executable"
-cp assets/brand/DegenView.icns "$app/Contents/Resources/DegenView.icns"
+cp assets/brand/TesseBigChart.icns "$app/Contents/Resources/TesseBigChart.icns"
 # The fonts compiled into the app are under the SIL OFL, which wants its text and the copyright
 # notice to travel with every copy of them.
 mkdir -p "$app/Contents/Resources/Licenses"
 cp assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt "$app/Contents/Resources/Licenses/"
 cp assets/fonts/README.md "$app/Contents/Resources/Licenses/FONTS.md"
 # The helper shares the app icon: Login Items settings and its notifications show the bundle icon.
-cp assets/brand/DegenView.icns "$helper/Contents/Resources/DegenView.icns"
+cp assets/brand/TesseBigChart.icns "$helper/Contents/Resources/TesseBigChart.icns"
 
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -78,11 +78,11 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>de</string><string>es</string><string>zh-Hans</string><string>ru</string></array>
-  <key>CFBundleName</key><string>DegenView</string>
-  <key>CFBundleDisplayName</key><string>DegenView</string>
-  <key>CFBundleIdentifier</key><string>es.nico.degenview</string>
-  <key>CFBundleExecutable</key><string>DegenView</string>
-  <key>CFBundleIconFile</key><string>DegenView.icns</string>
+  <key>CFBundleName</key><string>Tesse BigChart</string>
+  <key>CFBundleDisplayName</key><string>Tesse BigChart</string>
+  <key>CFBundleIdentifier</key><string>tech.tesse.bigchart</string>
+  <key>CFBundleExecutable</key><string>TesseBigChart</string>
+  <key>CFBundleIconFile</key><string>TesseBigChart.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>__VERSION__</string>
   <key>CFBundleShortVersionString</key><string>__VERSION__</string>
@@ -99,11 +99,11 @@ cat > "$helper/Contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>en</string><string>de</string><string>es</string><string>zh-Hans</string><string>ru</string></array>
-  <key>CFBundleName</key><string>DegenView Alert Agent</string>
-  <key>CFBundleDisplayName</key><string>DegenView Alert Agent</string>
-  <key>CFBundleIdentifier</key><string>es.nico.degenview.alert-agent</string>
-  <key>CFBundleExecutable</key><string>DegenViewAlertAgent</string>
-  <key>CFBundleIconFile</key><string>DegenView.icns</string>
+  <key>CFBundleName</key><string>Tesse BigChart Alert Agent</string>
+  <key>CFBundleDisplayName</key><string>Tesse BigChart Alert Agent</string>
+  <key>CFBundleIdentifier</key><string>tech.tesse.bigchart.alert-agent</string>
+  <key>CFBundleExecutable</key><string>TesseBigChartAlertAgent</string>
+  <key>CFBundleIconFile</key><string>TesseBigChart.icns</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>__VERSION__</string>
   <key>CFBundleShortVersionString</key><string>__VERSION__</string>
@@ -127,7 +127,7 @@ if [ -n "$identity" ]; then
         bundle_id="$2"
         template="tools/entitlements.plist"
         # Only the app carries iCloud; the login item has no CloudKit and its profile cannot grant it.
-        if [ -n "$icloud" ] && [ "$bundle_id" = "es.nico.degenview" ]; then
+        if [ -n "$icloud" ] && [ "$bundle_id" = "tech.tesse.bigchart" ]; then
             template="tools/entitlements-app.plist"
         fi
         entitlements="target/$bundle_id.entitlements"
@@ -140,8 +140,8 @@ if [ -n "$identity" ]; then
         codesign --force --options runtime --timestamp --entitlements "$entitlements" \
             --sign "$identity" "$bundle"
     }
-    sign_bundle "$helper" es.nico.degenview.alert-agent
-    sign_bundle "$app" es.nico.degenview
+    sign_bundle "$helper" tech.tesse.bigchart.alert-agent
+    sign_bundle "$app" tech.tesse.bigchart
     codesign --verify --deep --strict --verbose=2 "$app"
     if [ -n "$icloud" ]; then
         ./tools/verify-icloud.sh "$app" "$icloud_environment"

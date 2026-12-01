@@ -55,7 +55,7 @@ fn migrate_legacy_database(
     if destination.exists() || !source.is_file() {
         return Ok(());
     }
-    let result = (|| -> Result<(), Box<dyn std::error::Error>> {
+    (|| -> Result<(), Box<dyn std::error::Error>> {
         if destination.exists() {
             return Ok(());
         }
@@ -83,8 +83,7 @@ fn migrate_legacy_database(
         })();
         let _ = std::fs::remove_file(&temporary);
         result
-    })();
-    result
+    })()
 }
 
 #[cfg(test)]

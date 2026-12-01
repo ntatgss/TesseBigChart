@@ -2,7 +2,7 @@
 #
 #   dmgbuild -s packaging/macos/dmg-settings.py -D app=... -D background=... -D icon=... DegenView out.dmg
 #
-# The window shows DegenView.app and an Applications shortcut for the user to drag it onto. The icon
+# The window shows TesseBigChart.app and an Applications shortcut for the user to drag it onto. The icon
 # positions are the centres of the icons, in the same points tools/make-dmg-background.py draws its
 # arrow between; change them together.
 
@@ -34,6 +34,6 @@ text_size = 13
 arrange_by = None
 label_pos = "bottom"
 icon_locations = {
-    "DegenView.app": (180, 125),
+    "TesseBigChart.app": (180, 125),
     "Applications": (480, 125),
 }

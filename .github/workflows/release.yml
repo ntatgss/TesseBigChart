@@ -53,7 +53,7 @@ jobs:
         id: signed
         env:
           GH_TOKEN: ${{ github.token }}
-          MAINTAINER_EMAIL: nicoswd@gmail.com
+          MAINTAINER_EMAIL: anhnguyen2311@gmail.com
         run: |
           for attempt in 1 2 3 4 5; do
             kind=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" --jq .object.type)
@@ -116,7 +116,7 @@ jobs:
     uses: ./.github/workflows/flatpak.yml
     with:
       ref: ${{ needs.verify.outputs.sha }}
-      bundle-prefix: DegenView-${{ github.event.inputs.tag || github.ref_name }}-linux
+      bundle-prefix: TesseBigChart-${{ github.event.inputs.tag || github.ref_name }}-linux
       # The hosted Flatpak repo (docs/flatpak.md) publishes the branches `stable` (a final) and `beta`
       # (an `-rc.N`), matching the app's update channels: the updater offers an alpha or beta tag to no
       # channel (`update::check::Version::kind`), so those build on `dev`, which nothing publishes. The tag
@@ -213,7 +213,7 @@ jobs:
         run: |
           features=""
           [ -n "$DEGENVIEW_ICLOUD" ] && features="--features icloud"
-          cargo build --release --locked $features --bin degenview --bin degenview-alert-agent
+          cargo build --release --locked $features --bin TesseBigChart --bin degenview-alert-agent
 
       # Developer ID signing needs the certificate in a keychain codesign can read unattended, so
       # import it into a throwaway one (deleted at the end of the job).
@@ -266,7 +266,7 @@ jobs:
           DEGENVIEW_ICLOUD: ${{ vars.DEGENVIEW_ICLOUD }}
         run: |
           echo "$ASC_KEY_P8" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
-          ditto -c -k --keepParent target/DegenView.app "$RUNNER_TEMP/notarize.zip"
+          ditto -c -k --keepParent target/TesseBigChart.app "$RUNNER_TEMP/notarize.zip"
           if ! xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" \
               --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
               --wait --output-format json > "$RUNNER_TEMP/notarize.json"; then
@@ -289,24 +289,24 @@ jobs:
           # cannot connect never makes a staple that already worked run again, and back off for
           # minutes rather than seconds.
           . ./tools/retry.sh
-          retry "stapler staple" xcrun stapler staple target/DegenView.app || exit 1
+          retry "stapler staple" xcrun stapler staple target/TesseBigChart.app || exit 1
           # The ticket is stapled; this only asks Apple to confirm it. If Apple stays unreachable
           # the offline checks below (signature, then Gatekeeper using the stapled ticket) decide.
-          if ! retry "stapler validate" xcrun stapler validate target/DegenView.app; then
+          if ! retry "stapler validate" xcrun stapler validate target/TesseBigChart.app; then
             echo "::warning::stapler validate could not reach Apple; relying on the offline checks"
           fi
-          codesign --verify --deep --strict --verbose=2 target/DegenView.app
-          spctl --assess --type execute --verbose=2 target/DegenView.app
+          codesign --verify --deep --strict --verbose=2 target/TesseBigChart.app
+          spctl --assess --type execute --verbose=2 target/TesseBigChart.app
           if [ -n "$DEGENVIEW_ICLOUD" ]; then
-            ./tools/verify-icloud.sh target/DegenView.app Production
+            ./tools/verify-icloud.sh target/TesseBigChart.app Production
           fi
 
       - name: Package macOS app
         if: runner.os == 'macOS'
         run: |
           mkdir -p dist
-          ditto -c -k --sequesterRsrc --keepParent target/DegenView.app \
-            "dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent target/TesseBigChart.app \
+            "dist/TesseBigChart-${RELEASE_TAG}-${{ matrix.name }}.zip"
 
       # The disk image people open to install: the app above (already signed, notarized and stapled)
       # next to an Applications shortcut, made by tools/make-dmg.sh. The image is signed, notarized
@@ -322,8 +322,8 @@ jobs:
         run: |
           # Installed with its hashes before the certificate was imported (see above).
           export PATH="$RUNNER_TEMP/dmgvenv/bin:$PATH"
-          dmg="dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.dmg"
-          ./tools/make-dmg.sh target/DegenView.app "$dmg"
+          dmg="dist/TesseBigChart-${RELEASE_TAG}-${{ matrix.name }}.dmg"
+          ./tools/make-dmg.sh target/TesseBigChart.app "$dmg"
 
           codesign --force --timestamp --sign "$DEGENVIEW_CODESIGN_IDENTITY" "$dmg"
           codesign --verify --verbose=2 "$dmg"
@@ -360,8 +360,8 @@ jobs:
           mkdir -p "$mount"
           hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount" -quiet
           verified=0
-          spctl --assess --type execute --verbose=2 "$mount/DegenView.app" \
-            && codesign --verify --deep --strict "$mount/DegenView.app" \
+          spctl --assess --type execute --verbose=2 "$mount/TesseBigChart.app" \
+            && codesign --verify --deep --strict "$mount/TesseBigChart.app" \
             && verified=1
           hdiutil detach "$mount" -quiet
           [ "$verified" = 1 ] || { echo "::error::the app inside the disk image failed verification"; exit 1; }
@@ -374,16 +374,17 @@ jobs:
             "$RUNNER_TEMP/app.provisionprofile" "$RUNNER_TEMP/helper.provisionprofile"
 
       # The in-app updater picks this zip by its `-windows-x64.zip` suffix and unpacks
-      # `degenview.exe` from its root (`update::archive::extract_exe`); keep both.
+      # `TesseBigChart.exe` from its root (`update::archive::extract_exe`); keep both.
       - name: Build Windows executable
         if: runner.os == 'Windows'
         shell: bash
         run: |
           cargo build --release --locked
-          mkdir -p dist
+          mkdir -p dist pkg
+          cp target/release/TesseBigChart.exe pkg/TesseBigChart.exe
           # The built-in fonts are under the SIL OFL, which wants its text to come with them.
-          7z a "dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.zip" ./target/release/TesseBigChart.exe \
-            ./assets/fonts/OFL-JetBrainsMono.txt ./assets/fonts/OFL-NotoSansSymbols2.txt ./assets/fonts/OFL-Inter.txt ./assets/fonts/OFL-NotoSansSC.txt ./assets/fonts/README.md
+          cp assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt assets/fonts/README.md pkg/
+          (cd pkg && 7z a "../dist/TesseBigChart-${RELEASE_TAG}-${{ matrix.name }}.zip" ./*)
 
       # A per-user installer around the same exe (packaging/windows/degenview.iss). Its name ends
       # `-windows-x64-setup.exe`, so the updater, which picks `-windows-x64.zip`, never sees it.
@@ -398,7 +399,7 @@ jobs:
           ./tools/windows-installer.sh "$RELEASE_TAG" target/release/TesseBigChart.exe "${MATRIX_NAME#windows-}"
 
       # The in-app updater picks this tarball by its `-linux-<arch>.tar.gz` suffix and unpacks only
-      # `./degenview` from its root (`update::archive::extract_tar_gz_binary`); keep both.
+      # `./tesse-bigchart` from its root (`update::archive::extract_tar_gz_binary`); keep both.
       - name: Build Linux binary
         if: runner.os == 'Linux'
         run: |
@@ -407,18 +408,18 @@ jobs:
           # support, which is what moving this job off the 22.04 runner would do.
           python3 tools/check-glibc.py target/release/TesseBigChart
           mkdir -p dist pkg
-          cp target/release/TesseBigChart pkg/degenview
-          cp assets/brand/DegenView-512-rounded.png pkg/degenview.png
-          cp packaging/degenview.desktop pkg/
+          cp target/release/TesseBigChart pkg/tesse-bigchart
+          cp assets/brand/TesseBigChart.png pkg/tesse-bigchart.png
+          cp packaging/tesse-bigchart.desktop pkg/tesse-bigchart.desktop
           # The built-in fonts are under the SIL OFL, which wants its text to come with them.
           mkdir -p pkg/licenses
           cp assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt pkg/licenses/
           cp assets/fonts/README.md pkg/licenses/FONTS.md
-          tar -czf "dist/DegenView-${RELEASE_TAG}-${{ matrix.name }}.tar.gz" -C pkg .
+          tar -czf "dist/TesseBigChart-${RELEASE_TAG}-${{ matrix.name }}.tar.gz" -C pkg .
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: DegenView-${{ matrix.name }}
+          name: TesseBigChart-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
 
@@ -455,7 +456,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           path: dist
-          pattern: DegenView-*
+          pattern: TesseBigChart-*
           merge-multiple: true
 
       - name: Generate release notes
@@ -498,18 +499,18 @@ jobs:
             echo
             echo "| Platform | Arch | Link |"
             echo "| --- | --- | --- |"
-            echo "| macOS (dmg) | arm64 | [DegenView-${RELEASE_TAG}-macos-arm64.dmg](${base}/DegenView-${RELEASE_TAG}-macos-arm64.dmg) |"
-            echo "| macOS (dmg) | x64 | [DegenView-${RELEASE_TAG}-macos-x64.dmg](${base}/DegenView-${RELEASE_TAG}-macos-x64.dmg) |"
-            echo "| macOS (zip) | arm64 | [DegenView-${RELEASE_TAG}-macos-arm64.zip](${base}/DegenView-${RELEASE_TAG}-macos-arm64.zip) |"
-            echo "| macOS (zip) | x64 | [DegenView-${RELEASE_TAG}-macos-x64.zip](${base}/DegenView-${RELEASE_TAG}-macos-x64.zip) |"
+            echo "| macOS (dmg) | arm64 | [TesseBigChart-${RELEASE_TAG}-macos-arm64.dmg](${base}/TesseBigChart-${RELEASE_TAG}-macos-arm64.dmg) |"
+            echo "| macOS (dmg) | x64 | [TesseBigChart-${RELEASE_TAG}-macos-x64.dmg](${base}/TesseBigChart-${RELEASE_TAG}-macos-x64.dmg) |"
+            echo "| macOS (zip) | arm64 | [TesseBigChart-${RELEASE_TAG}-macos-arm64.zip](${base}/TesseBigChart-${RELEASE_TAG}-macos-arm64.zip) |"
+            echo "| macOS (zip) | x64 | [TesseBigChart-${RELEASE_TAG}-macos-x64.zip](${base}/TesseBigChart-${RELEASE_TAG}-macos-x64.zip) |"
             echo "| Windows (installer) | x64 | [TesseBigChart-${RELEASE_TAG}-windows-x64-setup.exe](${base}/TesseBigChart-${RELEASE_TAG}-windows-x64-setup.exe) |"
             echo "| Windows (installer) | arm64 | [TesseBigChart-${RELEASE_TAG}-windows-arm64-setup.exe](${base}/TesseBigChart-${RELEASE_TAG}-windows-arm64-setup.exe) |"
-            echo "| Windows (portable) | x64 | [DegenView-${RELEASE_TAG}-windows-x64.zip](${base}/DegenView-${RELEASE_TAG}-windows-x64.zip) |"
-            echo "| Windows (portable) | arm64 | [DegenView-${RELEASE_TAG}-windows-arm64.zip](${base}/DegenView-${RELEASE_TAG}-windows-arm64.zip) |"
-            echo "| Linux (tar.gz) | x64 | [DegenView-${RELEASE_TAG}-linux-x64.tar.gz](${base}/DegenView-${RELEASE_TAG}-linux-x64.tar.gz) |"
-            echo "| Linux (tar.gz) | arm64 | [DegenView-${RELEASE_TAG}-linux-arm64.tar.gz](${base}/DegenView-${RELEASE_TAG}-linux-arm64.tar.gz) |"
-            echo "| Linux (Flatpak) | x64 | [DegenView-${RELEASE_TAG}-linux-x64.flatpak](${base}/DegenView-${RELEASE_TAG}-linux-x64.flatpak) |"
-            echo "| Linux (Flatpak) | arm64 | [DegenView-${RELEASE_TAG}-linux-arm64.flatpak](${base}/DegenView-${RELEASE_TAG}-linux-arm64.flatpak) |"
+            echo "| Windows (portable) | x64 | [TesseBigChart-${RELEASE_TAG}-windows-x64.zip](${base}/TesseBigChart-${RELEASE_TAG}-windows-x64.zip) |"
+            echo "| Windows (portable) | arm64 | [TesseBigChart-${RELEASE_TAG}-windows-arm64.zip](${base}/TesseBigChart-${RELEASE_TAG}-windows-arm64.zip) |"
+            echo "| Linux (tar.gz) | x64 | [TesseBigChart-${RELEASE_TAG}-linux-x64.tar.gz](${base}/TesseBigChart-${RELEASE_TAG}-linux-x64.tar.gz) |"
+            echo "| Linux (tar.gz) | arm64 | [TesseBigChart-${RELEASE_TAG}-linux-arm64.tar.gz](${base}/TesseBigChart-${RELEASE_TAG}-linux-arm64.tar.gz) |"
+            echo "| Linux (Flatpak) | x64 | [TesseBigChart-${RELEASE_TAG}-linux-x64.flatpak](${base}/TesseBigChart-${RELEASE_TAG}-linux-x64.flatpak) |"
+            echo "| Linux (Flatpak) | arm64 | [TesseBigChart-${RELEASE_TAG}-linux-arm64.flatpak](${base}/TesseBigChart-${RELEASE_TAG}-linux-arm64.flatpak) |"
             echo
             echo "The macOS builds are signed with a Developer ID and notarized by Apple. The Windows installer and executable are unsigned; Windows SmartScreen may ask you to approve them on first launch."
           } > notes.md
@@ -520,12 +521,14 @@ jobs:
       # `update::check::select_asset`), nothing missing, nothing stray, nothing empty.
       - name: Check the asset set
         run: |
-          expected=$(for suffix in \
+          expected=$({ for suffix in \
             macos-arm64.zip macos-x64.zip macos-arm64.dmg macos-x64.dmg \
-            windows-x64.zip windows-arm64.zip windows-x64-setup.exe windows-arm64-setup.exe \
+            windows-x64.zip windows-arm64.zip \
             linux-x64.tar.gz linux-arm64.tar.gz linux-x64.flatpak linux-arm64.flatpak; do
-            echo "DegenView-${RELEASE_TAG}-${suffix}"
-          done | sort)
+            echo "TesseBigChart-${RELEASE_TAG}-${suffix}"
+          done; for arch in x64 arm64; do
+            echo "TesseBigChart-${RELEASE_TAG}-windows-${arch}-setup.exe"
+          done; } | sort)
           actual=$(ls dist | sort)
           if [ "$expected" != "$actual" ]; then
             echo "::error::dist/ does not hold exactly the expected assets."
@@ -563,7 +566,7 @@ jobs:
           flags=""
           case "$RELEASE_TAG" in *-*) flags="--prerelease" ;; esac
           gh release create "$RELEASE_TAG" dist/* \
-            --title "DegenView ${RELEASE_TAG}" \
+            --title "Tesse BigChart ${RELEASE_TAG}" \
             --notes-file notes.md \
             --verify-tag \
             $flags

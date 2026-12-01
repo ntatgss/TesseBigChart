@@ -4805,12 +4805,12 @@ msgid "Default text"
 msgstr "Текст по умолчанию"
 
 #: src/native_bridge.rs
-msgid "Tesse BigChart Documentation"
-msgstr "Документация Tesse BigChart"
+msgid "DegenView Documentation"
+msgstr "Документация DegenView"
 
 #: src/service/snapshot/providers/self_hosted.rs
-msgid "Tesse BigChart Snapshots on GitHub"
-msgstr "Tesse BigChart Snapshots на GitHub"
+msgid "DegenView Snapshots on GitHub"
+msgstr "DegenView Snapshots на GitHub"
 
 #: src/ui/settings/snapshots.rs
 msgid ""
@@ -13495,10 +13495,10 @@ msgstr "Запустить"
 
 #: src/service/snapshot/providers/self_hosted.rs
 msgid ""
-"Run Tesse BigChart Snapshots on a server you control, or any host that implements "
+"Run DegenView Snapshots on a server you control, or any host that implements "
 "the same protocol."
 msgstr ""
-"Запускайте снимки Tesse BigChart на собственном сервере или на любом хосте с тем "
+"Запускайте снимки DegenView на собственном сервере или на любом хосте с тем "
 "же протоколом."
 
 #: src/service/system/sandbox.rs
@@ -15360,10 +15360,6 @@ msgstr "Разворот Supertrend"
 #: src/ui/settings/about.rs
 msgid "Support Tesse BigChart"
 msgstr "Поддержать Tesse BigChart"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "Support this project by buying me a coffee"
-msgstr "Поддержать этот проект, купив мне кофе"
 
 #: src/model/alert/mod.rs src/model/portfolio/mod.rs
 msgid "Swiss Franc"
@@ -18359,10 +18355,6 @@ msgstr ""
 #: src/ui/settings/brokers.rs
 msgid "View only"
 msgstr "Только просмотр"
-
-#: src/ui/window/tab_bar/mod.rs
-msgid "View project on GitHub"
-msgstr "Открыть проект на GitHub"
 
 #: src/ui/portfolio/sheets.rs
 msgid "Viewing"
@@ -22828,3 +22820,14 @@ msgstr "(UTC+10) Сидней"
 msgid "Copyright © 2026 Tesse Technology. Changes to Tesse BigChart."
 msgstr "Авторские права © 2026 Tesse Technology. Изменения Tesse BigChart."
 
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro"
+msgstr "Tesse Edge Pro"
+
+#: src/model/pine/bundled/mod.rs
+msgid "Regime-filtered trend, support/resistance and confirmed scalp or swing signals."
+msgstr "Тренд с фильтром режима, поддержка и сопротивление, подтверждённые сигналы для скальпинга или свинга."
+
+#: src/model/pine/bundled/mod.rs
+msgid "Tesse Edge Pro combines adaptive timeframe modes, EMA trend structure, ADX and volatility filters, support/resistance zones, divergence markers, entry scores and optional risk levels. It is an analysis indicator only: it does not place orders or guarantee results."
+msgstr "Tesse Edge Pro сочетает адаптивные режимы таймфрейма, структуру тренда EMA, фильтры ADX и волатильности, зоны поддержки и сопротивления, отметки дивергенций, оценки входа и необязательные уровни риска. Это только аналитический индикатор: он не размещает ордера и не гарантирует результат."
