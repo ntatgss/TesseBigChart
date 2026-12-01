@@ -160,7 +160,7 @@ mod menu_titles {
             "selectPreviousTab:" => tr!("Show Previous Tab").to_string(),
             // Help.
             "openDocs:" => tr!("DegenView Documentation").to_string(),
-            "openGitHub:" => tr!("DegenView on GitHub").to_string(),
+            "openGitHub:" => tr!("Tesse BigChart on GitHub").to_string(),
             "openCoffee:" => tr!("Help supporting this project").to_string(),
             _ => return None,
         })

@@ -184,22 +184,22 @@ fn stamp(epoch_ms: i64, offset_secs: i64) -> String {
     )
 }
 
-/// `DegenView_BTCUSDT_1H_2026-10-19_1642.png`: the chart's symbol and timeframe and the local
+/// `TesseBigChart_BTCUSDT_1H_2026-10-19_1642.png`: the chart's symbol and timeframe and the local
 /// time (`offset_secs` east of UTC). A `1M` timeframe stays upper case so it is never read as
 /// minutes.
 pub fn file_name(symbol: &str, timeframe: &str, epoch_ms: i64, offset_secs: i64) -> String {
     format!(
-        "DegenView_{}_{}_{}.png",
+        "TesseBigChart_{}_{}_{}.png",
         name_part(symbol, "Chart"),
         name_part(timeframe, "Chart"),
         stamp(epoch_ms, offset_secs),
     )
 }
 
-/// `DegenView_Layout_2026-10-19_1642.png`: the name of an image of several charts, which has
+/// `TesseBigChart_Layout_2026-10-19_1642.png`: the name of an image of several charts, which has
 /// no one symbol to carry.
 pub fn layout_file_name(epoch_ms: i64, offset_secs: i64) -> String {
-    format!("DegenView_Layout_{}.png", stamp(epoch_ms, offset_secs))
+    format!("TesseBigChart_Layout_{}.png", stamp(epoch_ms, offset_secs))
 }
 
 /// `name` with `.png` on it when it has no extension of its own.
@@ -227,7 +227,7 @@ pub fn unused_name(name: &str, taken: impl Fn(&str) -> bool) -> String {
 
 /// What the post says before the link.
 pub fn share_text(title: &str, timeframe: &str) -> String {
-    format!("{title} {timeframe} chart — DegenView")
+    format!("{title} {timeframe} chart — Tesse BigChart")
 }
 
 /// X's composer, filled in with `text` and the snapshot's `link`. The link is passed as the

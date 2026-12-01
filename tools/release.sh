@@ -18,6 +18,26 @@ set -eu
 
 cd "$(dirname "$0")/.."
 
+# A fork checkout may name upstream `origin` and BigChart `tesse`. Select only a remote whose
+# every fetch and push URL is the BigChart repository, and pin gh to that repository as well.
+release_remote=""
+for candidate in origin tesse; do
+    fetch_urls=$(git remote get-url --all "$candidate" 2>/dev/null || true)
+    push_urls=$(git remote get-url --push --all "$candidate" 2>/dev/null || true)
+    [ -n "$fetch_urls" ] && [ -n "$push_urls" ] || continue
+    valid=1
+    for remote_url in $fetch_urls $push_urls; do
+        case "$remote_url" in
+            https://github.com/ntatgss/TesseBigChart|https://github.com/ntatgss/TesseBigChart.git|git@github.com:ntatgss/TesseBigChart|git@github.com:ntatgss/TesseBigChart.git) ;;
+            *) valid=0 ;;
+        esac
+    done
+    if [ "$valid" = 1 ]; then release_remote="$candidate"; break; fi
+done
+[ -n "$release_remote" ] || { echo "error: no origin or tesse remote points exclusively to ntatgss/TesseBigChart; no release changes were made." >&2; exit 1; }
+GH_REPO=ntatgss/TesseBigChart
+export GH_REPO
+
 usage() {
     echo "usage: tools/release.sh <X.Y.Z[-(alpha|beta|rc).N]> [--yes] [--dry-run]" >&2
     exit 2
@@ -87,15 +107,15 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     exit 1
 fi
 # The release commit is cut from the local main, and the tag goes on that commit, so a main that
-# lags origin would publish a tag that silently misses what was already merged; one that is ahead
+# lags the release remote would publish a tag that silently misses what was already merged; one that is ahead
 # holds commits that never went through a pull request. Both are refused before anything is read,
 # so --dry-run shows the section for the code that would ship.
-git fetch --quiet origin main || { echo "error: could not fetch origin/main" >&2; exit 1; }
+git fetch --quiet "$release_remote" main || { echo "error: could not fetch $release_remote/main" >&2; exit 1; }
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]; then
     if git merge-base --is-ancestor HEAD FETCH_HEAD; then
-        echo "error: main is behind origin/main; run: git pull --ff-only" >&2
+        echo "error: main is behind $release_remote/main; run: git pull --ff-only $release_remote main" >&2
     else
-        echo "error: main is not origin/main (it has commits origin lacks); main only takes changes through a pull request" >&2
+        echo "error: main is not $release_remote/main (it has commits the remote lacks); main only takes changes through a pull request" >&2
     fi
     exit 1
 fi
@@ -166,7 +186,7 @@ echo "  1. Cargo.toml / Cargo.lock: $current -> $version"
 echo "  2. CHANGELOG.md: add the section below and delete the fragments in changes/"
 echo "  3. commit 'Release $tag' on branch release/$tag, open a PR, merge it with a merge commit"
 echo "  4. signed tag $tag on the release commit, once main has it (verified locally), then"
-echo "     git push origin $tag"
+echo "     git push $release_remote $tag"
 echo "     (starts the Release workflow)"
 echo
 echo "$section"
@@ -218,7 +238,7 @@ git commit -m "Release $tag"
 # What gets tagged: pull requests merged after this branch was cut are in main's tip but not in the
 # changelog section or the version this commit holds.
 release_sha=$(git rev-parse HEAD)
-git push origin "$branch"
+git push "$release_remote" "$branch"
 # A merge commit, never squash/rebase: the release commit's SHA is what the tag will cover.
 pr=$(gh pr create --base main --head "$branch" --title "Release $tag" \
     --body "Version bump to $version and its changelog section. Merged with a merge commit; tools/release.sh tags main afterwards.")
@@ -226,7 +246,7 @@ gh pr merge "$pr" --merge
 
 # Tag only once main has the bump: a refused merge must not leave a tag (and a running workflow).
 git switch main
-git pull --ff-only origin main
+git pull --ff-only "$release_remote" main
 if ! git merge-base --is-ancestor "$release_sha" HEAD; then
     echo "error: main does not contain the release commit $release_sha after the merge; no tag was created." >&2
     exit 1
@@ -245,7 +265,7 @@ if [ -n "$left" ]; then
     exit 1
 fi
 # The tag covers the release commit, not main's tip, which may hold later merges.
-git tag -s "$tag" -m "DegenView $tag" "$release_sha"
+git tag -s "$tag" -m "Tesse BigChart $tag" "$release_sha"
 # The app only installs updates whose tag GitHub reports as verified, so catch a bad signature
 # here, before pushing. Needs gpg.ssh.allowedSignersFile; without it GitHub is the only check.
 if [ -n "$(git config gpg.ssh.allowedSignersFile)" ]; then
@@ -257,7 +277,7 @@ if [ -n "$(git config gpg.ssh.allowedSignersFile)" ]; then
 else
     echo "warning: gpg.ssh.allowedSignersFile is not set, so $tag was not verified locally" >&2
 fi
-git push origin "$tag"
-git push origin --delete "$branch" || true
+git push "$release_remote" "$tag"
+git push "$release_remote" --delete "$branch" || true
 git branch -d "$branch" || true
 echo "Pushed $tag. Follow the build: gh run watch"

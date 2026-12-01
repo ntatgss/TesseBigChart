@@ -1,0 +1,123 @@
+name: macOS and Linux preview packages
+
+# Build the selected branch or tag without creating or modifying a GitHub release.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/desktop-preview.yml'
+      - '.github/workflows/flatpak.yml'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'build.rs'
+      - 'src/**'
+      - 'crates/**'
+      - 'native/**'
+      - 'assets/**'
+      - 'packaging/**'
+      - 'tools/bundle.sh'
+      - 'tools/make-dmg.sh'
+      - 'tools/requirements/**'
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: "1.100.0"
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-latest
+            target: aarch64-apple-darwin
+          - arch: x64
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: ${{ matrix.target }}
+      - name: Install disk image tooling
+        run: |
+          python3 -m venv "$RUNNER_TEMP/dmgvenv"
+          "$RUNNER_TEMP/dmgvenv/bin/pip" install --quiet --require-hashes -r tools/requirements/dmgbuild.txt
+          echo "$RUNNER_TEMP/dmgvenv/bin" >> "$GITHUB_PATH"
+      - name: Build unsigned application and disk image
+        run: |
+          ./tools/bundle.sh
+          mkdir -p dist
+          ./tools/make-dmg.sh target/TesseBigChart.app "dist/TesseBigChart-macos-${{ matrix.arch }}-unsigned.dmg"
+          ditto -c -k --sequesterRsrc --keepParent target/TesseBigChart.app "dist/TesseBigChart-macos-${{ matrix.arch }}-unsigned.zip"
+      - name: Inspect disk image
+        run: |
+          mount="$RUNNER_TEMP/preview-mount"
+          mkdir -p "$mount"
+          hdiutil attach "dist/TesseBigChart-macos-${{ matrix.arch }}-unsigned.dmg" -readonly -nobrowse -mountpoint "$mount" -quiet
+          trap 'hdiutil detach "$mount" -quiet || true' EXIT
+          test -x "$mount/TesseBigChart.app/Contents/MacOS/TesseBigChart"
+          test -x "$mount/TesseBigChart.app/Contents/Library/LoginItems/TesseBigChartAlertAgent.app/Contents/MacOS/TesseBigChartAlertAgent"
+          test "$(readlink "$mount/Applications")" = /Applications
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: TesseBigChart-macos-${{ matrix.arch }}-unsigned
+          path: dist/*
+          if-no-files-found: error
+
+  linux:
+    name: Linux ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - arch: arm64
+            runner: ubuntu-22.04-arm
+            target: aarch64-unknown-linux-gnu
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: ${{ matrix.target }}
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev libssl-dev pkg-config
+      - name: Build and package
+        run: |
+          cargo build --release --locked --bin TesseBigChart
+          python3 tools/check-glibc.py target/release/TesseBigChart
+          mkdir -p dist pkg/licenses
+          cp target/release/TesseBigChart pkg/tesse-bigchart
+          cp assets/brand/TesseBigChart.png pkg/tesse-bigchart.png
+          cp packaging/tesse-bigchart.desktop pkg/tesse-bigchart.desktop
+          cp assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt pkg/licenses/
+          cp assets/fonts/README.md pkg/licenses/FONTS.md
+          tar -czf "dist/TesseBigChart-linux-${{ matrix.arch }}.tar.gz" -C pkg .
+          tar -tzf "dist/TesseBigChart-linux-${{ matrix.arch }}.tar.gz"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: TesseBigChart-linux-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  flatpak:
+    name: Linux Flatpak
+    uses: ./.github/workflows/flatpak.yml
+    with:
+      bundle-prefix: TesseBigChart-preview-linux

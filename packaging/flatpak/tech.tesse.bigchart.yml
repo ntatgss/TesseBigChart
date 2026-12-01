@@ -3,14 +3,14 @@
 # below. See docs/flatpak.md.
 #
 # The runtime branch must match the container tag in .github/workflows/flatpak.yml.
-app-id: es.nico.degenview
+app-id: tech.tesse.bigchart
 runtime: org.freedesktop.Platform
 runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   # Cargo.toml needs rustc >= 1.95 (`rust-version`); this extension tracks Rust stable.
   - org.freedesktop.Sdk.Extension.rust-stable
-command: degenview
+command: tesse-bigchart
 
 finish-args:
   # Market data providers, WebSockets, the MCP server's loopback port, snapshot sharing.
@@ -37,13 +37,13 @@ modules:
       - mv cargo/config cargo/config.toml
       # Only the app. `degenview-alert-agent` is the macOS login item and is not installed.
       - cargo --offline build --release --locked --bin TesseBigChart
-      - install -Dm755 target/release/TesseBigChart /app/bin/degenview
-      - install -Dm644 packaging/flatpak/es.nico.degenview.desktop -t /app/share/applications
-      - install -Dm644 packaging/flatpak/es.nico.degenview.metainfo.xml -t /app/share/metainfo
-      - install -Dm644 assets/brand/DegenView-512-rounded.png /app/share/icons/hicolor/512x512/apps/es.nico.degenview.png
+      - install -Dm755 target/release/TesseBigChart /app/bin/tesse-bigchart
+      - install -Dm644 packaging/flatpak/tech.tesse.bigchart.desktop -t /app/share/applications
+      - install -Dm644 packaging/flatpak/tech.tesse.bigchart.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 assets/brand/TesseBigChart.png /app/share/icons/hicolor/512x512/apps/tech.tesse.bigchart.png
       # The built-in fonts are under the SIL OFL, which wants its text to come with them.
-      - install -Dm644 assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt -t /app/share/licenses/es.nico.degenview
-      - install -Dm644 assets/fonts/README.md /app/share/licenses/es.nico.degenview/FONTS.md
+      - install -Dm644 assets/fonts/OFL-JetBrainsMono.txt assets/fonts/OFL-NotoSansSymbols2.txt assets/fonts/OFL-Inter.txt assets/fonts/OFL-NotoSansSC.txt -t /app/share/licenses/tech.tesse.bigchart
+      - install -Dm644 assets/fonts/README.md /app/share/licenses/tech.tesse.bigchart/FONTS.md
     sources:
       - type: dir
         path: ../..

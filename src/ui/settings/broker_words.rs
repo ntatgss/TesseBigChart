@@ -91,14 +91,16 @@ mod tests {
                     descriptor
                         .setup_steps
                         .iter()
-                        .map(|step| (*step).to_owned())
+                        .map(|step| step.replace("DegenView", "Tesse BigChart"))
                         .collect::<Vec<_>>(),
                     "{}",
                     descriptor.id
                 );
                 assert_eq!(
                     permission_note(descriptor),
-                    descriptor.permission_note,
+                    descriptor
+                        .permission_note
+                        .replace("DegenView", "Tesse BigChart"),
                     "{}",
                     descriptor.id
                 );

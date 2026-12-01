@@ -210,17 +210,17 @@ pub fn broker_key_removed() -> &'static str {
 pub fn broker_key_not_removed(error: impl std::fmt::Display) -> String {
     if cfg!(target_os = "macos") {
         tr!(
-            "Disconnected, but the key could NOT be removed from this Mac and will connect again when DegenView starts. Remove it in your keychain, or try again: {error}",
+            "Disconnected, but the key could NOT be removed from this Mac and will connect again when Tesse BigChart starts. Remove it in your keychain, or try again: {error}",
             error = error
         )
     } else if cfg!(windows) {
         tr!(
-            "Disconnected, but the key could NOT be removed from this computer and will connect again when DegenView starts. Remove it in Windows Credential Manager, or try again: {error}",
+            "Disconnected, but the key could NOT be removed from this computer and will connect again when Tesse BigChart starts. Remove it in Windows Credential Manager, or try again: {error}",
             error = error
         )
     } else {
         tr!(
-            "Disconnected, but the key could NOT be removed from this computer and will connect again when DegenView starts. Remove it in your keyring, or try again: {error}",
+            "Disconnected, but the key could NOT be removed from this computer and will connect again when Tesse BigChart starts. Remove it in your keyring, or try again: {error}",
             error = error
         )
     }

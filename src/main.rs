@@ -3,7 +3,9 @@
 
 fn main() {
     // Before anything else: a panic in a build with no console is otherwise invisible.
-    degenview::install_panic_hook(|message| show_error("Tesse BigChart stopped unexpectedly", message));
+    degenview::install_panic_hook(|message| {
+        show_error("Tesse BigChart stopped unexpectedly", message)
+    });
     if let Err(error) = degenview::run_gui_with(icloud()) {
         degenview::note_startup(&format!("failed: {error}"));
         show_error("Tesse BigChart failed to start", &error.to_string());

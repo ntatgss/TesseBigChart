@@ -89,12 +89,12 @@ fn target_for(exe: &Path, source_root: &Path) -> Result<PathBuf, String> {
     if !is_writable(parent) {
         return Err(if cfg!(windows) {
             tr!(
-                "{folder} is not writable. Move DegenView to a folder you own, such as Documents.",
+                "{folder} is not writable. Move Tesse BigChart to a folder you own, such as Documents.",
                 folder = parent.display()
             )
         } else {
             tr!(
-                "{folder} is not writable. Install DegenView in a folder you own, such as ~/.local/bin.",
+                "{folder} is not writable. Install Tesse BigChart in a folder you own, such as ~/.local/bin.",
                 folder = parent.display()
             )
         });
@@ -189,7 +189,7 @@ pub fn apply(prepared: &Prepared) -> Result<(), String> {
 pub fn relaunch(prepared: &Prepared) -> Result<(), String> {
     spawn_relaunch(&prepared.exe).map_err(|error| {
         tr!(
-            "Updated, but could not restart: {error}. Reopen DegenView.",
+            "Updated, but could not restart: {error}. Reopen Tesse BigChart.",
             error = error
         )
     })
@@ -261,6 +261,7 @@ enum Environment {
     /// is the user's own session, and it must carry `DISPLAY`/`WAYLAND_DISPLAY`/`XDG_RUNTIME_DIR`/
     /// `DBUS_SESSION_BUS_ADDRESS` (the Secret Service) or the new process would start broken; an
     /// allowlist of those would be the riskier choice. Nothing is put on the command line.
+    #[cfg(unix)]
     Inherit,
 }
 
@@ -268,8 +269,12 @@ enum Environment {
 fn relaunch_command(exe: &Path, pid: u32, environment: Environment) -> std::process::Command {
     let mut command = std::process::Command::new(exe);
     command.arg(RELAUNCH_FLAG).arg(pid.to_string());
-    if let Environment::Only(variables) = environment {
-        command.env_clear().envs(variables);
+    match environment {
+        Environment::Only(variables) => {
+            command.env_clear().envs(variables);
+        }
+        #[cfg(unix)]
+        Environment::Inherit => {}
     }
     command
 }
@@ -324,7 +329,7 @@ fn predecessor_pid(args: impl Iterator<Item = OsString>) -> Option<u32> {
 
 /// What the new process says when the one it replaces never exited.
 fn predecessor_running() -> &'static str {
-    tr!("The previous DegenView is still running. Close it, then open DegenView again.")
+    tr!("The previous Tesse BigChart is still running. Close it, then open Tesse BigChart again.")
 }
 
 /// Run first thing at startup: when an update started this process, waits (at most
@@ -363,7 +368,7 @@ fn wait_for_pid(pid: u32, millis: u32) -> Result<(), String> {
         WAIT_OBJECT_0 => Ok(()),
         WAIT_TIMEOUT => Err(predecessor_running().to_owned()),
         other => Err(tr!(
-            "Could not wait for the previous DegenView to exit (wait returned {code}).",
+            "Could not wait for the previous Tesse BigChart to exit (wait returned {code}).",
             code = format!("{other:#x}")
         )),
     }
@@ -399,6 +404,7 @@ fn wait_until_exited(pid: u32, timeout: std::time::Duration) -> bool {
 
 /// Polls `running` every `poll` until it says no (true) or `timeout` passes with it still saying yes
 /// (false). Separate from the `/proc` read so the timeout path is tested on every platform.
+#[cfg(any(unix, test))]
 fn wait_while(
     mut running: impl FnMut() -> bool,
     timeout: std::time::Duration,
@@ -422,6 +428,7 @@ fn process_is_running(pid: u32) -> bool {
 /// Whether a `/proc/<pid>/stat` line says the process has exited but not yet been reaped (`Z`), or
 /// is gone (`X`). The state is the field after the command name, which is in parentheses and may
 /// itself contain spaces and parentheses, so it is found from the last `)`.
+#[cfg(any(unix, test))]
 fn is_dead(stat: &str) -> bool {
     stat.rsplit_once(')')
         .and_then(|(_, rest)| rest.trim_start().chars().next())
@@ -448,6 +455,7 @@ mod tests {
     /// Runs `start` again while Linux says "Text file busy": another test thread forked while the
     /// file this one just wrote was still open for writing, and the kernel refuses to execute it
     /// until that copy of the descriptor closes. Harmless and brief.
+    #[cfg(unix)]
     fn retry_busy<T>(mut start: impl FnMut() -> std::io::Result<T>) -> std::io::Result<T> {
         const ETXTBSY: i32 = 26;
         for _ in 0..50 {

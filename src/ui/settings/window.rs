@@ -554,7 +554,9 @@ pub fn show(
             page_shell(
                 &mut page,
                 section,
-                tr!("Choose how Tesse BigChart delivers price alerts and check on background delivery."),
+                tr!(
+                    "Choose how Tesse BigChart delivers price alerts and check on background delivery."
+                ),
                 |ui| notifications_page(ui, input, &mut actions),
             );
         }
@@ -890,7 +892,9 @@ fn notifications_page(ui: &mut egui::Ui, input: &SettingsInput, actions: &mut Ve
     section(
         ui,
         tr!("Background agent"),
-        Some(tr!("Keeps alerts evaluating while Tesse BigChart is closed.")),
+        Some(tr!(
+            "Keeps alerts evaluating while Tesse BigChart is closed."
+        )),
         |ui| {
             let health = input.health;
             card(ui, |ui| {

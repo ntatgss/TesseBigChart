@@ -1202,7 +1202,7 @@ mod tests {
 
         assert_eq!(
             lock(&engine).provider_health()[0].last_error.as_deref(),
-            Some("Binance perp sent an answer DegenView could not read")
+            Some("Binance perp sent an answer Tesse BigChart could not read")
         );
         assert_ne!(
             book.get(&held[0]).and_then(|quote| quote.note).as_deref(),

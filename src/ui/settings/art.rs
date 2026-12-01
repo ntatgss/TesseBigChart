@@ -611,10 +611,12 @@ impl Art<'_> {
             }
             .as_shape(icon, 11.0),
         );
-        egui::Image::new(egui::include_image!("../../../assets/brand/TesseBigChart.png"))
-            .fit_to_exact_size(icon.size())
-            .corner_radius(11.0)
-            .paint_at(self.ui, icon);
+        egui::Image::new(egui::include_image!(
+            "../../../assets/brand/TesseBigChart.png"
+        ))
+        .fit_to_exact_size(icon.size())
+        .corner_radius(11.0)
+        .paint_at(self.ui, icon);
         let chip = Rect::from_center_size(icon.center_bottom() + vec2(0.0, 2.0), vec2(30.0, 11.0));
         self.chip(chip);
         self.line(

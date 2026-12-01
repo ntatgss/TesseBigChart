@@ -715,7 +715,7 @@ fn fragments_survive_render_insert_and_notes_into_what_the_app_reads() {
 /// `MAX_BODY_BYTES`), a limit that suits what one release carries and that the archive, which grows
 /// with every release, must not be held to.
 fn assert_changelog_readable(text: &str) {
-    assert!(text.starts_with("# Changelog\n"));
+    assert_eq!(text.lines().next(), Some("# Changelog"));
     let mut sections: Vec<(String, String)> = Vec::new();
     let mut subheading = None;
     for (index, line) in text.lines().enumerate().skip(1) {

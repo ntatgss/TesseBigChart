@@ -149,7 +149,8 @@ pub fn left_out(entry: &LeftOut) -> String {
             "{count} charts TradingView keeps but doesn\u{2019}t show"
         ),
         LeftOut::ChartStyle(_) => {
-            tr!("A chart type Tesse BigChart doesn\u{2019}t draw: your usual one is used").to_owned()
+            tr!("A chart type Tesse BigChart doesn\u{2019}t draw: your usual one is used")
+                .to_owned()
         }
         LeftOut::Interval(interval) => tr!(
             "The {interval} interval isn\u{2019}t a timeframe here",

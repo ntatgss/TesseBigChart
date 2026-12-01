@@ -367,9 +367,9 @@ impl SyncHost {
         hardware: Arc<dyn Fn() -> Option<String> + Send + Sync>,
     ) -> Self {
         let unavailable = match &factory {
-            None => {
-                Some(tr!("iCloud Sync is not included in this build of DegenView.").to_string())
-            }
+            None => Some(
+                tr!("iCloud Sync is not included in this build of Tesse BigChart.").to_string(),
+            ),
             Some(factory) => factory.environment().err(),
         };
         let shared = Arc::new(Mutex::new(Shared {

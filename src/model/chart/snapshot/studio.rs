@@ -78,7 +78,7 @@ impl Style {
     pub fn tooltip(self) -> &'static str {
         match self {
             Self::Chart => tr!("The chart as it is on screen"),
-            Self::Styled => tr!("Larger labels, a title block and the DegenView mark"),
+            Self::Styled => tr!("Larger labels, a title block and the Tesse BigChart mark"),
         }
     }
 }

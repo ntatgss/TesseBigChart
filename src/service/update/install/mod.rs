@@ -178,7 +178,7 @@ fn keep_only_copy(staging: &Path, target: &Path) -> Result<(), String> {
     let old = staging.join("old");
     if std::fs::symlink_metadata(target).is_err() && std::fs::symlink_metadata(&old).is_ok() {
         return Err(tr!(
-            "DegenView is missing from {target} and the previous version is in {old}. Move it back, then try the update again.",
+            "Tesse BigChart is missing from {target} and the previous version is in {old}. Move it back, then try the update again.",
             target = target.display(),
             old = old.display()
         ));

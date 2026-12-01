@@ -286,7 +286,7 @@ pub fn header_message(error: WebhookHeaderError) -> String {
                 max = MAXIMUM_NAME_LENGTH
             )
         }
-        WebhookHeaderError::Reserved => tr!("DegenView sets this header itself.").to_owned(),
+        WebhookHeaderError::Reserved => tr!("Tesse BigChart sets this header itself.").to_owned(),
         WebhookHeaderError::Duplicate => tr!("This header is already set.").to_owned(),
         WebhookHeaderError::InvalidValue => {
             tr!("Use plain letters, numbers and symbols (no line breaks).").to_owned()
@@ -883,7 +883,7 @@ mod tests {
         );
         assert_eq!(validate_secret("ünïcode ok"), None);
         assert!(secret_message(WebhookSecretError::Empty).contains("Enter"));
-        assert!(header_message(WebhookHeaderError::Reserved).contains("DegenView"));
+        assert!(header_message(WebhookHeaderError::Reserved).contains("Tesse BigChart"));
     }
 
     #[test]
