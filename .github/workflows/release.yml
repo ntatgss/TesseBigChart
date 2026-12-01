@@ -486,7 +486,13 @@ jobs:
             echo "<details>"
             echo "<summary>All commits</summary>"
             echo
-            git log --no-merges --pretty='format:- %s (%h)' "$range"
+            if [ -n "$prev" ]; then
+              # A long-lived fork can have thousands of commits since its previous tag. Bound
+              # both the count and each subject so GitHub's release body limit is respected.
+              git log --no-merges --max-count=100 --pretty='format:- %<(120,trunc)%s (%h)' "$range"
+            else
+              echo "No previous release tag is available for comparison."
+            fi
             echo
             echo
             echo "</details>"
