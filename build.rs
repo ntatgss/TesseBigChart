@@ -141,7 +141,7 @@ fn swift_bridge() {
         .expect("run xcrun --show-sdk-path");
     let sdk = String::from_utf8_lossy(&sdk.stdout).trim().to_string();
 
-    let link = |arg: String| println!("cargo:rustc-link-arg-bin=degenview={arg}");
+    let link = |arg: String| println!("cargo:rustc-link-arg-bin=TesseBigChart={arg}");
     link(format!("-L{}", out.display()));
     link("-ldvsync".into());
     // The Swift runtime ships with macOS; link against the SDK's stubs and find it at run time.
