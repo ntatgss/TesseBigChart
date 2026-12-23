@@ -87,7 +87,7 @@ jobs:
         include:
           # The shipped platform: the only one that compiles and tests the AppKit bridge.
           - name: macos
-            os: macos-latest
+            os: macos-15-intel
           # The coordinator/workspace model must keep building without it.
           - name: linux
             os: ubuntu-latest
@@ -135,7 +135,7 @@ jobs:
   # (the feature recompiles the library, so they share nothing but the dependencies).
   icloud:
     name: Build icloud macos
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -169,7 +169,7 @@ jobs:
       matrix:
         include:
           - name: macos
-            os: macos-latest
+            os: macos-15-intel
           - name: linux
             os: ubuntu-latest
     steps:

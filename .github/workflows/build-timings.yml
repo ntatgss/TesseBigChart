@@ -40,7 +40,7 @@ jobs:
       matrix:
         include:
           - name: macos
-            os: macos-latest
+            os: macos-15-intel
           - name: linux
             os: ubuntu-latest
     steps:
