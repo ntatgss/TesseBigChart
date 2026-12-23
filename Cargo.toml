@@ -78,7 +78,7 @@ brotli-decompressor = "~6.3.1"
 ruzstd = "0.9.1"
 serde.workspace = true
 serde_json.workspace = true
-sha2 = "0.10.9"
+sha2 = "0.11.1"
 thiserror.workspace = true
 # Interface languages (`i18n`, docs/localization.md): gettext `.po` catalogs (a parser that follows gettext's grammar), the languages the
 # system is set to, CLDR locale fallback, and dates and lists written the way a language writes them. ICU4X
