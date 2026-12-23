@@ -4,6 +4,12 @@ What changed for people who use DegenView, release by release, newest first. `to
 each section from the fragments in `changes/` when it cuts the release, and the app shows the
 sections between your version and the one on offer before it updates.
 
+## 0.6.0-rc.41 (2026-12-23)
+
+### Fixed in release candidates
+
+- Busy watchlists use fewer resources, and Windows tries another graphics backend on the next launch after a rendering buffer failure.
+
 ## 0.6.0-rc.40 (2026-12-01)
 
 ### New
