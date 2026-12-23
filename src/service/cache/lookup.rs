@@ -202,12 +202,19 @@ impl LookupCache {
         let Some(delay) = self.flush_delay else {
             return;
         };
-        let namespace = namespace.to_owned();
+        let scheduled = namespace.to_owned();
         // A thread of its own: sleeping on the shared work queue would hold one of its workers.
-        std::thread::spawn(move || {
-            std::thread::sleep(delay);
-            shared().flush(&namespace);
-        });
+        if std::thread::Builder::new()
+            .spawn(move || {
+                std::thread::sleep(delay);
+                shared().flush(&scheduled);
+            })
+            .is_err()
+            && let Ok(mut tables) = self.tables.lock()
+            && let Some(table) = tables.get_mut(namespace)
+        {
+            table.flush_scheduled = false;
+        }
     }
 
     /// The namespace's table, loading it from disk the first time it is asked for.

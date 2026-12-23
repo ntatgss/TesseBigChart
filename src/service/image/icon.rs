@@ -20,6 +20,7 @@
 
 use crate::service::cache::lookup::{self, Hit, LookupCache};
 use crate::service::discovery::coin_index;
+use crate::service::work_queue::WorkQueue;
 use degenview_market::venue::coins::CoinDirectory;
 use degenview_market_core::DataSource;
 use degenview_market_core::lock::lock;
@@ -135,14 +136,21 @@ pub fn request_with_base(source: DataSource, ticker: &str, base: &str) {
 
     let ticker = ticker.to_owned();
     let base = base.to_lowercase();
-    std::thread::spawn(move || {
+    // Rapid scrolling must not allocate one OS thread per symbol.
+    static LOOKUPS: WorkQueue = WorkQueue::new(4);
+    let request_key = cache_key.clone();
+    if !LOOKUPS.try_submit(move || {
         let (url, failed) = resolve(source, &ticker, &base);
         if let Ok(mut guard) = cache().lock()
             && let Some(entry) = guard.get_mut(&cache_key)
         {
             finish(entry, &cache_key, url, failed, lookup::shared());
         }
-    });
+    }) && let Some(entry) = lock(cache()).get_mut(&request_key)
+    {
+        entry.resolving = false;
+        entry.retry_after = Some(Instant::now() + FAILURE_RETRY);
+    }
 }
 
 /// Records what the chain found. An entry that is gone — the cache was cleared while the lookup

@@ -16,6 +16,7 @@ on:
       - 'assets/**'
       - 'packaging/**'
       - 'tools/bundle.sh'
+      - 'tools/build-macos-target.sh'
       - 'tools/make-dmg.sh'
       - 'tools/requirements/**'
 
@@ -35,7 +36,7 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            runner: macos-latest
+            runner: macos-15-intel
             target: aarch64-apple-darwin
           - arch: x64
             runner: macos-15-intel
@@ -44,7 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}
@@ -54,8 +55,11 @@ jobs:
           "$RUNNER_TEMP/dmgvenv/bin/pip" install --quiet --require-hashes -r tools/requirements/dmgbuild.txt
           echo "$RUNNER_TEMP/dmgvenv/bin" >> "$GITHUB_PATH"
       - name: Build unsigned application and disk image
+        env:
+          MAC_TARGET: ${{ matrix.target }}
         run: |
-          ./tools/bundle.sh
+          sh tools/build-macos-target.sh "$MAC_TARGET"
+          DEGENVIEW_SKIP_BUILD=1 ./tools/bundle.sh
           mkdir -p dist
           ./tools/make-dmg.sh target/TesseBigChart.app "dist/TesseBigChart-macos-${{ matrix.arch }}-unsigned.dmg"
           ditto -c -k --sequesterRsrc --keepParent target/TesseBigChart.app "dist/TesseBigChart-macos-${{ matrix.arch }}-unsigned.zip"
@@ -92,7 +96,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}

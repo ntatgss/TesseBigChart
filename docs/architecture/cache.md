@@ -13,7 +13,9 @@ files are misses.
 
 - `CachedImageLoader` serves memory → disk → dedicated network workers. After 30 days it shows stale
   data while refreshing; downloaded bodies must identify as images; failures retry after three
-  minutes.
+  minutes. The texture loader tracks remote artwork across windows and releases its bytes,
+  decoded images and textures after a minute of inactivity, checked every five seconds
+  while drawing. Disk copies follow the normal retention policy.
 - `icon` caches resolved artwork for 30 days, clean misses for one day, and never caches failures.
   CoinGecko's top 250 and names last one day.
 - Binance, Coinbase, OKX, Kraken, Bybit, Gate.io, MEXC, Alpaca and Oanda catalogs refresh daily, search locally, and serve stale on error. A `Catalog` is built from the `MarketContext` of its venue: it reads and writes the lookup cache through the context's `CacheStore` port (a venue's tests give it an in-memory one) and adds its memory to the context's `catalog::registry::Registry` as it is built, so clearing the cache (`wiring::catalogs().clear_memory()`) empties every list held in memory without any list of venues to keep.

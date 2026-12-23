@@ -57,11 +57,20 @@ impl Selection {
         }
     }
 
-    /// `config` with the instance limited to the chosen backends; everything else in it (surface
-    /// settings, power preference, device limits) stays as eframe set it.
+    /// Keep eframe's surface settings and limits. On DX12 prefer smaller host and
+    /// device allocation blocks so transient uploads need less commit headroom.
     pub fn configure(&self, mut config: WgpuConfiguration) -> WgpuConfiguration {
         if let WgpuSetup::CreateNew(setup) = &mut config.wgpu_setup {
             setup.instance_descriptor.backends = self.backends;
+            #[cfg(windows)]
+            if self.backends == Backends::DX12 {
+                let descriptor = std::sync::Arc::clone(&setup.device_descriptor);
+                setup.device_descriptor = std::sync::Arc::new(move |adapter| {
+                    let mut device = descriptor(adapter);
+                    device.memory_hints = eframe::wgpu::MemoryHints::MemoryUsage;
+                    device
+                });
+            }
         }
         config
     }
@@ -132,6 +141,24 @@ impl Source {
 
 /// This launch's source, chosen on the first start.
 static SOURCE: OnceLock<Source> = OnceLock::new();
+
+/// A failed GPU upload can occur long after the first frame. Only attribute failures
+/// from the renderer itself to the backend, never an unrelated out-of-memory panic.
+fn upload_failed(file: &str, message: &str) -> bool {
+    file.contains("egui-wgpu")
+        && file.ends_with("renderer.rs")
+        && (message.starts_with("Failed to create staging buffer for index data.")
+            || message.starts_with("Failed to create staging buffer for vertex data."))
+}
+
+pub(crate) fn record_renderer_failure(file: &str, message: &str) {
+    if cfg!(windows)
+        && upload_failed(file, message)
+        && let Some(Source::Remembered(session)) = SOURCE.get()
+    {
+        session.fail_presented();
+    }
+}
 
 /// Runs `run` with the backends for this start, and again with the next rung while it fails before
 /// the renderer is ready.
@@ -277,6 +304,19 @@ mod tests {
         assert_eq!(persist::load(&dir).attempting, None);
         assert_eq!(session(&dir, "two").select().rung.name, "first");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn upload_failures_are_distinct_from_resource_errors_elsewhere() {
+        let path = r"egui-wgpu-0.36.2\src\renderer.rs";
+        let error = "Failed to create staging buffer for index data. Index count: 92550";
+        assert!(upload_failed(path, error));
+        assert!(upload_failed(
+            path,
+            "Failed to create staging buffer for vertex data."
+        ));
+        assert!(!upload_failed("app.rs", error));
+        assert!(!upload_failed(path, "failed to spawn thread"));
     }
 
     #[test]

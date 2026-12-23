@@ -135,12 +135,17 @@ fn notice(message: &str, dir: Option<&Path>) -> String {
 /// Records every panic in `crash.log`, and calls `notify` with a message for the user when the
 /// main thread is the one that panicked. Worker threads panic and recover on purpose in places
 /// (the MCP server, the Pine runners), so those are logged and not announced.
-pub fn install_panic_hook(notify: fn(&str)) {
+pub fn install_panic_hook(notify: fn(&str), on_main_failure: fn(&str, &str)) {
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
         let current = std::thread::current();
         let thread = current.name().unwrap_or("unnamed");
         let message = truncate(info.payload_as_str().unwrap_or("(no message)"), MAX_MESSAGE);
+        if thread == "main"
+            && let Some(at) = info.location()
+        {
+            on_main_failure(at.file(), &message);
+        }
         let location = info
             .location()
             .map(|at| format!("{}:{}:{}", at.file(), at.line(), at.column()));

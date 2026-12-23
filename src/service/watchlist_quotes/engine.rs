@@ -884,23 +884,27 @@ pub fn poll(engine: &Mutex<Engine>, provider: &dyn QuoteProvider, now: &dyn Fn()
                     .iter()
                     .map(|(_, request)| request.clone())
                     .collect();
-                scope.spawn(move || fetch(provider, planned.listing, &requests))
+                std::thread::Builder::new()
+                    .spawn_scoped(scope, move || fetch(provider, planned.listing, &requests))
             })
             .collect();
         handles
             .into_iter()
             .zip(&plan)
             .map(|(handle, planned)| {
-                handle.join().unwrap_or_else(|_| {
-                    Outcome::failing(
-                        planned
-                            .requests
-                            .iter()
-                            .map(|(_, request)| request.symbol.as_str().to_owned())
-                            .collect(),
-                        ProviderError::interrupted(planned.listing),
-                    )
-                })
+                handle
+                    .ok()
+                    .and_then(|worker| worker.join().ok())
+                    .unwrap_or_else(|| {
+                        Outcome::failing(
+                            planned
+                                .requests
+                                .iter()
+                                .map(|(_, request)| request.symbol.as_str().to_owned())
+                                .collect(),
+                            ProviderError::interrupted(planned.listing),
+                        )
+                    })
             })
             .collect()
     });
@@ -1060,6 +1064,23 @@ mod tests {
                 ..SourceQuote::default()
             },
         }
+    }
+
+    #[test]
+    fn a_slow_poll_keeps_one_tick_per_market_and_the_last_reference() {
+        let mut inbox = super::super::TickInbox::default();
+        let key = |id| VenueSymbol::new(DataSource::Coinbase, id);
+        inbox.push(key("BTC"), tick("BTC", 1.0, Some(0.5)));
+        inbox.push(key("ETH"), tick("ETH", 2.0, None));
+        for i in 1..=100_000 {
+            inbox.push(key("BTC"), tick("BTC", i as f64, None));
+        }
+        let batch = inbox.drain();
+        assert_eq!(batch.len(), 2);
+        let btc = batch.iter().find(|t| t.product_id == "BTC").unwrap();
+        assert_eq!(btc.quote.price, 100_000.0);
+        assert_eq!(btc.quote.previous_day_price, Some(0.5));
+        assert!(inbox.drain().is_empty());
     }
 
     fn id(source: DataSource, symbol: &str) -> InstrumentId {

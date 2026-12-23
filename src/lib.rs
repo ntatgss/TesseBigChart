@@ -27,7 +27,11 @@ mod workspace;
 use app::DegenViewApp;
 use eframe::egui;
 
-pub use crash_report::{install_panic_hook, note as note_startup};
+pub use crash_report::note as note_startup;
+
+pub fn install_panic_hook(notify: fn(&str)) {
+    crash_report::install_panic_hook(notify, graphics::record_renderer_failure);
+}
 pub use sync::transport::native::{CloudKitFactory, NativeApi};
 pub use sync::transport::{EventSink, TransportFactory};
 

@@ -4,7 +4,7 @@
 //! earlier launches left, and when an attempt is confirmed, because other launches write it too.
 
 use std::path::PathBuf;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use degenview_market_core::lock::lock;
@@ -29,6 +29,7 @@ pub struct Session {
     record: Mutex<Record>,
     /// The attempt handed out last and not yet settled.
     current: Mutex<Option<Attempt>>,
+    presented: OnceLock<Attempt>,
 }
 
 impl Session {
@@ -45,6 +46,7 @@ impl Session {
             dir,
             ladder,
             current: Mutex::new(None),
+            presented: OnceLock::new(),
         };
         session.persist(&lock(&session.record));
         session
@@ -90,6 +92,22 @@ impl Session {
         let current = lock(&self.current).clone();
         if let Some(attempt) = current {
             self.confirm(&attempt);
+            let _ = self.presented.set(attempt);
+        }
+    }
+
+    /// Called from the panic hook. Never wait for a lock or overwrite a later launch.
+    pub fn fail_presented(&self) {
+        let (Some(dir), Some(attempt)) = (&self.dir, self.presented.get()) else {
+            return;
+        };
+        let Ok(record) = self.record.try_lock() else {
+            return;
+        };
+        let mut shared = persist::load(dir);
+        if shared == *record {
+            shared.fail(attempt);
+            persist::save(dir, &shared);
         }
     }
 
@@ -193,6 +211,19 @@ mod tests {
     }
 
     #[test]
+    fn a_late_render_failure_skips_the_backend_only_for_this_build() {
+        let dir = scratch("late-failure");
+        let a = open(&dir, "a");
+        a.select();
+        a.confirm_current();
+        a.fail_presented();
+        assert_eq!(open(&dir, "b").select().rung.name, "second");
+        let updated = Session::open(Some(dir.clone()), TWO, "new", "c".into());
+        assert_eq!(updated.select().rung.name, "first");
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn a_late_confirm_does_not_clear_the_mark_of_a_launch_that_started_after() {
         let dir = scratch("late-confirm");
         let a = open(&dir, "a");
@@ -201,6 +232,7 @@ mod tests {
         // B starts, records its attempt, and dies in the driver.
         let b = open(&dir, "b");
         let theirs = b.select().attempt;
+        a.fail_presented();
         // A quits cleanly and confirms again.
         a.confirm_current();
         let shared = persist::load(&dir);

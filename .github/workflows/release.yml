@@ -140,7 +140,7 @@ jobs:
       matrix:
         include:
           - name: macos-arm64
-            os: macos-latest
+            os: macos-15-intel
             target: aarch64-apple-darwin
           - name: macos-x64
             os: macos-15-intel
@@ -170,7 +170,7 @@ jobs:
           ref: ${{ env.RELEASE_SHA }}
           persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}
@@ -208,12 +208,10 @@ jobs:
       - name: Build macOS release binaries
         if: runner.os == 'macOS'
         env:
+          MAC_TARGET: ${{ matrix.target }}
           DEGENVIEW_ICLOUD: ${{ vars.DEGENVIEW_ICLOUD }}
           DEGENVIEW_ICLOUD_ENVIRONMENT: Production
-        run: |
-          features=""
-          [ -n "$DEGENVIEW_ICLOUD" ] && features="--features icloud"
-          cargo build --release --locked $features --bin TesseBigChart --bin degenview-alert-agent
+        run: sh tools/build-macos-target.sh "$MAC_TARGET"
 
       # Developer ID signing needs the certificate in a keychain codesign can read unattended, so
       # import it into a throwaway one (deleted at the end of the job).
