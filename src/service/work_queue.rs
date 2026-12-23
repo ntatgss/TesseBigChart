@@ -11,43 +11,63 @@ use degenview_market_core::DataSource;
 use degenview_market_core::lock::lock;
 use std::collections::HashMap;
 use std::hash::Hash;
-use std::sync::{Arc, Mutex, OnceLock, mpsc};
+use std::sync::{Arc, Mutex, mpsc};
 
 type Job = Box<dyn FnOnce() + Send + 'static>;
 
 /// A fixed set of worker threads, started on first use, fed from one queue.
 pub struct WorkQueue {
     workers: usize,
-    sender: OnceLock<mpsc::Sender<Job>>,
+    sender: Mutex<Option<mpsc::Sender<Job>>>,
 }
 
 impl WorkQueue {
     pub const fn new(workers: usize) -> Self {
         Self {
             workers,
-            sender: OnceLock::new(),
+            sender: Mutex::new(None),
         }
     }
 
     pub fn submit(&self, job: impl FnOnce() + Send + 'static) {
-        let sender = self.sender.get_or_init(|| {
+        let _ = self.try_submit(job);
+    }
+
+    /// A failed first spawn must leave the queue eligible to start on the next request.
+    /// Drop rejected jobs outside the lock: their completion may itself schedule work.
+    pub(crate) fn try_submit(&self, job: impl FnOnce() + Send + 'static) -> bool {
+        let mut slot = lock(&self.sender);
+        if slot.is_none() {
             let (sender, receiver) = mpsc::channel::<Job>();
             let receiver = Arc::new(Mutex::new(receiver));
             for _ in 0..self.workers {
                 let receiver = receiver.clone();
-                std::thread::spawn(move || {
-                    loop {
-                        let job = lock(&receiver).recv();
-                        match job {
-                            Ok(job) => job(),
-                            Err(_) => break,
+                if std::thread::Builder::new()
+                    .spawn(move || {
+                        loop {
+                            let Ok(job) = lock(&receiver).recv() else {
+                                break;
+                            };
+                            job();
                         }
-                    }
-                });
+                    })
+                    .is_err()
+                {
+                    break;
+                }
             }
-            sender
-        });
-        let _ = sender.send(Box::new(job));
+            drop(receiver);
+            *slot = Some(sender);
+        }
+        if let Some(sender) = slot.as_ref()
+            && let Err(rejected) = sender.send(Box::new(job))
+        {
+            *slot = None;
+            drop(slot);
+            drop(rejected);
+            return false;
+        }
+        true
     }
 
     /// Runs `job` on these workers and returns the handle its answer arrives on. When the job ends
@@ -374,6 +394,38 @@ mod tests {
     use crate::service::notify::counting::counter;
     use std::sync::atomic::Ordering;
     use std::time::{Duration, Instant};
+
+    #[test]
+    fn a_burst_of_jobs_reuses_the_same_two_workers() {
+        let queue = WorkQueue::new(2);
+        let (send, receive) = mpsc::channel();
+        let gate = Arc::new(std::sync::Barrier::new(2));
+        for i in 0..1000 {
+            let send = send.clone();
+            let gate = gate.clone();
+            queue.submit(move || {
+                if i < 2 {
+                    gate.wait();
+                }
+                send.send(std::thread::current().id()).unwrap();
+            });
+        }
+        drop(send);
+        let ids = (0..1000)
+            .map(|_| receive.recv_timeout(Duration::from_secs(5)).unwrap())
+            .collect::<std::collections::HashSet<_>>();
+        assert_eq!(ids.len(), 2);
+    }
+
+    #[test]
+    fn no_worker_ends_pending_jobs_and_allows_a_later_start() {
+        let mut queue = WorkQueue::new(0);
+        let mut answer = queue.start(None, || 1);
+        assert_eq!(answer.poll(), None);
+        assert!(!answer.is_pending());
+        queue.workers = 1;
+        assert_eq!(queue.start(None, || 2).wait(), Some(2));
+    }
 
     fn poll_until<T>(pending: &mut Pending<T>) -> Option<T> {
         let deadline = Instant::now() + Duration::from_secs(5);

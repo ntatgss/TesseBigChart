@@ -10,6 +10,7 @@ use crate::model::alert::{
 };
 use crate::service::alert::background_service::BackgroundAlertService;
 use crate::service::alert::macos_notifications::Notifier;
+use crate::service::work_queue::WorkQueue;
 use crate::store::Store;
 use degenview_market_core::lock::lock;
 use std::sync::mpsc;
@@ -42,6 +43,13 @@ impl AlertRuntimeControl {
         self.last_status_check_ms = now_ms;
         // A query started before this registration would report the state from before it.
         self.status_probe = None;
+    }
+
+    /// Only the macOS login item has a status that can change between frames.
+    pub(super) fn status_due(&self, now: i64) -> bool {
+        cfg!(target_os = "macos")
+            && self.status_probe.is_none()
+            && now.saturating_sub(self.last_status_check_ms) >= 1_000
     }
 
     /// Takes the answer of a finished status query, if there is one.
@@ -133,7 +141,7 @@ impl AlertRegistration {
             now,
         ));
         let notifier = Arc::clone(&self.notifier);
-        std::thread::spawn(move || {
+        let _ = std::thread::Builder::new().spawn(move || {
             let _ = notifier.request_authorization();
         });
         let service_state = self
@@ -163,16 +171,14 @@ impl AlertRegistration {
     pub(super) fn decide(&self, health: &AlertRuntimeHealth, now: i64) -> RuntimeTurn {
         let mut control = lock(&self.runtime_control);
         control.poll_service_status();
-        if control.status_probe.is_none()
-            && now.saturating_sub(control.last_status_check_ms) >= 1_000
-        {
+        if control.status_due(now) {
             match self.background_service.lock() {
                 Ok(service) => {
                     let probe = service.status_probe();
                     let (sender, receiver) = mpsc::channel();
-                    // Not the shared work queue: a slow system service must not hold up
-                    // provider requests, nor they it.
-                    std::thread::spawn(move || {
+                    // Keep a blocking system query independent of network workers.
+                    static PROBES: WorkQueue = WorkQueue::new(1);
+                    PROBES.submit(move || {
                         let _ = sender.send(probe());
                     });
                     control.status_probe = Some(receiver);

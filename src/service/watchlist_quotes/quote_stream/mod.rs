@@ -6,7 +6,6 @@ use degenview_market::venue::streams::{QuoteStream, StreamTick};
 use degenview_market_core::VenueSymbol;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::Sender;
 
 /// A live connection; dropping it closes the socket.
 pub struct QuoteSocket {
@@ -19,17 +18,19 @@ impl QuoteSocket {
     pub fn connect(
         stream: &dyn QuoteStream,
         products: Vec<VenueSymbol>,
-        sender: Sender<StreamTick>,
-    ) -> Self {
+        mut receive: impl FnMut(StreamTick) -> bool + Send + 'static,
+    ) -> Option<Self> {
         let (session, parse) = stream.open(&products);
         let shutdown = Arc::new(AtomicBool::new(false));
         let thread_shutdown = Arc::clone(&shutdown);
-        std::thread::spawn(move || {
-            ws::run(&session, &thread_shutdown, |text| {
-                parse(text).is_none_or(|tick| sender.send(tick).is_ok())
-            });
-        });
-        Self { shutdown, products }
+        std::thread::Builder::new()
+            .spawn(move || {
+                ws::run(&session, &thread_shutdown, |text| {
+                    parse(text).is_none_or(&mut receive)
+                });
+            })
+            .ok()?;
+        Some(Self { shutdown, products })
     }
 
     pub fn products(&self) -> &[VenueSymbol] {
@@ -47,6 +48,7 @@ impl Drop for QuoteSocket {
 mod tests {
     use super::*;
     use degenview_market_core::DataSource;
+    use std::sync::mpsc::Sender;
 
     fn connect(source: DataSource, products: &[&str], sender: Sender<StreamTick>) -> QuoteSocket {
         let stream = crate::service::for_source(source)
@@ -56,7 +58,7 @@ mod tests {
             .iter()
             .map(|product| VenueSymbol::new(source, product))
             .collect();
-        QuoteSocket::connect(stream, products, sender)
+        QuoteSocket::connect(stream, products, move |tick| sender.send(tick).is_ok()).unwrap()
     }
 
     /// Run with `cargo test --lib quote_stream::tests::live_okx -- --ignored --nocapture`.

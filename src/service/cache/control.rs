@@ -19,7 +19,7 @@ pub fn launch(ctx: &egui::Context) {
     loader::install(ctx);
     lookup::shared().warm(&icon::NAMESPACES);
     if disk::global().is_enabled() {
-        std::thread::spawn(|| {
+        let _ = std::thread::Builder::new().spawn(|| {
             std::thread::sleep(PRUNE_DELAY);
             disk::global().prune(SystemTime::now(), Limits::default());
         });

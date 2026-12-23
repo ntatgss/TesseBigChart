@@ -123,27 +123,41 @@ impl Stream {
             running: AtomicUsize::new(0),
         });
         let watched = Arc::clone(&worker);
-        std::thread::spawn(move || {
-            while !watched.shutdown.load(Ordering::Acquire) {
-                if !watched.lease.is_held() {
-                    watched.shutdown.store(true, Ordering::Release);
-                    return;
+        if std::thread::Builder::new()
+            .spawn(move || {
+                while !watched.shutdown.load(Ordering::Acquire) {
+                    if !watched.lease.is_held() {
+                        watched.shutdown.store(true, Ordering::Release);
+                        return;
+                    }
+                    std::thread::sleep(WATCH_EVERY);
                 }
-                std::thread::sleep(WATCH_EVERY);
-            }
-        });
+            })
+            .is_err()
+        {
+            worker.shutdown.store(true, Ordering::Release);
+        }
         Self { worker }
     }
 
     /// Runs `work` on a thread of its own.
     pub fn spawn(&self, work: impl FnOnce(&Worker) + Send + 'static) {
+        if self.worker.shutdown.load(Ordering::Acquire) {
+            return;
+        }
         self.worker.started.fetch_add(1, Ordering::AcqRel);
         self.worker.running.fetch_add(1, Ordering::AcqRel);
         let worker = Arc::clone(&self.worker);
-        std::thread::spawn(move || {
-            work(&worker);
-            worker.running.fetch_sub(1, Ordering::AcqRel);
-        });
+        if std::thread::Builder::new()
+            .spawn(move || {
+                work(&worker);
+                worker.running.fetch_sub(1, Ordering::AcqRel);
+            })
+            .is_err()
+        {
+            self.worker.running.fetch_sub(1, Ordering::AcqRel);
+            self.worker.shutdown.store(true, Ordering::Release);
+        }
     }
 
     /// Whether every thread started still runs. One that ended (the lease lapsed, or it gave up)
@@ -151,7 +165,9 @@ impl Stream {
     /// never one that serves some of the feeds it was made for.
     pub fn is_running(&self) -> bool {
         let started = self.worker.started.load(Ordering::Acquire);
-        started > 0 && self.worker.running.load(Ordering::Acquire) == started
+        started > 0
+            && !self.worker.shutdown.load(Ordering::Acquire)
+            && self.worker.running.load(Ordering::Acquire) == started
     }
 }
 

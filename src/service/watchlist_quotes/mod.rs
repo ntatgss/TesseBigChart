@@ -22,17 +22,16 @@ use crate::clock::now_ms;
 use crate::model::alert::AlertProviderHealth;
 use crate::service::venues;
 use degenview_market::venue::streams::{QuoteStream, StreamTick};
-use degenview_market_core::{DataSource, InstrumentId};
+use degenview_market_core::{DataSource, InstrumentId, VenueSymbol};
 use engine::Engine;
 use provider::LiveProvider;
 use quote_stream::QuoteSocket;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, Receiver};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-/// How often the loop drains the tick channel: a busy feed becomes a few updates
+/// How often the loop drains the tick inbox: a busy feed becomes a few updates
 /// a second per product.
 const TICK: Duration = Duration::from_millis(250);
 
@@ -44,6 +43,7 @@ pub struct WatchlistQuoteCoordinator {
 struct CoordinatorInner {
     engine: Arc<Mutex<Engine>>,
     shutdown: Arc<AtomicBool>,
+    start: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
 }
 
 impl WatchlistQuoteCoordinator {
@@ -70,19 +70,36 @@ impl WatchlistQuoteCoordinator {
             provider.as_ref(),
         )));
         let shutdown = Arc::new(AtomicBool::new(false));
+        let start = {
+            let (engine, shutdown) = (Arc::clone(&engine), Arc::clone(&shutdown));
+            Arc::new(move || run(&engine, &book, provider.as_ref(), &repaint, &shutdown))
+        };
+        let coordinator = Self {
+            inner: Arc::new(CoordinatorInner {
+                engine,
+                shutdown,
+                start: Mutex::new(Some(start)),
+            }),
+        };
+        coordinator.ensure_started();
+        coordinator
+    }
+
+    /// Retain the launch inputs until a worker actually starts. A later sidebar
+    /// refresh can recover from an OS thread limit during startup.
+    fn ensure_started(&self) {
+        let mut start = lock(&self.inner.start);
+        if let Some(run) = start.clone()
+            && std::thread::Builder::new().spawn(move || run()).is_ok()
         {
-            let (engine, book, shutdown) =
-                (Arc::clone(&engine), book.clone(), Arc::clone(&shutdown));
-            std::thread::spawn(move || run(&engine, &book, provider.as_ref(), &repaint, &shutdown));
-        }
-        Self {
-            inner: Arc::new(CoordinatorInner { engine, shutdown }),
+            *start = None;
         }
     }
 
     /// What `owner` (a window's sidebar) needs now. A hidden sidebar keeps its place
     /// but asks for nothing until it is visible again.
     pub fn set_demand(&self, owner: u64, instruments: Vec<InstrumentId>, visible: bool) {
+        self.ensure_started();
         lock(&self.inner.engine).update(owner, instruments, visible, now_ms());
     }
 
@@ -90,6 +107,7 @@ impl WatchlistQuoteCoordinator {
     /// sidebar stops asking for `SIDEBAR_LEASE_MS`: it asks on every frame it draws, so
     /// a background tab or a hidden or covered window stops costing requests by itself.
     pub fn set_sidebar_demand(&self, owner: u64, instruments: Vec<InstrumentId>, visible: bool) {
+        self.ensure_started();
         lock(&self.inner.engine).update_leased(owner, instruments, visible, now_ms());
     }
 
@@ -114,6 +132,28 @@ impl Drop for CoordinatorInner {
     }
 }
 
+/// Keep the final tick per product while REST calls block the coordinator. A prior
+/// reference price still matters to the engine even when the last tick omits it.
+#[derive(Default)]
+struct TickInbox {
+    latest: HashMap<VenueSymbol, StreamTick>,
+}
+
+impl TickInbox {
+    fn push(&mut self, key: VenueSymbol, mut tick: StreamTick) {
+        if tick.quote.previous_day_price.is_none()
+            && let Some(old) = self.latest.get(&key)
+        {
+            tick.quote.previous_day_price = old.quote.previous_day_price;
+        }
+        self.latest.insert(key, tick);
+    }
+
+    fn drain(&mut self) -> Vec<StreamTick> {
+        self.latest.drain().map(|(_, tick)| tick).collect()
+    }
+}
+
 fn run(
     engine: &Mutex<Engine>,
     book: &WatchlistQuoteBook,
@@ -121,7 +161,7 @@ fn run(
     repaint: &Arc<dyn Fn() + Send + Sync>,
     shutdown: &AtomicBool,
 ) {
-    let (sender, receiver): (_, Receiver<StreamTick>) = mpsc::channel();
+    let inbox = Arc::new(Mutex::new(TickInbox::default()));
     let mut sockets: HashMap<DataSource, QuoteSocket> = HashMap::new();
     let streamed: Vec<(DataSource, &dyn QuoteStream)> = venues()
         .filter_map(|venue| Some((venue.info().id, venue.quote_stream()?)))
@@ -157,14 +197,25 @@ fn run(
             }
             sockets.remove(&source);
             if !products.is_empty() {
-                sockets.insert(
-                    source,
-                    QuoteSocket::connect(stream, products, sender.clone()),
-                );
+                let target = Arc::clone(&inbox);
+                let subscribed = products.clone();
+                if let Some(socket) = QuoteSocket::connect(stream, products, move |tick| {
+                    let key = VenueSymbol::new(tick.source, &tick.product_id);
+                    if tick.source == source
+                        && subscribed
+                            .binary_search_by(|p| p.as_str().cmp(key.as_str()))
+                            .is_ok()
+                    {
+                        lock(&target).push(key, tick);
+                    }
+                    true
+                }) {
+                    sockets.insert(source, socket);
+                }
             }
         }
 
-        let ticks: Vec<StreamTick> = receiver.try_iter().collect();
+        let ticks = lock(&inbox).drain();
         if !ticks.is_empty() {
             lock(engine).receive_ticks(ticks, now);
         }

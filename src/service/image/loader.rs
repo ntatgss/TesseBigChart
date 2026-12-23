@@ -3,7 +3,7 @@
 //! Every `egui::Image::new("https://…")` in the app goes through here, so logos come from memory,
 //! then from disk, and only then from the network:
 //!
-//! 1. **Memory**: bytes already loaded this session.
+//! 1. **Memory**: recently used bytes, retired with idle textures.
 //! 2. **Disk** (`cache::disk`): read synchronously — an icon is a few kilobytes — so a relaunch
 //!    paints its logos on the first frame instead of after a round trip. A copy older than
 //!    `SOFT_TTL` is shown as it is and refreshed in the background (stale-while-revalidate), and
@@ -15,11 +15,17 @@
 //! A failed download is retried after `FAILURE_RETRY`; egui's own loader remembers a failure for
 //! the whole session. Anything that is not `http(s)` falls through to egui's other loaders.
 
+use super::textures::Usage;
 use crate::service::cache::disk::{self, DiskCache, Kind, digest_name};
 use crate::service::work_queue;
+use degenview_market_core::lock::lock;
 use eframe::egui::{
     self,
     load::{Bytes, BytesLoadResult, BytesLoader, BytesPoll, LoadError},
+};
+use eframe::egui::{
+    Context, TextureOptions,
+    load::{DefaultTextureLoader, SizeHint, TextureLoadResult, TextureLoader},
 };
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
@@ -59,7 +65,7 @@ enum Mode {
 struct Inner {
     disk: &'static DiskCache,
     fetch: Fetch,
-    spawn: Box<dyn Fn(Job) + Send + Sync>,
+    spawn: Box<dyn Fn(Job) -> bool + Send + Sync>,
     failure_retry: Duration,
     entries: Mutex<HashMap<String, Entry>>,
 }
@@ -79,10 +85,11 @@ pub fn install(ctx: &egui::Context) {
             crate::service::net::http::get_bytes(url, MAX_IMAGE_BYTES)
                 .map_err(|error| error.to_string())
         }),
-        Box::new(|job| work_queue::IMAGES.submit(job)),
+        Box::new(|job| work_queue::IMAGES.try_submit(job)),
     );
     let _ = LIVE.set(Arc::clone(&loader.inner));
     ctx.add_bytes_loader(Arc::new(loader));
+    install_artwork(ctx);
 }
 
 /// Forgets what the live loader holds in memory, after the disk cache was cleared.
@@ -95,7 +102,11 @@ pub fn clear_memory() {
 impl CachedImageLoader {
     pub const ID: &'static str = egui::generate_loader_id!(CachedImageLoader);
 
-    fn new(disk: &'static DiskCache, fetch: Fetch, spawn: Box<dyn Fn(Job) + Send + Sync>) -> Self {
+    fn new(
+        disk: &'static DiskCache,
+        fetch: Fetch,
+        spawn: Box<dyn Fn(Job) -> bool + Send + Sync>,
+    ) -> Self {
         Self {
             inner: Arc::new(Inner {
                 disk,
@@ -148,6 +159,60 @@ impl BytesLoader for CachedImageLoader {
                 })
                 .sum()
         })
+    }
+}
+
+#[derive(Default)]
+struct Artwork {
+    textures: DefaultTextureLoader,
+    usage: Mutex<Usage>,
+}
+
+fn install_artwork(ctx: &Context) {
+    let artwork = Arc::new(Artwork::default());
+    ctx.add_texture_loader(artwork.clone());
+    ctx.on_end_pass(
+        "release idle artwork",
+        Arc::new(move |ui| {
+            // forget_image re-enters the loaders, so release the usage lock first.
+            let expired = lock(&artwork.usage).expired(Instant::now());
+            for uri in expired {
+                ui.ctx().forget_image(&uri);
+            }
+        }),
+    );
+}
+
+impl TextureLoader for Artwork {
+    fn id(&self) -> &str {
+        egui::generate_loader_id!(Artwork)
+    }
+    fn load(
+        &self,
+        ctx: &Context,
+        uri: &str,
+        options: TextureOptions,
+        size: SizeHint,
+    ) -> TextureLoadResult {
+        if !is_remote(uri) {
+            return Err(LoadError::NotSupported);
+        }
+        lock(&self.usage).touch(uri, Instant::now());
+        self.textures.load(ctx, uri, options, size)
+    }
+    fn forget(&self, uri: &str) {
+        lock(&self.usage).seen.remove(uri);
+        self.textures.forget(uri);
+    }
+    fn forget_all(&self) {
+        lock(&self.usage).seen.clear();
+        self.textures.forget_all();
+    }
+    fn end_pass(&self, pass: u64) {
+        self.textures.end_pass(pass);
+    }
+    fn byte_size(&self) -> usize {
+        self.textures.byte_size()
     }
 }
 
@@ -204,13 +269,13 @@ impl Inner {
         Ok(BytesPoll::Pending { size: None })
     }
 
-    fn spawn_fetch(self: &Arc<Self>, ctx: &egui::Context, uri: &str, mode: Mode) {
+    fn spawn_fetch(self: &Arc<Self>, ctx: &egui::Context, requested: &str, mode: Mode) {
         // Read before the download: a `clear` while it runs makes the write below drop.
         let generation = self.disk.generation();
         let inner = Arc::clone(self);
         let ctx = ctx.clone();
-        let uri = uri.to_owned();
-        (self.spawn)(Box::new(move || {
+        let uri = requested.to_owned();
+        let accepted = (self.spawn)(Box::new(move || {
             let fetched = (inner.fetch)(&uri).and_then(|bytes| {
                 sniff_mime(&bytes)
                     .map(|mime| (bytes, mime))
@@ -241,6 +306,14 @@ impl Inner {
             }
             ctx.request_repaint();
         }));
+        if !accepted && mode == Mode::Load {
+            self.settle(requested, |entry| {
+                *entry = Entry::Failed {
+                    retry_at: Instant::now() + self.failure_retry,
+                    message: "image worker unavailable".to_owned(),
+                }
+            });
+        }
     }
 
     /// Applies `update` to a request still waiting for its answer. If the entry is gone (the
@@ -326,6 +399,7 @@ mod tests {
                     } else {
                         job();
                     }
+                    true
                 }),
             );
             Arc::get_mut(&mut loader.inner).unwrap().failure_retry = Duration::ZERO;
@@ -365,6 +439,56 @@ mod tests {
             .unwrap()
             .set_modified(SystemTime::now() - age)
             .unwrap();
+    }
+
+    #[test]
+    fn forgetting_remote_artwork_releases_the_texture_and_reloads_from_disk() {
+        let fixture = Fixture::new();
+        *fixture.reply.lock().unwrap() =
+            Ok(include_bytes!("../../../assets/brand/TesseBigChart.png").to_vec());
+        let loader = Arc::new(fixture.loader(false));
+        let ctx = Context::default();
+        egui_extras::install_image_loaders(&ctx);
+        ctx.add_bytes_loader(loader.clone());
+        let artwork = Arc::new(Artwork::default());
+        ctx.add_texture_loader(artwork.clone());
+        // The real decoder runs asynchronously, including on a disk hit.
+        let await_texture = || {
+            let deadline = Instant::now() + Duration::from_secs(5);
+            loop {
+                if let egui::load::TexturePoll::Ready { .. } = ctx
+                    .try_load_texture(URL, TextureOptions::default(), SizeHint::default())
+                    .unwrap()
+                {
+                    return;
+                }
+                assert!(Instant::now() < deadline, "image decode did not finish");
+                std::thread::sleep(Duration::from_millis(2));
+            }
+        };
+        await_texture();
+        assert!(artwork.byte_size() > 0);
+        ctx.forget_image(URL);
+        assert_eq!(artwork.byte_size(), 0);
+        assert_eq!(loader.byte_size(), 0);
+        await_texture();
+        assert_eq!(fixture.fetches(), 1);
+    }
+
+    #[test]
+    fn a_rejected_download_does_not_stay_pending() {
+        let fixture = Fixture::new();
+        let mut loader = fixture.loader(false);
+        Arc::get_mut(&mut loader.inner).unwrap().spawn = Box::new(|_| false);
+        let ctx = egui::Context::default();
+        let _ = loader.load(&ctx, URL);
+        assert!(!loader.has_pending());
+        Arc::get_mut(&mut loader.inner).unwrap().spawn = Box::new(|job| {
+            job();
+            true
+        });
+        let _ = loader.load(&ctx, URL);
+        assert!(is_ready(&loader.load(&ctx, URL)));
     }
 
     #[test]

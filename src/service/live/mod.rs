@@ -66,26 +66,31 @@ impl LiveFeed {
         let CandleSockets { sessions, parse } = stream.open(listing, &symbols, base)?;
         let inbox = Arc::new(LiveInbox::default());
         let shutdown = Arc::new(AtomicBool::new(false));
-        for session in sessions {
-            let thread_shutdown = Arc::clone(&shutdown);
-            let thread_inbox = Arc::clone(&inbox);
-            let parse = Arc::clone(&parse);
-            let notify = notify.clone();
-            std::thread::spawn(move || {
-                ws::run_frames(&session, &thread_shutdown, |frame| {
-                    if let Some((symbol, kline)) = parse(frame) {
-                        thread_inbox.push(symbol, kline);
-                        notify.notify();
-                    }
-                    true
-                });
-            });
-        }
-        Some(Self {
+        // Own the shutdown signal before starting any socket. If a later spawn fails,
+        // dropping the incomplete feed also stops the sockets that already started.
+        let feed = Self {
             inbox,
             signature: (symbols, base),
             shutdown,
-        })
+        };
+        for session in sessions {
+            let thread_shutdown = Arc::clone(&feed.shutdown);
+            let thread_inbox = Arc::clone(&feed.inbox);
+            let parse = Arc::clone(&parse);
+            let notify = notify.clone();
+            std::thread::Builder::new()
+                .spawn(move || {
+                    ws::run_frames(&session, &thread_shutdown, |frame| {
+                        if let Some((symbol, kline)) = parse(frame) {
+                            thread_inbox.push(symbol, kline);
+                            notify.notify();
+                        }
+                        true
+                    });
+                })
+                .ok()?;
+        }
+        Some(feed)
     }
 
     /// The symbols and candle length this feed was opened for, so the owner can tell when a

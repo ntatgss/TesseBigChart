@@ -60,6 +60,17 @@ fn an_alert_whose_save_never_reached_the_queue_is_an_error_with_no_side_effects(
 }
 
 #[test]
+fn only_platforms_with_a_login_item_schedule_periodic_probes() {
+    let mut control = AlertRuntimeControl::new(AlertServiceState::Disabled, 0);
+    assert_eq!(control.status_due(0), cfg!(target_os = "macos"));
+    control.retrying(AlertServiceState::Disabled, 10);
+    assert!(!control.status_due(1009));
+    assert_eq!(control.status_due(1010), cfg!(target_os = "macos"));
+    control.status_probe = Some(mpsc::channel().1);
+    assert!(!control.status_due(5000));
+}
+
+#[test]
 fn service_status_answer_replaces_the_state_once_it_arrives() {
     let mut control = AlertRuntimeControl::new(AlertServiceState::Disabled, 0);
     let (sender, receiver) = mpsc::channel();
